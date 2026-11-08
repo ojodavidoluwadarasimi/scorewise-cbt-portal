@@ -1,51 +1,101 @@
-# ScoreWise (front end, no AI)
+# ScoreWise
 
-Open `index.html` in a browser, or open the folder in VS Code and use the Live Server extension.
+ScoreWise is a computer based test (CBT) practice portal for students preparing for JAMB UTME, Post UTME and 100 and 200 level university exams. It combines short lessons, tricky JAMB style questions with full corrections, and a mock exam that looks and behaves like the real CBT.
 
-## Folders
-- `index.html` the single page app shell
-- `css/style.css` all styling (light and dark mode follow the device)
-- `js/util.js` helpers and the text cleaner (removes hyphens, dashes, emojis)
-- `js/engine.js` practice, mock exam, scoring, progress, mistakes notebook
-- `js/app.js` pages and routing
-- `data/courses.js` 50 courses and their subject combinations (confirm with official JAMB)
-- `data/subjects.js` subject names, covers and fast tips
-- `data/subjects/<subject>.js` lessons and questions (English, Mathematics, Physics, Chemistry, Biology: 5 topics each)
-- `assets/images/` logo files plus the photos listed in `IMAGES.md`
-- `validate.js` run `node validate.js mathematics` to check a content file
-- `CONTENT_GUIDE.md` how to write content files
+Live site: https://scorewise-cbt-portal.netlify.app/
 
-## Images
-Read `IMAGES.md`. Save each picture with the exact file name listed. Missing pictures show a dashed box with the name to add.
+> ScoreWise is an independent study tool. It is not run or endorsed by JAMB or any university. Questions are original practice questions, not official past questions. Always confirm exam details on the official JAMB website.
+
+## Features
+
+- **JAMB style CBT exam screen:** green header, candidate details, a clear "Time left" clock, question palette, flagging, subject tabs and an on screen calculator.
+- **Keyboard shortcuts:** A to D to answer, N and P to move, F to flag, S to submit.
+- **Questions that reword themselves:** many questions have several wordings, and calculation questions generate fresh numbers every time, so a repeated question looks new.
+- **Tricky by design:** statement questions (I, II, III), "which is NOT" questions, and wrong options built from common slips. Every answer shows the working and the trap.
+- **Levels:** JAMB level and University level practice, plus Post UTME pacing.
+- **Lessons:** short topic notes with worked examples and fast tips.
+- **Study help:** paste or upload notes to get key terms, definitions and drafted practice questions, or type any topic to get an explanation written on the page (ScoreWise lessons first, then Wikipedia).
+- **Progress tools:** mistakes notebook, results per subject and out of 400, and topic progress, all stored in the browser.
+- **Design:** responsive layout for phones and laptops, light and dark mode with a smooth switch, a hamburger menu on mobile, and proper superscripts for powers.
+
+## Subjects
+
+English (including longer passages and The Lekki Headmaster), Mathematics (including Surds), Physics, Chemistry, Biology, Economics, Government, Geography, History, Literature in English, Commerce, Agricultural Science and Accounting.
+
+## Tech
+
+Plain HTML, CSS and JavaScript. There is no framework and no build step. The site is a single page app that uses hash routing (for example `#/courses`) and keeps progress in `localStorage`. It deploys as static files, for example on Netlify.
+
+## Project structure
+
+```
+index.html            Page shell, header, footer, dialogs, script tags
+css/style.css         Design tokens, light and dark themes, CBT skin, calculator
+js/util.js            Text cleaning, superscripts, storage, helpers for generated questions
+js/engine.js          Question engine, exam builder, scoring, progress
+js/app.js             Pages and router
+js/study.js           Study help: upload, explain, research
+data/courses.js       Courses and the subjects each one needs
+data/subjects.js      Subject names, banners, exam sizes and tips
+data/subjects/*.js    Lessons for each subject
+data/questions/*.js   Question banks for each subject
+assets/images/        Logo, banners and photos
+validate.js           Checks all content (run before publishing)
+```
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+npx serve .
+```
+
+## Add or edit questions
+
+Question banks live in `data/questions/<subject>.js`, grouped by topic id. A question can be written in three ways.
+
+Static:
+
+```js
+{ q: "Evaluate 27^(−2/3).", options: ["1/9", "9", "−9", "1/6"], answer: 0,
+  explanation: "…", steps: ["…"], trap: "…" }
+```
+
+With reworded versions:
+
+```js
+{ q: "…", options: [...], answer: 0, explanation: "…",
+  variants: [ { q: "…", options: [...], answer: 0, explanation: "…" } ] }
+```
+
+Generated with fresh numbers:
+
+```js
+{ gen: function (R, S) { /* return { q, correct, wrong: [3 options], explanation, steps, trap } */ } }
+```
+
+Add `level: "uni"` for university level questions. Write powers with a caret, such as `2^(x + 1)`, and the site shows them as superscripts. Set `Q._replace = true` in a bank file to replace the old questions inside `data/subjects/<subject>.js`.
+
+Always run the checker after changing content:
+
+```
+node validate.js              # all subjects
+node validate.js mathematics --sample
+```
+
+It checks option counts, duplicate options, answer keys, style rules and samples every generator.
 
 ## Deploy
-Drag the folder into Netlify. No build step.
 
-## Update notes (November 2026)
-- New blue neumorphic theme, new logo, light and dark mode toggle (saved on the device).
-- JAMB style CBT exam screen: green header, candidate row, Time left, question palette, on screen calculator, keyboard shortcuts A to D, N, P, F, S.
-- Questions can reword themselves: add `variants` or a `gen(R, SW)` generator in data/questions/<subject>.js. Add `level: "uni"` for university level questions.
-- Questions in data/questions/<subject>.js are added to any questions inside data/subjects/<subject>.js.
-- Run `node validate.js` (or `node validate.js mathematics --sample`) before publishing changes.
-- About page includes the builder section. Terms and conditions are linked in the footer.
-- New: Study help page (#/study). Upload or paste notes, get key terms, definitions and drafted questions, and search Wikipedia live. Google opens in a new tab (Google has no free search service for websites). Runs fully in the browser.
-- New subjects: Economics and Government. New English topics: Longer passages and The Lekki Headmaster. Banks for all subjects are full replacements (`Q._replace = true`).
-- Not built: AI tutor, which needs a server.
+Push to GitHub and connect the repository to Netlify. No build command is needed. Set the publish directory to the project root.
 
-## Update notes (8 November 2026)
-- Logo: your approved graduation cap image is used in the header, footer, favicon and exam screen (assets/images/logo-mark.png, favicon.png, apple-touch-icon.png).
-- Powers are written with a caret in the data (2^(x + 1)) and are shown as real superscripts by SW.t in js/util.js.
-- New Mathematics topic: Surds. New subjects: Geography, History, Literature in English (including The Lekki Headmaster), Commerce, Agricultural Science, Accounting. All have banners in assets/images.
-- Study help now explains a topic on the page: it checks the ScoreWise lessons, then pulls a Wikipedia article and writes a short answer, key ideas, definitions, numbers to watch and drafted questions. Needs internet for the Wikipedia part.
-- Mobile menu uses a hamburger icon. New Contact page (#/contact) linked in the footer.
-- Not built: Christian and Islamic Religious Studies, French, Arabic, Yoruba, Igbo, Hausa, Computer Studies, Fine Art, Music, Insurance, Marketing, Office Practice and other subjects. These need their own verified syllabus content.
+## Roadmap
 
-## Update notes (8 November 2026, refinement release)
-- Added functional content banks for Christian Religious Studies, Islamic Studies, French and Fine Art, with five topic areas, revision lessons, practice questions and local subject banner illustrations for each.
-- Subject bank now contains 17 active subjects. Run `node validate.js` to validate every subject and question bank.
-- Added a dedicated JAMB UTME simulation preset: 60 Use of English questions plus 40 questions in each of three selected subjects, with a two hour timer. The selected subject banks must each contain the required number of JAMB level questions.
-- The examination calculator is positioned at the top right of the CBT screen and opens in a compact anchored panel.
-- Examination answers, current position, flags and end time are saved locally while an attempt is in progress. An unfinished attempt can be resumed after a page refresh on the same device and browser.
-- Results now report correct, incorrect, unanswered, accuracy and elapsed time. Unanswered questions are not incorrectly added to the mistakes notebook.
-- Updated responsive spacing, subject cards, navigation states, question layout, palette, controls, result summary and mobile CBT layout.
-- This remains a static browser application. Scores, question banks and progress are client side and local to the browser; it is not a secure proctored examination service and does not use a server database.
+- More JAMB subjects (religious studies, French, languages, computer studies, fine art and others), each with checked syllabus content.
+- A small backend for uploaded slides, live research and an AI tutor.
+- Past question style packs once verified sources are available.
+
+## Author
+
+Built by Ojo David Oluwadarasimi.
