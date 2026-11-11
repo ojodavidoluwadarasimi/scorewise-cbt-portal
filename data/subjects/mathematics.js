@@ -495,6 +495,7 @@
           trap: "Always convert to base 10 as an intermediate step before moving to another non-decimal base."
         };
       } },
+
     { q: "Evaluate 1011₂ + 1101₂ in base 2.", options: ["11000₂", "10010₂", "11100₂", "10110₂"], answer: 0,
       explanation: "Adding column by column in base 2: 1+1=10 (write 0, carry 1), 1+0+0+carry=10 (write 0, carry 1), 0+1+1+carry=11 (write 1, carry 1), 1+1+carry=11. Result is 11000₂.",
       steps: ["Align the binary numbers vertically.", "Add each column from right to left, remembering that 1 + 1 = 10₂ and 1 + 1 + 1 = 11₂.", "Result is 11000₂."], trap: "Do not treat binary addition like base 10. Remember that a sum of 2 results in a carry of 1 into the next column." },
