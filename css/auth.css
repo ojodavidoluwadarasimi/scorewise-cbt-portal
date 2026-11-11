@@ -352,24 +352,4 @@
 /* ---- Log out link in the main menu ---- */
 .sw-logout { color: var(--bad) !important; cursor: pointer; }
 .sw-logout:hover { background: var(--bad-soft) !important; }
-
-/* ---- Log out button in the menu ---- */
-.nav-logout {
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.95rem;
-  padding: 8px 16px;
-  margin-left: 6px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--bad);
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.nav-logout:hover { background: var(--bad-soft); border-color: var(--bad); }
-.nav-logout:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-.nav-logout:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 760px) {
-  .nav-logout { margin: 8px 0 0; padding: 12px 14px; text-align: left; border-radius: 14px; }
-}
+   
