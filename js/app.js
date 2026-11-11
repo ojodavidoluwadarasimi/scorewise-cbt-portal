@@ -1,6 +1,7 @@
 // ScoreWise front end: hash routing, pages, practice, mock exam and results.
 (function () {
   var app = document.getElementById("app");
+  var authReady = false;
   var t = SW.t;
 
   // Every picture used by the app. Change a file name here and nowhere else.
@@ -556,7 +557,9 @@
     if (a === "study") { setNav("study"); return SW.pages.study(view); }
     notFound();
   }
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () {
+  if (authReady) route();
+});
   (function () {
     var btn = document.getElementById("themeToggle"), root = document.documentElement;
     function current() {
@@ -579,5 +582,48 @@
     this.setAttribute("aria-expanded", open); this.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
   document.getElementById("navLinks").addEventListener("click", function () { this.classList.remove("open"); });
-  route();
+    // ---------- Authentication Gate ----------
+  async function startApp() {
+    var auth = window.ScoreWiseAuth;
+
+    if (!auth) {
+      app.textContent = "Authentication could not load. Please refresh the page.";
+      console.error("ScoreWise: Authentication module is unavailable.");
+      return;
+    }
+
+    function showPortal() {
+      document.querySelector(".site-header").style.display = "";
+      document.querySelector(".site-footer").style.display = "";
+    }
+
+    function showLogin() {
+      document.querySelector(".site-header").style.display = "none";
+      document.querySelector(".site-footer").style.display = "none";
+      auth.renderAuth(app);
+    }
+
+    auth.onSuccess = async function () {
+      authReady = true;
+      showPortal();
+      route();
+    };
+
+    try {
+      var session = await auth.getSession();
+
+      if (session) {
+        authReady = true;
+        showPortal();
+        route();
+      } else {
+        showLogin();
+      }
+    } catch (error) {
+      console.error("ScoreWise authentication check failed:", error);
+      showLogin();
+    }
+  }
+
+  startApp();
 })();
