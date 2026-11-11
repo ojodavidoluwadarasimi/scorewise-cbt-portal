@@ -183,7 +183,8 @@
           trap: "The second percentage is taken on the new price, not on the original. So the two changes do not simply cancel or subtract."
         };
       } },
-    { gen: function (R, S) {
+
+      { gen: function (R, S) {
         var B = R.pick([4000, 6000, 8000, 12000, 20000]), p = R.pick([20, 25, 50]), N = B * (1 + p / 100);
         return {
           q: "After a " + p + "% increase, the price of a pair of shoes became ₦" + S.comma(N) + ". What was the price before the increase?",
@@ -251,7 +252,7 @@
       } }
   ];
 
-  // ======================= LOGARITHMS =======================
+   // ======================= LOGARITHMS =======================
   Q.logarithms = [
     { gen: function (R, S) {
         var p = R.int(2, 4), q = R.int(2, 4), N = Math.pow(2, p) * Math.pow(3, q), right = p + "a + " + q + "b";
@@ -331,6 +332,7 @@
       ] }
   ];
 
+  
   // ======================= PROBABILITY =======================
   Q.probability = [
     { gen: function (R, S) {
@@ -415,7 +417,7 @@
   ];
 
 
-  // ======================= SURDS =======================
+// ======================= SURDS =======================
   Q.surds = [
     { gen: function (R, S) {
         var k = R.int(2, 6), m = R.pick([2, 3, 5, 6, 7]), N = k * k * m, right = k + "√" + m;
@@ -482,6 +484,146 @@
   Q.indices.push({ q: 'If 3x + 5 = 20, find x.', options: ['5', '3', '10', '15'], answer: 0, explanation: 'Subtract five from both sides to obtain 3x = 15, then divide by three. The value of x is five.', level: "jamb" });
   Q.quadratics.push({ q: 'A trader buys an item for ₦800 and sells it for ₦1,000. Find the profit percentage.', options: ['25%', '20%', '15%', '10%'], answer: 0, explanation: 'Profit is ₦200. Divide by the cost price of ₦800 and multiply by 100 to obtain 25%.', level: "jamb" });
   Q.percentages.push({ q: 'The sum of the interior angles of a triangle is', options: ['180°', '90°', '270°', '360°'], answer: 0, explanation: 'The interior angles of every Euclidean triangle add up to 180 degrees.', level: "jamb" });
-  window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
+
+})();   
+
+  // ======================= NUMBER BASES =======================
+  Q.number_bases = [
+    { gen: function (R, S) {
+        var base1 = R.pick([2, 5]), base2 = R.pick([7, 8]), val = R.int(15, 45);
+        var s1 = val.toString(base1), s2 = val.toString(base2);
+        return {
+          q: "Convert " + s1 + " base " + base1 + " to base " + base2 + ".",
+          correct: s2 + "₂".replace("2", String(base2).replace(/([0-9])/g, function(c){return "₀₁₂₃₄₅₆₇₈₉"[c];})), // clean representation or string
+          wrong: S.distract(s2, [String(Number(s2) + 1), String(Math.max(0, Number(s2) - 2)), String(s2).split("").reverse().join(""), String(Number(s2) + 10)]),
+          explanation: "First convert " + s1 + " base " + base1 + " to base 10: " + val + ". Then divide successively by " + base2 + " to get " + s2 + " base " + base2 + ".",
+          steps: ["Convert to base 10 by expanding powers of " + base1 + ".", "Divide the base 10 value (" + val + ") successively by " + base2 + " noting the remainders.", "Read the remainders bottom-up to yield " + s2 + " base " + base2 + "."],
+          trap: "Always convert to base 10 as an intermediate step before moving to another non-decimal base."
+        };
+      } },
+    { q: "Evaluate 1011₂ + 1101₂ in base 2.", options: ["11000₂", "10010₂", "11100₂", "10110₂"], answer: 0,
+      explanation: "Adding column by column in base 2: 1+1=10 (write 0, carry 1), 1+0+0+carry=10 (write 0, carry 1), 0+1+1+carry=11 (write 1, carry 1), 1+1+carry=11. Result is 11000₂.",
+      steps: ["Align the binary numbers vertically.", "Add each column from right to left, remembering that 1 + 1 = 10₂ and 1 + 1 + 1 = 11₂.", "Result is 11000₂."], trap: "Do not treat binary addition like base 10. Remember that a sum of 2 results in a carry of 1 into the next column." },
+    { gen: function (R, S) {
+        var x = R.int(2, 5), ans = 2 * x + 3;
+        return {
+          q: "If 23_" + x + " = " + ans + "₁₀, find the value of base x.",
+          correct: "x = " + x, wrong: S.distract("x = " + x, ["x = " + (x + 1), "x = " + (x - 1), "x = " + (x + 2), "x = 6"]),
+          explanation: "Expand 23_" + x + " in powers of x: 2(x) + 3(1) = " + ans + ". Solving gives 2x = " + (ans - 3) + ", so x = " + x + ".",
+          steps: ["Expand digits: 2 × x¹ + 3 × x⁰ = " + ans + ".", "Simplify: 2x + 3 = " + ans + ".", "Isolate x to get x = " + x + "."],
+          trap: "The subscript indicates the base. The digit must always be strictly less than the base (here x > 3)."
+        };
+      } }
+  ];
+
+  // ======================= SETS =======================
+  Q.sets = [
+    { gen: function (R, S) {
+        var U = R.pick([50, 60, 100]), A = R.int(25, 35), B = R.int(20, 30), both = R.int(5, 12), neither = U - (A + B - both);
+        return {
+          q: "In a class of " + U + " students, " + A + " study Economics, " + B + " study Government, and " + both + " study both. How many study neither subject?",
+          correct: String(neither), wrong: S.distract(String(neither), [String(U - A - B), String(neither + both), String(neither - 3), String(neither + 5)]),
+          explanation: "Using the principle of inclusion-exclusion, students studying at least one subject = " + A + " + " + B + " " + M + " " + both + " = " + (A + B - both) + ". Neither = " + U + " " + M + " " + (A + B - both) + " = " + neither + ".",
+          steps: ["Total studying at least one = n(E) + n(G) − n(E ∩ G) = " + (A + B - both) + ".", "Subtract from universal set U: " + U + " − " + (A + B - both) + " = " + neither + "."],
+          trap: "Do not forget to subtract the intersection (both) once. Adding A and B directly double-counts students taking both."
+        };
+      } },
+    { q: "If P = {prime numbers less than 10} and Q = {even numbers less than 10}, find P ∩ Q.", options: ["{2}", "{2, 3, 5, 7}", "{4, 6, 8}", "{}"], answer: 0,
+      explanation: "P = {2, 3, 5, 7} and Q = {2, 4, 6, 8}. Their intersection (elements in both sets) is {2}.",
+      steps: ["List elements of P: {2, 3, 5, 7}.", "List elements of Q: {2, 4, 6, 8}.", "Find common elements: {2}."], trap: "1 is not a prime number. Do not include 1 in set P." }
+  ];
+
+  // ======================= PROGRESSIONS (AP & GP) =======================
+  Q.progressions = [
+    { gen: function (R, S) {
+        var a = R.int(2, 9), d = R.int(2, 5), n = R.int(10, 20), term = a + (n - 1) * d, sum = (n / 2) * (2 * a + (n - 1) * d);
+        return {
+          q: "Find the sum of the first " + n + " terms of the AP: " + a + ", " + (a + d) + ", " + (a + 2 * d) + ", ...",
+          correct: String(sum), wrong: S.distract(String(sum), [String(sum + d * 10), String(term * n), String(sum - 20), String(sum + 50)]),
+          explanation: "First term a = " + a + ", common difference d = " + d + ", number of terms n = " + n + ". Use Sn = (n/2)[2a + (n - 1)d] to get " + sum + ".",
+          steps: ["Identify a = " + a + ", d = " + d + ", n = " + n + ".", "Apply sum formula S_n = (n/2)[2a + (n - 1)d].", "Calculate: (" + n + "/2)[2(" + a + ") + (" + (n - 1) + ")(" + d + ")] = " + sum + "."],
+          trap: "Check whether the question asks for the nth term or the sum of n terms."
+        };
+      } },
+    { gen: function (R, S) {
+        var a = R.int(2, 4), r = R.int(2, 3), n = 5, term = a * Math.pow(r, n - 1);
+        return {
+          q: "The 1st term of a Geometric Progression is " + a + " and the 3rd term is " + (a * r * r) + ". Find the 5th term.",
+          correct: String(term), wrong: S.distract(String(term), [String(term * 2), String(term + 6), String(a * r * 4), String(term / 2)]),
+          explanation: "ar² = " + (a * r * r) + " and a = " + a + ", so r² = " + (r * r) + " giving r = " + r + ". The 5th term is ar⁴ = " + a + " × " + Math.pow(r, 4) + " = " + term + ".",
+          steps: ["Use ar² = " + (a * r * r) + " to find r = " + r + ".", "Calculate 5th term T₅ = ar⁴.", "Result: " + a + " × " + Math.pow(r, 4) + " = " + term + "."],
+          trap: "In a GP, powers increase by n-1. The 5th term is ar⁴, not ar⁵."
+        };
+      } }
+  ];
+
+  // ======================= MATRICES & DETERMINANTS =======================
+  Q.matrices = [
+    { gen: function (R, S) {
+        var a = R.int(1, 5), b = R.int(1, 4), c = R.int(2, 6), d = R.int(1, 5), det = a * d - b * c;
+        return {
+          q: "Find the determinant of the matrix A = [(" + a + ", " + b + "), (" + c + ", " + d + ")].",
+          correct: String(det).replace("-", M), wrong: S.distract(String(det), [String(a * d + b * c), String(a * c - b * d), String(a + d - b - c), String(-det)]),
+          explanation: "Determinant of [a b; c d] is ad − bc = (" + a + " × " + d + ") " + M + " (" + b + " × " + c + ") = " + det + ".",
+          steps: ["Multiply main diagonal: " + a + " × " + d + " = " + (a * d) + ".", "Multiply off diagonal: " + b + " × " + c + " = " + (b * c) + ".", "Subtract: " + (a * d) + " − " + (b * c) + " = " + det + "."],
+          trap: "Always subtract ad minus bc. Reversing the order changes the sign."
+        };
+      } },
+    { q: "If M = [(2, 3), (1, 4)] and N = [(1, 0), (2, 5)], find M + N.",
+      options: ["[(3, 3), (3, 9)]", "[(2, 0), (2, 20)]", "[(3, 4), (3, 9)]", "[(1, 3), (1, 1)]"], answer: 0,
+      explanation: "Add corresponding elements: 2+1=3, 3+0=3, 1+2=3, 4+5=9. Result is [(3, 3), (3, 9)].",
+      steps: ["Add row 1 column 1: 2 + 1 = 3.", "Add corresponding elements for remaining positions."], trap: "Matrices can only be added when they have the exact same dimensions." }
+  ];
+
+  // ======================= TRIGONOMETRY =======================
+  Q.trigonometry = [
+    { q: "From a point P on level ground, the angle of elevation of the top of a vertical tower 30 m high is 30°. Find the distance of P from the base of the tower.",
+      options: ["30√3 m", "10√3 m", "15 m", "60 m"], answer: 0,
+      explanation: "tan 30° = opposite / adjacent = 30 / x. Therefore x = 30 / (1/√3) = 30√3 m.",
+      steps: ["Sketch right-angled triangle with height 30 and angle 30°.", "Use tan(30°) = 30 / x.", "Solve for x = 30 / tan(30°) = 30√3."], trap: "Remember that tan 30° = 1/√3, so x becomes 30 multiplied by √3, not divided." },
+    { q: "In triangle ABC, a = 7 cm, b = 8 cm and c = 9 cm. Find cos A using the cosine rule.",
+      options: ["2/3", "1/2", "3/4", "1/3"], answer: 0,
+      explanation: "Cosine rule: a² = b² + c² − 2bc cos A. 7² = 8² + 9² − 2(8)(9) cos A => 49 = 64 + 81 − 144 cos A => 144 cos A = 96 => cos A = 96/144 = 2/3.",
+      steps: ["Substitute side lengths into a² = b² + c² − 2bc cos A.", "Simplify numerical values: 49 = 145 − 144 cos A.", "Isolate cos A = 96 / 144 = 2/3."], trap: "Be careful with order of operations when rearranging the cosine rule formula." }
+  ];
+
+  // ======================= CALCULUS =======================
+  Q.calculus = [
+    { gen: function (R, S) {
+        var a = R.int(2, 5), n = R.int(3, 4), c = R.int(1, 10);
+        return {
+          q: "Find the derivative of y = " + a + "x" + S.sup(n) + " + " + c + "x with respect to x.",
+          correct: (a * n) + "x" + S.sup(n - 1) + " + " + c,
+          wrong: S.distract((a * n) + "x" + S.sup(n - 1) + " + " + c, [a + "x" + S.sup(n - 1) + " + " + c, (a * n) + "x" + S.sup(n) + " + " + c, (a * n) + "x" + S.sup(n - 1), a + "x" + S.sup(n)]),
+          explanation: "Use the power rule d/dx(xⁿ) = n xⁿ⁻¹. So d/dx(" + a + "x" + S.sup(n) + ") = " + (a * n) + "x" + S.sup(n - 1) + " and d/dx(" + c + "x) = " + c + ".",
+          steps: ["Multiply coefficient by power: " + a + " × " + n + " = " + (a * n) + ".", "Reduce power by 1 to get " + (n - 1) + ".", "Derivative of " + c + "x is " + c + "."],
+          trap: "Do not forget to reduce the exponent by 1 when differentiating."
+        };
+      } },
+    { q: "Evaluate ∫ (3x² + 4x − 5) dx.", options: ["x³ + 2x² − 5x + K", "3x³ + 4x² − 5x + K", "x³ + 4x² − 5x + K", "6x + 4 + K"], answer: 0,
+      explanation: "Integrate term by term: ∫3x² dx = x³, ∫4x dx = 2x², ∫-5 dx = -5x. Add constant of integration K.",
+      steps: ["Increase power by 1 and divide by new power for each term.", "3x³/3 + 4x²/2 − 5x + K = x³ + 2x² − 5x + K."], trap: "Always include the constant of integration (+ K) for indefinite integrals." }
+  ];
+
+  // ======================= STATISTICS =======================
+  Q.statistics = [
+    { gen: function (R, S) {
+        var arr = [R.int(2, 6), R.int(7, 10), R.int(11, 15), R.int(16, 20), R.int(21, 25)];
+        var sum = arr.reduce(function(a, b){return a+b;}, 0), mean = sum / arr.length;
+        return {
+          q: "Find the mean of the numbers: " + arr.join(", ") + ".",
+          correct: S.num(mean, 2), wrong: S.distract(S.num(mean, 2), [S.num(mean + 2, 2), S.num(mean - 1, 2), S.num(sum, 2), S.num(mean * 2, 2)]),
+          explanation: "Sum = " + sum + ". Number of items = " + arr.length + ". Mean = sum ÷ count = " + sum + " ÷ " + arr.length + " = " + S.num(mean, 2) + ".",
+          steps: ["Add all numbers together: " + sum + ".", "Divide by total count (" + arr.length + ").", "Result = " + S.num(mean, 2) + "."],
+          trap: "Make sure you count all items correctly in the denominator."
+        };
+      } },
+    { q: "Find the median of the set of scores: 4, 9, 2, 7, 5, 8, 1.", options: ["5", "6", "7", "4"], answer: 0,
+      explanation: "First arrange in ascending order: 1, 2, 4, 5, 7, 8, 9. Since there are 7 numbers, the median is the 4th term, which is 5.",
+      steps: ["Order the dataset: 1, 2, 4, 5, 7, 8, 9.", "Locate the middle value (n+1)/2 = 4th position.", "The 4th term is 5."], trap: "Always sort numbers in numerical order before finding the median." }
+  ];
+
+window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
   window.JAMB_QUESTIONS["mathematics"] = Q;
-})();
+
+ 
