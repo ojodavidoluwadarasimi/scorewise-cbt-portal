@@ -16,7 +16,7 @@ var SW_SUBJECTS = {
   },
   mathematics: {
     name: "Mathematics", short: "Maths", cover: "assets/images/subject-mathematics.jpg", examQuestions: 40,
-    blurb: "Indices, quadratics, percentages, logarithms and probability.",
+    blurb: "Indices, quadratics, percentages, logarithms, probability, calculus and statistics.",
     tips: [
       "Put the options back into the equation. It is often faster than solving from scratch.",
       "Learn squares up to 20 and cubes up to 10 by heart. They save seconds in many questions.",
