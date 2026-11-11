@@ -489,7 +489,7 @@
         return {
           q: "Convert " + s1 + S.sub(base1) + " to base " + base2 + ".",
           correct: s2 + S.sub(base2),
-          wrong: S.distract(s2 + S.sub(base2), [String(Number(s2) + 1) + S.sub(base2), String(Math.max(0, Number(s2) - 2)) + S.sub(base2), String(s2).split("").reverse().join("") + S.sub(base2), String(Number(s2) + 10) + S.sub(base2)]),
+          wrong: S.distract(s2, [String(Number(s2) + 1), String(Math.max(0, Number(s2) - 2)), String(s2).split("").reverse().join(""), String(Number(s2) + 10)]).map(function(item) { return item + S.sub(base2); }),
           explanation: "First convert " + s1 + " base " + base1 + " to base 10: " + val + ". Then divide successively by " + base2 + " to get " + s2 + " base " + base2 + ".",
           steps: ["Convert to base 10 by expanding powers of " + base1 + ".", "Divide the base 10 value (" + val + ") successively by " + base2 + " noting the remainders.", "Read the remainders bottom-up to yield " + s2 + " base " + base2 + "."],
           trap: "Always convert to base 10 as an intermediate step before moving to another non-decimal base."
