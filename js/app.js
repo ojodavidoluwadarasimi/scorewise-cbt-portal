@@ -582,9 +582,11 @@
     this.setAttribute("aria-expanded", open); this.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
   document.getElementById("navLinks").addEventListener("click", function () { this.classList.remove("open"); });
-    // ---------- Authentication Gate ----------
+  // ---------- Authentication Gate ----------
   async function startApp() {
     var auth = window.ScoreWiseAuth;
+    var loginVisible = false;
+    var logoutBtn = document.getElementById("logoutBtn");
 
     if (!auth) {
       app.textContent = "Authentication could not load. Please refresh the page.";
@@ -593,22 +595,69 @@
     }
 
     function showPortal() {
+      loginVisible = false;
       document.querySelector(".site-header").style.display = "";
       document.querySelector(".site-footer").style.display = "";
     }
 
     function showLogin() {
+      loginVisible = true;
       document.querySelector(".site-header").style.display = "none";
       document.querySelector(".site-footer").style.display = "none";
       auth.renderAuth(app);
     }
 
+    function showSignedOut() {
+      authReady = false;
+
+      if (location.hash !== "#/") {
+        location.hash = "#/";
+      }
+
+      if (!loginVisible) {
+        showLogin();
+      }
+    }
+
+    // Handle logout button clicks.
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async function () {
+        if (logoutBtn.disabled) return;
+
+        logoutBtn.disabled = true;
+
+        try {
+          await auth.signOut();
+          showSignedOut();
+        } catch (error) {
+          console.error("ScoreWise logout failed:", error);
+
+          alert(
+            error && error.message
+              ? "Logout failed: " + error.message
+              : "Unable to log out. Please try again."
+          );
+        } finally {
+          logoutBtn.disabled = false;
+        }
+      });
+    }
+
+    // React to Supabase authentication changes.
+    auth.onAuthStateChange(function (event, session) {
+      if (event === "SIGNED_OUT") {
+        showSignedOut();
+      }
+    });
+
+    // Handle successful registration and login.
     auth.onSuccess = async function () {
       authReady = true;
       showPortal();
       route();
     };
 
+    // Check whether a valid session already exists.
     try {
       var session = await auth.getSession();
 
