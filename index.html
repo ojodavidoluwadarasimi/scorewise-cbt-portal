@@ -11,11 +11,26 @@
   <meta name="theme-color" content="#1a56db">
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.remove("no-js");try{var t=localStorage.getItem("scorewise:theme");if(t){t=JSON.parse(t);if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
+  <!-- Temporary: shows any script error on screen. Remove after the login problem is fixed. -->
+  <script>
+  window.addEventListener("error", function (e) {
+    var box = document.getElementById("errbox");
+    if (!box) {
+      box = document.createElement("pre");
+      box.id = "errbox";
+      box.style.cssText = "position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px monospace;z-index:99999;white-space:pre-wrap";
+      document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(box); });
+      if (document.body) document.body.appendChild(box);
+    }
+    box.textContent += (e.filename || "") + ":" + (e.lineno || "") + "  " + e.message + "\n";
+  });
+  </script>
 </head>
 <body>
   <a class="btn btn-primary" href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-999px'">Skip to content</a>
@@ -66,52 +81,52 @@
     <div class="btn-row"><button class="btn btn-soft btn-block" id="calcClose" type="button">Close calculator</button></div>
   </dialog>
 
-  <script src="data/courses.js"></script>
-  <script src="data/subjects.js"></script>
-  <script src="data/subjects/english.js" onerror="void 0"></script>
-  <script src="data/questions/english.js" onerror="void 0"></script>
-  <script src="data/subjects/mathematics.js" onerror="void 0"></script>
-  <script src="data/questions/mathematics.js" onerror="void 0"></script>
-  <script src="data/subjects/physics.js" onerror="void 0"></script>
-  <script src="data/questions/physics.js" onerror="void 0"></script>
-  <script src="data/subjects/chemistry.js" onerror="void 0"></script>
-  <script src="data/questions/chemistry.js" onerror="void 0"></script>
-  <script src="data/subjects/biology.js" onerror="void 0"></script>
-  <script src="data/questions/biology.js" onerror="void 0"></script>
-  <script src="data/subjects/economics.js" onerror="void 0"></script>
-  <script src="data/questions/economics.js" onerror="void 0"></script>
-  <script src="data/subjects/government.js" onerror="void 0"></script>
-  <script src="data/questions/government.js" onerror="void 0"></script>
-  <script src="data/subjects/history.js" onerror="void 0"></script>
-  <script src="data/questions/history.js" onerror="void 0"></script>
-  <script src="data/subjects/geography.js" onerror="void 0"></script>
-  <script src="data/questions/geography.js" onerror="void 0"></script>
-  <script src="data/subjects/agriculture.js" onerror="void 0"></script>
-  <script src="data/questions/agriculture.js" onerror="void 0"></script>
-  <script src="data/subjects/literature.js" onerror="void 0"></script>
-  <script src="data/questions/literature.js" onerror="void 0"></script>
-  <script src="data/subjects/commerce.js" onerror="void 0"></script>
-  <script src="data/questions/commerce.js" onerror="void 0"></script>
-  <script src="data/subjects/accounting.js" onerror="void 0"></script>
-  <script src="data/questions/accounting.js" onerror="void 0"></script>
-  <script src="data/subjects/crk.js"></script>
-  <script src="data/questions/crk.js"></script>
-  <script src="data/subjects/irk.js"></script>
-  <script src="data/questions/irk.js"></script>
-  <script src="data/subjects/french.js"></script>
-  <script src="data/questions/french.js"></script>
-  <script src="data/subjects/fine-art.js"></script>
-  <script src="data/questions/fine-art.js"></script>
-<script src="js/util.js"></script>
+  <script defer src="data/courses.js" onerror="void 0"></script>
+  <script defer src="data/subjects.js" onerror="void 0"></script>
+  <script defer src="data/subjects/english.js" onerror="void 0"></script>
+  <script defer src="data/questions/english.js" onerror="void 0"></script>
+  <script defer src="data/subjects/mathematics.js" onerror="void 0"></script>
+  <script defer src="data/questions/mathematics.js" onerror="void 0"></script>
+  <script defer src="data/subjects/physics.js" onerror="void 0"></script>
+  <script defer src="data/questions/physics.js" onerror="void 0"></script>
+  <script defer src="data/subjects/chemistry.js" onerror="void 0"></script>
+  <script defer src="data/questions/chemistry.js" onerror="void 0"></script>
+  <script defer src="data/subjects/biology.js" onerror="void 0"></script>
+  <script defer src="data/questions/biology.js" onerror="void 0"></script>
+  <script defer src="data/subjects/economics.js" onerror="void 0"></script>
+  <script defer src="data/questions/economics.js" onerror="void 0"></script>
+  <script defer src="data/subjects/government.js" onerror="void 0"></script>
+  <script defer src="data/questions/government.js" onerror="void 0"></script>
+  <script defer src="data/subjects/history.js" onerror="void 0"></script>
+  <script defer src="data/questions/history.js" onerror="void 0"></script>
+  <script defer src="data/subjects/geography.js" onerror="void 0"></script>
+  <script defer src="data/questions/geography.js" onerror="void 0"></script>
+  <script defer src="data/subjects/agriculture.js" onerror="void 0"></script>
+  <script defer src="data/questions/agriculture.js" onerror="void 0"></script>
+  <script defer src="data/subjects/literature.js" onerror="void 0"></script>
+  <script defer src="data/questions/literature.js" onerror="void 0"></script>
+  <script defer src="data/subjects/commerce.js" onerror="void 0"></script>
+  <script defer src="data/questions/commerce.js" onerror="void 0"></script>
+  <script defer src="data/subjects/accounting.js" onerror="void 0"></script>
+  <script defer src="data/questions/accounting.js" onerror="void 0"></script>
+  <script defer src="data/subjects/crk.js" onerror="void 0"></script>
+  <script defer src="data/questions/crk.js" onerror="void 0"></script>
+  <script defer src="data/subjects/irk.js" onerror="void 0"></script>
+  <script defer src="data/questions/irk.js" onerror="void 0"></script>
+  <script defer src="data/subjects/french.js" onerror="void 0"></script>
+  <script defer src="data/questions/french.js" onerror="void 0"></script>
+  <script defer src="data/subjects/fine-art.js" onerror="void 0"></script>
+  <script defer src="data/questions/fine-art.js" onerror="void 0"></script>
+<script defer src="js/util.js"></script>
 
-<script src="js/engine.js"></script>
+<script defer src="js/engine.js"></script>
 
-<script src="js/study.js"></script>
+<script defer src="js/study.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 
-<script src="js/auth.js"></script>
+<script defer src="js/auth.js"></script>
 
-<script src="js/app.js"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>
