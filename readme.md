@@ -2,7 +2,7 @@
 
 ScoreWise is a computer based test (CBT) practice portal for students preparing for JAMB UTME, Post UTME and 100 and 200 level university exams. It combines short lessons, tricky JAMB style questions with full corrections, and a mock exam that looks and behaves like the real CBT.
 
-Live site: https://scorewise-cbt-portal.netlify.app/
+Live site: https://scorewise-cbt-portal.vercel.app/
 
 > ScoreWise is an independent study tool. It is not run or endorsed by JAMB or any university. Questions are original practice questions, not official past questions. Always confirm exam details on the official JAMB website.
 
