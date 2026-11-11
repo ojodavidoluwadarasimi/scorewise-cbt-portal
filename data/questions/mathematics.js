@@ -488,19 +488,6 @@
 })();   
 
   // ======================= NUMBER BASES =======================
-  Q.number_bases = [
-    { gen: function (R, S) {
-        var base1 = R.pick([2, 5]), base2 = R.pick([7, 8]), val = R.int(15, 45);
-        var s1 = val.toString(base1), s2 = val.toString(base2);
-        return {
-          q: "Convert " + s1 + " base " + base1 + " to base " + base2 + ".",
-          correct: s2 + "₂".replace("2", String(base2).replace(/([0-9])/g, function(c){return "₀₁₂₃₄₅₆₇₈₉"[c];})), // clean representation or string
-          wrong: S.distract(s2, [String(Number(s2) + 1), String(Math.max(0, Number(s2) - 2)), String(s2).split("").reverse().join(""), String(Number(s2) + 10)]),
-          explanation: "First convert " + s1 + " base " + base1 + " to base 10: " + val + ". Then divide successively by " + base2 + " to get " + s2 + " base " + base2 + ".",
-          steps: ["Convert to base 10 by expanding powers of " + base1 + ".", "Divide the base 10 value (" + val + ") successively by " + base2 + " noting the remainders.", "Read the remainders bottom-up to yield " + s2 + " base " + base2 + "."],
-          trap: "Always convert to base 10 as an intermediate step before moving to another non-decimal base."
-        };
-      } },
     { q: "Evaluate 1011₂ + 1101₂ in base 2.", options: ["11000₂", "10010₂", "11100₂", "10110₂"], answer: 0,
       explanation: "Adding column by column in base 2: 1+1=10 (write 0, carry 1), 1+0+0+carry=10 (write 0, carry 1), 0+1+1+carry=11 (write 1, carry 1), 1+1+carry=11. Result is 11000₂.",
       steps: ["Align the binary numbers vertically.", "Add each column from right to left, remembering that 1 + 1 = 10₂ and 1 + 1 + 1 = 11₂.", "Result is 11000₂."], trap: "Do not treat binary addition like base 10. Remember that a sum of 2 results in a carry of 1 into the next column." },
