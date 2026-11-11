@@ -49,6 +49,7 @@
         <a href="#/mistakes" data-nav="mistakes">Mistakes</a>
         <a href="#/study" data-nav="study">Study help</a>
         <a href="#/tips" data-nav="tips">Exam tips</a>
+        <button class="nav-logout" id="logoutBtn" type="button">Log out</button>
       </nav>
       <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false"><span class="knob"></span></button>
@@ -129,5 +130,23 @@
 <script defer src="js/auth.js"></script>
 
 <script defer src="js/app.js"></script>
+
+<script>
+/* Log out: signs the user out, then reloads so the login screen appears. */
+document.addEventListener("click", async function (e) {
+  var btn = e.target.closest && e.target.closest("#logoutBtn");
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = "Logging out...";
+  try { await window.ScoreWiseAuth.signOut(); } catch (err) {}
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf("sb-") === 0) localStorage.removeItem(k);
+    });
+  } catch (err) {}
+  location.hash = "#/";
+  location.reload();
+});
+</script>
 </body>
-</html>
+    </html>
