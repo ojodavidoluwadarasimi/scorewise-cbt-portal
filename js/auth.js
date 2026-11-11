@@ -170,8 +170,13 @@
               message.textContent = "Signed in. Opening ScoreWise...";
             }
 
-            if (typeof auth.onSuccess === "function") {
-              await auth.onSuccess();
+            if (
+  typeof auth.onSuccess === "function" &&
+  (!isSignup || data.session)
+) {
+  await auth.onSuccess();
+            }
+            
             }
           } catch (error) {
             message.textContent = error && error.message
