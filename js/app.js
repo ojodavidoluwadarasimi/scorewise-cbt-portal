@@ -499,13 +499,13 @@
   var CONTACT_EMAIL = "ojodavidoluwadarasimi100@gmail.com"; // Put your support email here and it will show on the Terms page.
   function about() {
     setNav("");
-    view('<div class="section"><div class="section-head"><div class="eyebrow">About ScoreWise</div><h1>Practise like it is the real computer test</h1><p class="lead">ScoreWise helps JAMB, Post UTME and university students learn a topic, then test themselves under exam conditions.</p></div>' +
+    view('<div class="section"><div class="section-head"><div class="eyebrow">About ScoreWise</div><h1>Practise like it is the real computer test</h1><p class="lead">ScoreWise helps JAMB students learn a topic, then test themselves under exam conditions.</p></div>' +
       '<div class="grid grid-2">' +
       '<div class="card"><h3>What it does</h3><p class="muted">It gives you short, clear lessons for each subject, worked examples, fast tips, and tricky practice questions with full corrections. You can sit a timed mock exam with a question palette, flags and an on screen calculator.</p></div>' +
       '<div class="card"><h3>How questions work</h3><p class="muted">Many questions are reworded or rebuilt with new numbers every time you practise. That means you cannot memorise an answer. You have to understand the method, which is how you beat tricky questions on the day.</p></div>' +
       '<div class="card"><h3>Your progress</h3><p class="muted">Your results, topic progress and mistakes notebook are saved on your own device.</p></div>' +
       '<div class="card"><h3>What it is not</h3><p class="muted">ScoreWise is an independent study tool. It is not run or endorsed by JAMB or any university, and the practice questions are original, not official past questions.</p></div></div>' +
-      '<div class="card founder" style="margin-top:28px"><img src="assets/images/profile.png" alt="Ojo David Oluwadarasimi" width="170" height="170"><div><div class="eyebrow">Built by</div><h3>Ojo David Oluwadarasimi</h3><p class="muted">I am the person behind ScoreWise. I am a software engineer, and I built this site so that students can practise for JAMB mock exams on a screen that feels like the real computer based exam, with questions that make you think instead of memorise.</p></div></div>' +
+      '<div class="card founder" style="margin-top:28px"><img src="assets/images/profile.png" alt="Ojo David Oluwadarasimi" width="170" height="170"><div><div class="eyebrow">Built by</div><h3>Ojo David Oluwadarasimi</h3><p class="muted">I am the person behind ScoreWise. I am an aspiring software engineer, and I built this site so that students can practise for JAMB Exams on a screen that feels like the real computer based exam, with questions that make you think instead of memorise.</p></div></div>' +
       '<h2 style="margin-top:38px">How it works</h2><div class="steps">' +
       step("Pick your course", "We show the subjects for your course. Choose any optional ones.", 0) +
       step("Learn the topic", "Read the notes, study the worked examples and learn the fast tips.", 0) +
