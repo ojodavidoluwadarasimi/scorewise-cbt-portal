@@ -12,7 +12,7 @@
   justify-content: center;
   gap: 20px;
   background:
-    radial-gradient(420px 420px at 50% 40%, var(--glow), transparent 70%),
+    radial-gradient(420px 420px at 50% 40%, var(--glow), transparent 50%),
     var(--bg);
   transition: opacity .55s ease, visibility .55s ease;
 }
@@ -47,7 +47,7 @@ html.no-js .sw-loader { display: none; }
 }
 .sw-reveal.sw-in { opacity: 1; transform: none; }
 
-.site-header { animation: swHeadIn .6s cubic-bezier(.2, .8, .2, 1) both; }
+.site-header { animation: swHeadIn .6s cubic-bezier(.2, .8, .2, 1) backwards; }
 @keyframes swHeadIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Smaller theme toggle ---------- */
@@ -83,7 +83,7 @@ html.no-js .sw-loader { display: none; }
   position: fixed;
   inset: 0;
   z-index: 65;
-  background: rgba(5, 12, 24, .45);
+  background: transparent;
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   opacity: 0;
@@ -95,6 +95,7 @@ html.sw-lock { overflow: hidden; }
 
 /* ---------- Side menu on phones: slides in from the right ---------- */
 @media (max-width: 760px) {
+  .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
   .nav-links {
     position: fixed;
     top: 10px;
@@ -109,11 +110,9 @@ html.sw-lock { overflow: hidden; }
     gap: 4px;
     padding: 18px 12px 14px;
     border-radius: 22px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, .93);
-    -webkit-backdrop-filter: blur(22px) saturate(1.6);
-    backdrop-filter: blur(22px) saturate(1.6);
-    box-shadow: 0 30px 60px -20px rgba(20, 60, 160, .5);
+    border: 1.5px solid #aebfe0;
+    background: #ffffff;
+    box-shadow: 0 0 0 100vmax rgba(5, 12, 24, .45), 0 30px 60px -20px rgba(20, 60, 160, .6);
     transform: translateX(calc(100% + 30px));
     visibility: hidden;
     transition: transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .45s;
@@ -157,9 +156,13 @@ html.sw-lock { overflow: hidden; }
     font-size: 1rem;
   }
 }
-:root[data-theme="dark"] .nav-links { background: rgba(10, 20, 41, .93); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); }
+:root[data-theme="dark"] .nav-links { background: #14264d; border-color: rgba(120, 170, 255, .55); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6), 0 30px 60px -20px rgba(0, 0, 0, .9); }
+:root[data-theme="dark"] .nav-links a[aria-current="page"] { background: rgba(91, 155, 255, .22); color: #9cc2ff; }
+:root[data-theme="dark"] .nav-links a:hover { background: rgba(255, 255, 255, .07); }
+:root[data-theme="dark"] .nav-logout { border-color: rgba(255, 123, 134, .5); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .nav-links { background: rgba(10, 20, 41, .93); }
+  :root:not([data-theme="light"]) .nav-links { background: #14264d; border-color: rgba(120, 170, 255, .55); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6), 0 30px 60px -20px rgba(0, 0, 0, .9); }
+  :root:not([data-theme="light"]) .nav-links a[aria-current="page"] { background: rgba(91, 155, 255, .22); color: #9cc2ff; }
 }
 
 /* ---------- Welcome pop up ---------- */
