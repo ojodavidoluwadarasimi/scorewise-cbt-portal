@@ -125,7 +125,7 @@
     setNav("home");
     view(
       '<section class="hero"><div class="hero-grid"><div>' +
-      '<div class="eyebrow">For JAMB, Post UTME and university</div>' +
+      '<div class="eyebrow">For JAMB and Postutme Students</div>' +
       '<h1>Study smart and <span class="typed" id="typed"></span><span class="caret"></span></h1>' +
       '<p class="lead">Choose your course, learn each topic in plain English, then practise questions that show you the full working. Sit mock computer based tests until the real one feels familiar.</p>' +
       '<div class="btn-row"><a class="btn btn-primary" href="#/courses">Pick my course</a><a class="btn btn-soft" href="#/exam">Try a mock exam</a></div>' +
@@ -135,8 +135,7 @@
       '<section class="section"><div class="section-head" data-reveal="up"><div class="eyebrow">Who it is for</div><h2>One place for every stage</h2></div><div class="grid grid-3">' +
       aud("JAMB", "UTME candidates", "Study the subjects for your course and practise at the real exam pace: about 40 seconds a question.", 0) +
       aud("PU", "Post UTME candidates", "Switch to a pace and format that suits your university screening test.", 120) +
-      aud("100L", "100 and 200 level", "Revise your first and second year courses with clear notes and practice.", 240) +
-      "</div></section>" +
+    
 
       '<section class="section"><div class="section-head" data-reveal="up"><div class="eyebrow">How it works</div><h2>Three simple steps</h2></div><div class="steps">' +
       step("Pick your course", "We show the subjects JAMB asks for that course. Choose any optional ones.", 0) +
