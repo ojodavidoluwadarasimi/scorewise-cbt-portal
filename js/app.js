@@ -47,7 +47,7 @@
   function typeHero() {
     var el = document.getElementById("typed");
     if (!el) return;
-    var words = ["pass JAMB.", "ace Post UTME.", "own 100 level.", "score higher."], w = 0, c = 0, del = false;
+    var words = ["pass JAMB.", "own 100 level.", "score higher."], w = 0, c = 0, del = false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
     function tick() {
       var word = words[w];
