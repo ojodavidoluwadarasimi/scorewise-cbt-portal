@@ -312,7 +312,7 @@
         : '<div class="card empty">' + pic(IMG.desk, "A student studying at a desk") + '<h3 style="margin-top:14px">Your notebook is empty</h3><p class="muted">Practise a topic and any questions you miss will be saved here.</p><a class="btn btn-primary" href="#/courses">Start practising</a></div>') + "</div>");
   }
 
-  // ---------- Mock exam ----------
+  // ---------- Jamb Mock exam ----------
   function examSetup(csv) {
     setNav("exam");
     var avail = SW.available(), pre = csv ? csv.split(",") : ["english"];
