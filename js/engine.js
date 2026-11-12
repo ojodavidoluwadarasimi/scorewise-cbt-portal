@@ -1,7 +1,7 @@
 // Practice and exam logic: building question sets, timing, scoring and saving progress.
 SW.engine = (function () {
   var PRESETS = {
-    utme: { label: "JAMB UTME simulation", secondsPerQuestion: 40, note: "180 questions in 2 hours: 60 Use of English questions and 40 questions in each of three other subjects." },
+    utme: { label: "JAMB UTME style", secondsPerQuestion: 40, note: "About 40 seconds a question, like the real UTME." },
     post: { label: "Post UTME relaxed", secondsPerQuestion: 60, note: "A calmer pace. Many university screening tests are shorter, so confirm yours with your school." },
     drill: { label: "Quick drill", secondsPerQuestion: 30, note: "Short and fast. Good for a daily warm up." }
   };
@@ -52,6 +52,25 @@ SW.engine = (function () {
     return out;
   }
 
+  // A fresh practice set for one topic. Questions you have not seen yet come first, so "try again"
+  // gives new questions. When the topic runs out, the cycle restarts and the wording changes again.
+  function fresh(subjectId, topic, levelFilter, n) {
+    var pool = [];
+    (topic.questions || []).forEach(function (def, i) { if (wanted(def, levelFilter)) pool.push(i); });
+    var size = Math.min(n || 10, pool.length), skey = subjectId + ":" + topic.id + ":" + (levelFilter || "all");
+    var seenAll = SW.store.get("seen", {}), seen = (seenAll[skey] || []).filter(function (i) { return pool.indexOf(i) !== -1; });
+    var unseen = SW.shuffle(pool.filter(function (i) { return seen.indexOf(i) === -1; }));
+    var pick;
+    if (unseen.length >= size) { pick = unseen.slice(0, size); seen = seen.concat(pick); }
+    else {
+      var older = SW.shuffle(pool.filter(function (i) { return unseen.indexOf(i) === -1; }));
+      pick = unseen.concat(older.slice(0, size - unseen.length));
+      seen = pick.slice();
+    }
+    seenAll[skey] = seen; SW.store.set("seen", seenAll);
+    return SW.shuffle(items(subjectId, topic, pick, levelFilter));
+  }
+
   function subjectPool(subjectId, levelFilter) {
     var c = SW.content(subjectId), out = [];
     if (!c) return out;
@@ -65,8 +84,7 @@ SW.engine = (function () {
     var all = [], perSubject = {};
     subjectIds.forEach(function (id) {
       var pool = SW.shuffle(subjectPool(id, levelFilter));
-      var requested = typeof count === "object" ? Number(count[id] || 0) : Number(count);
-      var take = Math.min(requested, pool.length);
+      var take = Math.min(count, pool.length);
       perSubject[id] = pool.slice(0, take);
       all = all.concat(perSubject[id]);
     });
@@ -99,9 +117,6 @@ SW.engine = (function () {
     var marks = 0;
     exam.subjects.forEach(function (id) { marks += result.bySubject[id].marks; });
     result.marks = marks;
-    result.incorrect = result.answered - result.correct;
-    result.unanswered = result.total - result.answered;
-    result.percentage = result.total ? Math.round((result.correct / result.total) * 100) : 0;
     result.outOf = exam.subjects.length * 100;
     return result;
   }
@@ -145,12 +160,12 @@ SW.engine = (function () {
 
   function saveHistory(exam, result) {
     var h = SW.store.get("history", []);
-    h.unshift({ at: Date.now(), subjects: exam.subjects, marks: result.marks, outOf: result.outOf, correct: result.correct, total: result.total, elapsedSeconds: exam.elapsedSeconds || 0, unanswered: result.unanswered, incorrect: result.incorrect });
+    h.unshift({ at: Date.now(), subjects: exam.subjects, marks: result.marks, outOf: result.outOf, correct: result.correct, total: result.total });
     SW.store.set("history", h.slice(0, 20));
   }
 
   return {
-    PRESETS: PRESETS, realise: realise, items: items, subjectPool: subjectPool, buildExam: buildExam, key: key, score: score,
+    PRESETS: PRESETS, realise: realise, items: items, fresh: fresh, subjectPool: subjectPool, buildExam: buildExam, key: key, score: score,
     recordTopic: recordTopic, topicProgress: topicProgress, subjectProgress: subjectProgress,
     noteResult: noteResult, mistakeItems: mistakeItems, saveHistory: saveHistory
   };
