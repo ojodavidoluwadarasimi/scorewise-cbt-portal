@@ -1,208 +1,385 @@
-// Use of English content: comprehension, concord, vocabulary, tenses, idioms and figures of speech.
-window.JAMB_CONTENT = window.JAMB_CONTENT || {};
-window.JAMB_CONTENT["english"] = {
-  topics: [
-    {
-      id: "comprehension",
-      title: "Comprehension passages",
-      summary: "How to read a passage quickly and answer questions on facts, reasons and inference.",
-      passages: {
-        p1: "Every morning, before the sun was fully up, Mama Tolu arrived at Ketu market and arranged her tomatoes in neat red pyramids. She had sold tomatoes for twenty years, and she knew that a tidy stall attracted more buyers than a loud voice. At the end of each day she put a small part of her earnings into a tin box, even on days when business was slow. When her son Tolu passed his school examinations, she opened the tin box and paid his fees without borrowing from anyone. 'Small money, kept every day, becomes big money,' she liked to tell the young traders around her. Some laughed at her habit, but none of them could pay school fees on time.",
-        p2: "The debate club at Unity College meets every Thursday after classes. Last term, the members argued about whether students should be allowed to use phones in school. Ada spoke first. She said that phones could help students look up difficult words and watch short lessons. Chuka disagreed. He said that phones disturbed lessons and that many students used them for games instead of study. The judges did not choose a winner on the strength of loud speeches. They praised the speaker who gave clear reasons and listened carefully to the other side. At the end, the club agreed that phones should be allowed in the library only."
-      },
-      lesson: [
-        { h: "A simple plan for any passage" },
-        { p: "Comprehension questions test whether you can find facts, understand reasons and work out what the writer means without saying it directly. You do not need to understand every word. You need to find the right sentence quickly. A good plan saves minutes that you can use on harder questions." },
-        { ol: ["Read the questions first, so you know what to look for.", "Read the passage once at a steady pace, marking the lines that answer each question.", "Go back to the marked lines and choose the option that matches the passage, not the option that you think is true in real life."] },
-        { h: "Three kinds of question" },
-        { table: { head: ["Kind", "What it asks", "How to answer"], rows: [["Fact", "What, who, when, where", "Find the exact words in the passage"], ["Reason", "Why something happened", "Look for words such as because, so and since"], ["Inference", "What the writer suggests", "Choose the option the passage supports without stating it"]] } },
-        { p: "Wrong options often use words from the passage but change the meaning. Read each option fully and check it against the lines you marked. An option that is true but not mentioned in the passage is still wrong." },
-        { h: "Words in context" },
-        { p: "When a question asks the meaning of a word in the passage, read the whole sentence and the sentence before it. Replace the word with each option and see which one keeps the sense of the sentence." },
-        { example: { q: "Passage: 'The old man walked slowly because his knee hurt.' Why did he walk slowly?", steps: "The word because points to the reason. The reason given is that his knee hurt.", a: "His knee hurt." } },
-        { tip: "The answer is always in the passage. If you are choosing between two options, pick the one you can point to in a specific line." }
-      ],
-      fastTips: [
-        "Read the questions before the passage so that you read with a purpose.",
-        "Reason questions often hide the answer next to words such as because, since and so.",
-        "Never use outside knowledge. The passage is the only authority."
-      ],
-      questions: [
-        { q: "According to the passage, what did Mama Tolu believe attracted more buyers?", passageId: "p1", options: ["A loud voice", "Low prices", "Early arrival at the market", "A tidy stall"], answer: 3, explanation: "The passage says she knew that a tidy stall attracted more buyers than a loud voice." },
-        { q: "Why did Mama Tolu save money even on slow days?", passageId: "p1", options: ["She wanted a bigger stall", "She did not trust the other traders", "She believed small savings made every day would grow into large savings", "She wanted the young traders to copy her"], answer: 2, explanation: "Her saying, 'Small money, kept every day, becomes big money,' shows that she believed small daily savings grow.", trap: "Option D is mentioned as something she told the young traders, but it is not the reason she saved." },
-        { q: "What does the last sentence suggest about the young traders?", passageId: "p1", options: ["They were lazy workers", "They sold fewer tomatoes than she did", "They had no children", "They did not save regularly"], answer: 3, explanation: "They laughed at her habit of saving, yet none could pay school fees on time. This suggests that they did not save regularly." },
-        { q: "When does the debate club at Unity College meet?", passageId: "p2", options: ["Every Thursday after classes", "Every Thursday morning", "Once each term", "Every day after school"], answer: 0, explanation: "The first sentence says that the club meets every Thursday after classes." },
-        { q: "Whom did the judges praise?", passageId: "p2", options: ["The loudest speaker", "The speaker who gave clear reasons and listened to the other side", "The speaker who spoke first", "The speaker who used a phone"], answer: 1, explanation: "The judges praised the speaker who gave clear reasons and listened carefully to the other side." },
-        { q: "Which statement best describes Chuka's opinion?", passageId: "p2", options: ["Phones help students learn new words", "Phones should be banned from the library", "Phones can harm learning in class", "Phones should be given to every student"], answer: 2, explanation: "Chuka said that phones disturbed lessons and that many students used them for games instead of study. So he believed they can harm learning.", trap: "Option A is Ada's opinion, not Chuka's." }
-      ]
-    },
-    {
-      id: "concord",
-      title: "Concord (subject and verb agreement)",
-      summary: "Making the verb agree with its real subject, including tricky cases.",
-      lesson: [
-        { h: "The basic rule" },
-        { p: "A singular subject takes a singular verb and a plural subject takes a plural verb. The difficulty is that other words often stand between the subject and the verb. Find the real subject first, then choose the verb. Words in a phrase such as of the boys, together with her friends or as well as the driver do not change the real subject." },
-        { h: "Tricky cases that JAMB likes" },
-        { table: { head: ["Pattern", "Rule", "Example"], rows: [["Each, every, either, neither, one of", "Singular verb", "Each of the girls has a prize."], ["Neither ... nor, either ... or", "Verb agrees with the nearer subject", "Neither the manager nor the workers were present."], ["A number of", "Plural verb", "A number of students are absent."], ["The number of", "Singular verb", "The number of applicants has increased."], ["Subjects ending in s but singular", "Singular verb", "Physics is my favourite subject. The news is good."]] } },
-        { p: "Collective nouns such as team, class and committee take a singular verb when they act as one unit, and a plural verb when the members act separately. In most JAMB questions the singular choice is the one expected." },
-        { h: "How to check quickly" },
-        { p: "Cross out the phrase between the subject and the verb. Read the sentence again with only the subject and the verb. The right choice will now sound correct." },
-        { example: { q: "The teacher, together with her students, ______ going on a trip.", steps: "Cross out the phrase together with her students. The sentence becomes: The teacher ______ going on a trip. The subject is teacher, which is singular.", a: "is" } },
-        { tip: "A number of means many, so it is plural. The number of means the total, so it is singular. Learn this pair, because it appears again and again." }
-      ],
-      fastTips: [
-        "Cross out the words between the subject and the verb, then read the sentence again.",
-        "Each, every, either, neither and one of always take a singular verb.",
-        "With neither and nor, or either and or, the verb follows the subject that is nearer to it."
-      ],
-      questions: [
-        { q: "The teacher, together with her students, ______ going on a trip.", options: ["are", "is", "were", "have"], answer: 1, explanation: "The real subject is teacher, which is singular. The phrase together with her students does not change it, so the verb is is." },
-        { q: "Each of the girls ______ a prize.", options: ["have", "were given", "are given", "has"], answer: 3, explanation: "Each is singular, so it takes has. The phrase of the girls does not change that." },
-        { q: "Neither the manager nor the workers ______ present at the meeting.", options: ["was", "is", "were", "has been"], answer: 2, explanation: "With neither and nor, the verb agrees with the nearer subject. The nearer subject is workers, which is plural, so we use were." },
-        { q: "The number of applicants ______ increased this year.", options: ["have", "has", "are", "were"], answer: 1, explanation: "The number of means the total, so it is singular and takes has.", trap: "Do not confuse it with a number of, which means many and takes a plural verb." },
-        { q: "Physics ______ my favourite subject.", options: ["are", "were", "is", "have been"], answer: 2, explanation: "Physics ends in s but it is the name of one subject, so it is singular and takes is." },
-        { q: "A number of students ______ absent from school today.", options: ["was", "is", "has been", "were"], answer: 3, explanation: "A number of means many students, so the subject is plural and the verb is were." }
-      ]
-    },
-    {
-      id: "vocabulary",
-      title: "Vocabulary: synonyms and antonyms",
-      summary: "Choosing words with the same or opposite meaning, using the sentence as your guide.",
-      lesson: [
-        { h: "What the question asks" },
-        { p: "A synonym is a word with nearly the same meaning. An antonym is a word with the opposite meaning. In JAMB, the word is shown in a sentence, usually in capital letters, and you choose the option that fits. Always read the full sentence, because many words have more than one meaning." },
-        { h: "A reliable method" },
-        { ol: ["Read the whole sentence and say in your own words what the capitalised word means here.", "Check the question: does it ask for the same meaning or the opposite meaning?", "Put each option into the sentence and keep the one that makes sense.", "Remove options that are only related to the topic but do not mean the same thing."] },
-        { p: "Watch out for the opposite trap. If the question asks for an antonym, the synonym is usually included as an option. Read the question word again before you choose." },
-        { h: "Building your word power" },
-        { p: "Learn a few new words every day, with a sentence for each. Learn common prefixes: un, dis, in, im and mis often make the opposite meaning, as in happy and unhappy, or honest and dishonest. Reading news and stories in simple English also builds your vocabulary faster than memorising lists." },
-        { example: { q: "Choose the word closest in meaning to DILIGENT: lazy, hardworking, clever, quiet.", steps: "A diligent student works carefully and with effort. Hardworking matches that meaning.", a: "hardworking" } },
-        { tip: "Check whether the question asks for the same meaning or the opposite meaning before you look at the options. Many marks are lost by answering the wrong question." }
-      ],
-      fastTips: [
-        "Say the sentence in your own words first, then match it to an option.",
-        "Check for synonym or antonym in the question, because both kinds of options appear together.",
-        "Learn five new words a day, each with a sentence of your own."
-      ],
-      questions: [
-        { q: "Choose the word closest in meaning to the word in capitals. The manager gave a CANDID answer.", options: ["secret", "frank", "long", "angry"], answer: 1, explanation: "Candid means honest and direct. Frank has the same meaning." },
-        { q: "Choose the word opposite in meaning to the word in capitals. Fresh water is SCARCE in that village.", options: ["rare", "limited", "abundant", "costly"], answer: 2, explanation: "Scarce means not enough. The opposite is abundant, which means plenty.", trap: "Rare and limited are synonyms of scarce. The question asks for the opposite." },
-        { q: "Choose the word closest in meaning to the word in capitals. Ngozi is a DILIGENT student.", options: ["lazy", "clever", "hardworking", "quiet"], answer: 2, explanation: "Diligent means careful and hardworking." },
-        { q: "Choose the word opposite in meaning to the word in capitals. The chairman was very GENEROUS.", options: ["kind", "rich", "gentle", "stingy"], answer: 3, explanation: "Generous means willing to give. The opposite is stingy, which means unwilling to give." },
-        { q: "Choose the word closest in meaning to the word in capitals. The instruction was AMBIGUOUS.", options: ["clear", "unclear", "loud", "simple"], answer: 1, explanation: "Ambiguous means having more than one possible meaning, so it is unclear." },
-        { q: "Choose the word opposite in meaning to the word in capitals. The museum keeps many ANCIENT tools.", options: ["old", "strange", "historic", "modern"], answer: 3, explanation: "Ancient means very old. The opposite is modern.", trap: "Old and historic are close to ancient, so they are the wrong direction." }
-      ]
-    },
-    {
-      id: "tenses",
-      title: "Tenses and verb forms",
-      summary: "Choosing the right tense using time words, backshift in reported speech and conditionals.",
-      lesson: [
-        { h: "Match the tense to the time word" },
-        { p: "Most tense questions contain a clue. Look for words such as yesterday, since, for, by the time, already and when. Each clue points to one or two tenses. Read the clue first, then choose." },
-        { table: { head: ["Clue", "Tense to use", "Example"], rows: [["yesterday, last week, ago", "Simple past", "They went to Abuja yesterday."], ["since, for, already, just", "Present perfect", "She has lived here since 2019."], ["by the time, before (past event)", "Past perfect", "By the time we arrived, the film had started."], ["when (a short event) interrupts a longer one", "Past continuous", "I was doing my homework when the light went off."]] } },
-        { h: "Reported speech and conditionals" },
-        { p: "When the reporting verb is in the past, the verb in the report moves one step back in time. Am or is becomes was, will becomes would, and the simple past becomes the past perfect. Words such as today and tomorrow also change to that day and the next day." },
-        { p: "For an unreal present situation, use if with the simple past and would in the other part of the sentence. In this pattern, JAMB expects were after I, he, she and it: If I were you, I would study harder." },
-        { example: { q: "'I am tired,' said Bola. Report this sentence.", steps: "The reporting verb said is in the past, so am moves back to was, and I becomes she.", a: "Bola said that she was tired." } },
-        { tip: "Find the time word first. Since and for need the present perfect, and yesterday needs the simple past, so you can often answer before reading the options." }
-      ],
-      fastTips: [
-        "Underline the time word, because it decides the tense.",
-        "Since and for with an unfinished time need the present perfect.",
-        "In unreal if sentences, use were for every person."
-      ],
-      questions: [
-        { q: "She ______ in this town since 2019.", options: ["lives", "lived", "is living", "has lived"], answer: 3, explanation: "The word since points to the present perfect, so the correct form is has lived." },
-        { q: "By the time we arrived, the film ______.", options: ["started", "had started", "has started", "was starting"], answer: 1, explanation: "By the time with a past event needs the past perfect, because the film started before we arrived." },
-        { q: "If I ______ you, I would study harder.", options: ["was", "am", "were", "be"], answer: 2, explanation: "For an unreal situation after if, the correct form is were, even after I." },
-        { q: "'I am tired,' said Bola. Bola said that she ______ tired.", options: ["is", "will be", "had been", "was"], answer: 3, explanation: "In reported speech after a past reporting verb, am changes to was.", trap: "Do not keep the present tense. The reporting verb said is in the past." },
-        { q: "I ______ my homework when the light went off.", options: ["was doing", "did", "have done", "am doing"], answer: 0, explanation: "A longer action in progress in the past that is interrupted by a short event needs the past continuous: was doing." },
-        { q: "They ______ to Abuja yesterday.", options: ["goes", "have gone", "gone", "went"], answer: 3, explanation: "Yesterday shows a finished time in the past, so we use the simple past went." }
-      ]
-    },
-    {
-      id: "idioms",
-      title: "Idioms and figures of speech",
-      summary: "Common idioms, and how to tell a simile, a metaphor, personification and hyperbole.",
-      lesson: [
-        { h: "Idioms" },
-        { p: "An idiom is a group of words whose meaning is different from the meaning of the separate words. If you try to translate an idiom word for word, you will usually go wrong. You must learn the meaning as a whole. JAMB often gives the idiom in a sentence and asks you to choose the meaning that fits." },
-        { table: { head: ["Idiom", "Meaning"], rows: [["spill the beans", "to reveal a secret"], ["break the ice", "to start a conversation and make people comfortable"], ["a piece of cake", "something very easy"], ["kick the bucket", "to die"], ["under the weather", "slightly ill"]] } },
-        { h: "Figures of speech" },
-        { p: "A figure of speech uses words in a special way to create a picture in the mind. These are the ones JAMB asks about most." },
-        { table: { head: ["Figure", "What it does", "Example"], rows: [["Simile", "Compares two things using as or like", "as brave as a lion"], ["Metaphor", "Says one thing is another, without as or like", "Time is a thief."], ["Personification", "Gives human actions to a non human thing", "The wind whispered through the trees."], ["Hyperbole", "Exaggerates to make a point", "I have told you a million times."]] } },
-        { example: { q: "Name the figure of speech in 'The sun smiled on the farmers.'", steps: "A smile is a human action, and the sun is not human. So the sun is given a human action.", a: "personification" } },
-        { tip: "To separate a simile from a metaphor, look for the words as or like. If you see them, it is a simile." }
-      ],
-      fastTips: [
-        "Learn each idiom as a whole phrase. Never translate it word by word.",
-        "Look for as or like to spot a simile, and a human action in a non human thing for personification.",
-        "Hyperbole always uses a clear exaggeration, such as a million times."
-      ],
-      questions: [
-        { q: "In the sentence 'Do not spill the beans about the surprise party', what does spill the beans mean?", options: ["Reveal the secret", "Waste some food", "Cook a meal", "Tell a lie"], answer: 0, explanation: "To spill the beans means to reveal a secret." },
-        { q: "The phrase 'break the ice' means to ______.", options: ["Cool a drink", "Start a conversation and make people comfortable", "Break a window", "End a quarrel"], answer: 1, explanation: "To break the ice means to start a conversation and ease the tension between people who have just met." },
-        { q: "'The mathematics test was a piece of cake.' This means the test was ______.", options: ["very sweet", "very hard", "very easy", "very long"], answer: 2, explanation: "A piece of cake is an idiom that means something very easy." },
-        { q: "Which figure of speech is used in 'The wind whispered through the trees'?", options: ["Simile", "Metaphor", "Hyperbole", "Personification"], answer: 3, explanation: "Whispering is a human action, but here it is given to the wind. This is personification." },
-        { q: "Which figure of speech is 'as brave as a lion'?", options: ["Simile", "Metaphor", "Irony", "Hyperbole"], answer: 0, explanation: "It compares a person to a lion using the word as, so it is a simile.", trap: "In a metaphor the words as and like are not used. Check for them first." },
-        { q: "'I have told you a million times to close the door.' The figure of speech here is ______.", options: ["Simile", "Personification", "Hyperbole", "Metaphor"], answer: 2, explanation: "A million times is a clear exaggeration to make a point, so it is hyperbole." }
-      ]
-    }
-    ,{
-      id: "passages",
-      title: "Longer passages, JAMB grade",
-      summary: "Three adult level passages with facts, inference, tone, purpose and word in context questions.",
-      passages: {
-        brain: "Every year, hundreds of Nigerian nurses, engineers and lecturers board flights with one way tickets. Their reasons are rarely mysterious. A nurse who works double shifts for a salary that cannot cover her rent will listen when a foreign hospital offers four times as much. An engineer who has waited three years for a promotion will not need much persuasion. The departure of such people is often described as a loss, and it is. A ward that loses its three most experienced nurses does not simply carry on with fewer hands. It loses the habits and judgment that took decades to form.\n\nYet the picture is not entirely dark. Many who leave send money home, and the sums are large enough to pay school fees, build clinics and keep small businesses alive. Some return after a few years with savings, skills and contacts that their home institutions could never have provided. Others, though settled abroad, advise former colleagues and train young graduates over the internet.\n\nThe difficulty, then, is not that people move. People have always moved in search of better lives. The difficulty is that the movement is lopsided: the country trains many professionals but fails to give them a reason to stay. A government that wishes to keep its best minds must do more than lament their departure. It must pay fairly, supply working equipment and reward merit, so that the choice to stay becomes a sensible one rather than a sacrifice. Until then, appeals to patriotism will sound hollow to a person who has not been paid for three months.",
-        water: "In many fast growing towns, the first sign of a health crisis is not a hospital queue but a queue at a borehole. When a community cannot rely on clean water, families store it in open containers, and those containers, left uncovered in a warm room, become breeding places for disease. Cholera, which can kill within a day, moves through a district with frightening speed once a single well is contaminated.\n\nHealth officials often speak of treatment, but the more useful word is prevention. A single tap that works costs far less than the months of care needed for a hundred patients. Similarly, a drainage channel cleared before the rains is cheaper than the clinic that must open after the floods. Yet prevention is rarely rewarded in politics. A ribbon cut at a new hospital makes a good photograph; a well kept sewer does not. As a result, money tends to follow what is visible rather than what is effective.\n\nSome communities have refused to wait. In one riverside settlement, residents formed a committee that collects a small monthly fee, pays a technician to maintain the pump and publishes its accounts on a notice board for all to read. The water is not free, but it is reliable, and the committee has not recorded a case of cholera in four years. Its members insist that their success owes less to money than to trust. People pay because they can see what happens to their contributions.\n\nThe lesson is plain. Good health begins long before a patient reaches a bed, and the cheapest cure is usually the problem that never arises.",
-        work: "When the first mechanical looms arrived in English mills, weavers feared for their living, and some smashed the machines. Two centuries later, similar fears greet every new piece of software. Optimists answer that technology has always created more work than it destroyed, and history offers some comfort. Yet the comfort is cold for the individual who loses a job in March while the new industry hires in September, and hires someone else.\n\nWhat distinguishes the present moment is speed. Earlier generations could hope to learn one trade and practise it for forty years. A clerk today may see the core of her job automated within five. The skills that endure are therefore not narrow technical ones but habits of mind: the ability to learn quickly, to judge whether a result makes sense, and to explain a decision to a colleague who disagrees. These are precisely the qualities that schools, with their emphasis on memorised answers, are slowest to teach.\n\nNor is the burden shared evenly. Workers with savings and good connections can retrain for a year; those living from one wage to the next cannot. If society wishes the benefits of new technology to be widely enjoyed, it must help people across the gap between the old job and the new, through affordable training, portable benefits and honest information about which skills will be needed.\n\nNone of this means that the machines should be feared or smashed. A calculator did not end mathematics, and a search engine has not ended curiosity. What matters is that people remain the ones who decide what the tools are for."
-      },
-      lesson: [
-        { h: "Why long passages feel harder" },
-        { p: "A short passage can be held in your head. A passage of three hundred words cannot, so you must read with a plan. JAMB grade passages are written for adults. They use longer sentences, contrast words and arguments that develop from one paragraph to the next. The questions test whether you followed the argument, not whether you remember single words." },
-        { h: "Read the structure first" },
-        { ol: ["Read the first sentence of every paragraph. It usually states the main idea of that paragraph.", "Notice the turning words: yet, but, however, although, nor. They show where the writer changes direction.", "Notice the last paragraph. It often states the conclusion or the writer's purpose.", "Then read the questions and return to the lines that answer them."] },
-        { h: "Types of question" },
-        { table: { head: ["Type", "What it asks", "How to answer"], rows: [["Fact", "What the passage says directly", "Find the exact line"], ["Inference", "What the passage suggests but does not say", "Pick the option that the lines force you to accept"], ["Tone or attitude", "How the writer feels", "Look at the adjectives and verbs the writer chooses"], ["Purpose", "Why the writer wrote it", "Ask what the writer wants you to think or do"], ["Word in context", "What a word means here", "Replace the word with each option"]] } },
-        { example: { q: "Passage line: 'Yet the comfort is cold for the individual who loses a job in March.' What does 'cold' suggest?", steps: "The word comfort normally feels warm. Calling it cold means it gives no real relief. The person who has lost a job gains nothing from the general claim that technology creates work in the end.", a: "The general assurance gives no real relief to a person who has just lost a job." } },
-        { h: "Traps in passage questions" },
-        { ul: ["True but not stated: an option may be a sensible idea that the passage never mentions. It is still wrong.", "Opposite meaning: an option reverses what the writer said. Check each word such as only, always and never.", "Wrong person: an option gives one speaker's view to another speaker."] },
-        { tip: "In a NOT question, three options are in the passage and one is not. Tick the three you can find, and the remaining one is the answer." }
-      ],
-      fastTips: [
-        "Read the first sentence of every paragraph, then the last paragraph, before you read the questions.",
-        "Turning words such as yet, but and however show where the writer changes direction. Many questions start there.",
-        "An option that is true but not in the passage is still wrong. Point to a line for your answer."
-      ],
-      questions: []
-    }
-    ,{
-      id: "lekki",
-      title: "The Lekki Headmaster by Kabir Alabi Garba",
-      summary: "A study summary of the novel: setting, plot, characters, themes and literary devices.",
-      lesson: [
-        { h: "About the book" },
-        { p: "The Lekki Headmaster is a novel by Kabir Alabi Garba, who is described in study guides as a journalist and an educator. It has twelve chapters, arranged in time from Dusk to Dawn. Most of the story is set at Stardom Schools, an elite private school in Lekki, Lagos State. Other scenes take place at a passport office and at the Murtala Muhammed International Airport. Please note that this page is a study summary based on student guides. Read the novel yourself and confirm every detail from the book." },
-        { h: "The story in four steps" },
-        { ol: ["Beginning: Mr Adebepo Adewale, called Bepo, is the respected principal of Stardom Schools. At a morning assembly he breaks down in tears and announces his resignation. His wife Seri has already moved to the United Kingdom with their children, Nike and Kike, and she is pressing him to join them.", "Rising action: Bepo meets the problems of bureaucracy while renewing his passport. A prefect election at the school sets two SSS 2 students, Banky and Tosh, against each other. Bepo also clashes with the profit minded Managing Director, Mrs Ibidun Gloss, and recalls his past in flashbacks.", "Climax: After a grand farewell party, Bepo goes to the airport. While he waits, he has a frightening nightmare in which leaving Nigeria looks like a form of slavery and a loss of identity.", "Resolution: Bepo wakes up and decides that his place is in Nigeria with the pupils. He does not board the flight and returns to Stardom Schools on Monday."] },
-        { h: "Main characters" },
-        { table: { head: ["Character", "Role"], rows: [["Mr Adebepo Adewale (Bepo)", "Principal and main character, known as The Lekki Headmaster"], ["Seri Adewale", "Bepo's wife, living in the United Kingdom with Nike and Kike"], ["Mrs Ibidun Gloss", "Managing Director who puts profit first"], ["Banky and Tosh", "SSS 2 students who contest the prefect election"], ["Chief Didi Ogba", "Tosh's father, who spent 36 months in detention over a contract case"], ["Mr Fafore and Mr Audu", "Teachers in the school"]] } },
-        { h: "Themes" },
-        { ul: ["The Japa syndrome and brain drain: why skilled Nigerians leave, and what it costs the country.", "Corruption: seen in the passport office and in the way wealthy parents try to influence school affairs.", "Identity and duty: Bepo decides that Nigerian problems need committed Nigerians to solve them."] },
-        { h: "Literary devices" },
-        { p: "Flashback is used to show Bepo's earlier working life, including his failed school Fruitful Future and his time at Beesway Group of Schools. Satire mocks corruption and the behaviour of the wealthy. The movement from Dusk to Dawn is symbolic: it follows Bepo from doubt to a clear decision." },
-        { example: { q: "Which device lets the reader learn about Bepo's earlier jobs while the main story is set at Stardom Schools?", steps: "The author takes the reader back to events before the present story. A return to the past inside the narrative is called a flashback.", a: "Flashback." } },
-        { tip: "In character questions, JAMB often uses the names of characters from other set books as wrong options. Link each name to its own book and role." }
-      ],
-      fastTips: [
-        "Learn the main characters with one line each: role, relationship and what they want.",
-        "The central theme is the Japa syndrome. If an option links to leaving the country, test it first.",
-        "Remember the three devices: flashback, satire and the symbolism of Dusk to Dawn."
-      ],
-      questions: []
-    }
+// Use of English bank in JAMB style. This file replaces the older simple questions (see _replace).
+// Static questions can carry `variants` (reworded versions). Generators build fresh questions each time.
+(function () {
+  var M = "−";
+  var Q = {};
+  Q._replace = true;
 
-  ]
-};
+  // ======================= COMPREHENSION =======================
+  Q.comprehension = [
+    { q: "Which of the following can be inferred about Mama Tolu?", passageId: "p1", options: ["She planned for the future", "She disliked the young traders", "She was richer than other traders", "She sold more tomatoes than anyone"], answer: 0,
+      explanation: "Her daily habit of saving a small part of her earnings, even on slow days, and the way it paid the fees without borrowing, show that she planned ahead. The passage never says she was richer or that she disliked anyone.", trap: "Options B, C and D may sound reasonable but are not supported by a line in the passage. An inference must be forced by the text.",
+      variants: [{ q: "From the passage, we can conclude that Mama Tolu was", passageId: "p1", options: ["a careful planner", "a loud and aggressive seller", "a trader who borrowed often", "unhappy with her work"], answer: 0, explanation: "She saved a little every day and paid the fees without borrowing. This shows careful planning." }] },
+    { q: "Which of the following statements is supported by the passage? I. Mama Tolu paid Tolu's fees from her savings. II. She borrowed money from the young traders. III. She saved only when business was good.", passageId: "p1", options: ["I only", "I and II only", "II and III only", "I, II and III"], answer: 0,
+      explanation: "The passage says she opened the tin box and paid the fees without borrowing from anyone, so I is correct. II is false and III is false, because she saved even when business was slow.", trap: "In a statement question test each statement separately against a line in the passage." },
+    { q: "The expression 'none of them could pay school fees on time' suggests that the traders who laughed", passageId: "p1", options: ["lacked savings when fees were due", "had no children", "were too lazy to sell", "did not know her son"], answer: 0,
+      explanation: "The writer sets their laughter against the fact that none could pay fees on time. This implies they had no savings ready when the time came.",
+      variants: [{ q: "What does the last sentence of the passage say about those who laughed at Mama Tolu's habit?", passageId: "p1", options: ["Their own plans did not allow them to meet fees promptly", "They paid fees before she did", "They copied her habit", "They were younger than her son"], answer: 0, explanation: "None of them could pay school fees on time, so their own plans did not work as well as hers." }] },
+    { q: "The members of the club agreed that phones should be allowed in the library only. This shows that the club", passageId: "p2", options: ["reached a compromise between the two views", "supported Ada completely", "supported Chuka completely", "rejected the idea of debate"], answer: 0,
+      explanation: "Ada wanted phones for learning and Chuka feared the distraction. Allowing them in the library only gives each side part of what it wanted, which is a compromise.", trap: "Do not pick A or B. A decision that gives something to both speakers is a compromise, not a victory." },
+    { q: "The judges 'did not choose a winner on the strength of loud speeches'. This means that the judges", passageId: "p2", options: ["valued reasoning above noise", "disliked all the speakers", "could not hear the speeches", "chose the quietest speaker automatically"], answer: 0,
+      explanation: "They rejected loudness as a measure and praised clear reasons and careful listening. They did not choose the quietest speaker; they chose on the quality of the argument." },
+    { q: "Chuka's argument is mainly based on", passageId: "p2", options: ["the effect of phones on lessons and study", "the cost of phones", "the need for the library", "the rules of the debate club"], answer: 0,
+      explanation: "He said phones disturbed lessons and that many students used them for games instead of study. This is an argument about their effect on learning." },
+    { q: "Read: “The committee, long accused of delay, released its report on Friday. Critics had expected a defence of the past; what they received was a list of the committee’s own failures.” What was surprising about the report?", options: ["It admitted the committee’s own faults", "It defended the committee’s record", "It was released late", "It blamed the critics"], answer: 0,
+      explanation: "The surprise lies in the phrase “what they received was a list of the committee’s own failures”. Critics expected a defence, but the report admitted faults.", trap: "Option B is what critics expected, so it is the opposite of the surprise. Read for the contrast signalled by “expected” and “what they received”.",
+      variants: [{ q: "Read: “The minister, famous for his silence on the matter, spoke for an hour. Observers expected excuses; instead he announced that the contract had been cancelled.” What did observers NOT expect?", options: ["A cancellation of the contract", "A long silence", "A speech lasting an hour", "A list of excuses"], answer: 0, explanation: "Observers expected excuses. The surprise was the announcement that the contract had been cancelled." }] },
+    { q: "Read: “Adaeze did not shout, and she did not weep. She folded the letter slowly, placed it in the drawer and turned the key.” Which word best describes her reaction?", options: ["Controlled", "Hysterical", "Indifferent", "Cheerful"], answer: 0,
+      explanation: "Her slow, careful actions show she is holding her feelings under control. She is not indifferent, because locking the letter away shows it matters to her.", trap: "Indifferent and controlled are different. An indifferent person would not lock the letter away." },
+    { q: "Read: “Some argue that cheap imports have destroyed local weaving. Yet the weavers of the town now export to three continents.” What is the writer’s purpose?", options: ["To challenge a popular claim", "To praise cheap imports", "To describe the weavers’ tools", "To predict the end of weaving"], answer: 0,
+      explanation: "The word “Yet” introduces a fact that goes against the claim in the first sentence. The writer therefore challenges that claim.", trap: "Words such as yet, but and however signal a turn. Find the turn, then ask what it contradicts." },
+    { q: "Read: “The vice chancellor thanked the students for their patience, then announced that fees would rise by a fifth. Nobody, it seemed, had been consulted.” The tone of the final sentence is", options: ["mildly critical", "openly joyful", "puzzled about the figures", "neutral and factual"], answer: 0,
+      explanation: "The words “it seemed” and “nobody had been consulted” carry a quiet complaint about how the decision was reached. The tone is mildly critical, not neutral.", trap: "A neutral writer would only state the decision. The remark about consultation adds a judgment." },
+    { level: "uni", q: "Read: “The city that prides itself on punctuality has, after nine years, completed a railway line that is eight years late.” Which device does the writer use?", options: ["Irony", "Hyperbole", "Personification", "Simile"], answer: 0,
+      explanation: "The city is proud of punctuality, yet the project is extremely late. The gap between what is claimed and what happened is irony.", trap: "Hyperbole exaggerates. Here the figures are plausible, and the point lies in the contrast." }
+  ];
+
+  // ======================= CONCORD =======================
+  Q.concord = [
+    { q: "Neither the principal nor the teachers ___ present at the meeting.", options: ["were", "was", "is", "has been"], answer: 0, explanation: "With neither/nor, the verb agrees with the subject nearest to it. The nearest subject is “teachers”, which is plural, so the verb is “were”.", trap: "Do not look at the first subject. Look at the one closest to the verb.",
+      variants: [{ q: "Either the managers or the director ___ going to sign the document.", options: ["is", "are", "were", "have been"], answer: 0, explanation: "With either/or, the verb agrees with the nearest subject, “director”, which is singular." }, { q: "Neither the students nor their teacher ___ aware of the change.", options: ["was", "were", "are", "have been"], answer: 0, explanation: "The nearest subject is “teacher”, singular, so the verb is “was”." }] },
+    { gen: function (R, S) {
+        var sing = R.pick([["nurse", "the doctor"], ["clerk", "the cashier"], ["driver", "the conductor"]]);
+        var plur = R.pick([["doctors"], ["cashiers"], ["conductors"], ["engineers"]]);
+        var singFirst = R.int(0, 1) === 1, a, b, correct, wrong;
+        var s1 = "the " + sing[0], s2 = sing[1], p = "the " + plur[0];
+        if (singFirst) { a = s1; b = p; correct = "are"; wrong = ["is", "was", "has been"]; }
+        else { a = p; b = s1; correct = "is"; wrong = ["are", "were", "have been"]; }
+        var conj = R.pick(["Neither", "Either"]), mid = conj === "Neither" ? "nor" : "or";
+        return {
+          q: conj + " " + a + " " + mid + " " + b + " ___ ready at the moment.",
+          correct: correct, wrong: wrong,
+          explanation: "With " + conj.toLowerCase() + "/" + mid + ", the verb agrees with the subject nearest to it. Here the nearest subject is " + b + ", so the verb is “" + correct + "”.",
+          steps: ["Find the two subjects: " + a + " and " + b + ".", "Take the one that stands next to the verb: " + b + ".", "It is " + (correct === "are" ? "plural" : "singular") + ", so the verb is " + correct + "."],
+          trap: "The first subject does not decide the verb. The nearest one does."
+        };
+      } },
+    { q: "The number of applicants ___ increasing every year, but a number of them ___ unqualified.", options: ["is, are", "are, is", "is, is", "are, are"], answer: 0, explanation: "“The number” is singular, so “is”. “A number of” means “some” and takes a plural verb, so “are”.", trap: "The number is singular. A number of is plural." },
+    { q: "She is one of the girls who ___ selected for the quiz.", options: ["were", "was", "has been", "is"], answer: 0, explanation: "In “one of the girls who...”, the word “who” refers to “girls”, which is plural. So the verb is “were”.", trap: "The verb follows the word “who” refers to, not the word “one”.",
+      variants: [{ q: "He is one of the engineers who ___ the bridge.", options: ["designed", "designs", "has designed", "is designing"], answer: 0, explanation: "“who” refers to the plural “engineers”, so the verb must be plural in form. “Designed” fits without a singular ending." }] },
+    { q: "Which of these sentences is correct? I. Bread and butter is my favourite breakfast. II. Each of the boys has a ticket. III. The jury have disagreed among themselves.", options: ["I, II and III", "I and II only", "II and III only", "II only"], answer: 0, explanation: "I treats bread and butter as one item, so singular is correct. II: “each” is singular. III: the jury is acting as individuals, so the plural verb is acceptable. All three are correct." },
+    { q: "Which of the following sentences is correct? I. Mathematics is a difficult subject for many students. II. The police have arrested the suspects. III. The news are not good tonight.", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], answer: 0,
+      explanation: "Mathematics is a singular subject name. Police is always plural, so “have” is right. News is singular, so III should read “the news is not good”.", trap: "Some nouns look plural but are singular, such as news, mathematics, physics and economics.",
+      variants: [{ q: "Which of these is correct? I. Physics is taught in the new laboratory. II. The cattle are grazing. III. The scissors is on the table.", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], answer: 0, explanation: "Physics is singular. Cattle is plural. “Scissors” is plural, so III should read “are on the table”." }] },
+    { q: "The proceeds of the sale ___ shared among the members.", options: ["were", "was", "is", "has been"], answer: 0, explanation: "Proceeds is a plural noun, so the verb is “were”.", trap: "Words such as proceeds, riches, outskirts and thanks take plural verbs." },
+    { q: "My friend and colleague, Mr Bello, ___ arrived at the office.", options: ["has", "have", "were", "are"], answer: 0, explanation: "One person is both friend and colleague, so the subject is singular and the verb is “has”. Two people would need the article repeated: my friend and my colleague.", trap: "Count the persons, not the nouns." },
+    { q: "Each of the candidates ___ given a separate answer sheet.", options: ["was", "were", "are", "have been"], answer: 0, explanation: "“Each” is singular, so the verb is “was”, even though “candidates” is plural.", trap: "Ignore the words between each and the verb. Each, every, either, neither and one all take singular verbs.",
+      variants: [{ q: "Every one of the contestants ___ given a number.", options: ["was", "were", "are", "have been"], answer: 0, explanation: "“Every one” means each person, so the subject is singular and the verb is “was”." }] },
+    { level: "uni", q: "The cost of the repairs, together with the legal fees, ___ rising steadily.", options: ["is", "are", "were", "have been"], answer: 0, explanation: "The phrase “together with the legal fees” does not add to the subject. The subject is “cost”, which is singular, so the verb is “is”.", trap: "Phrases with together with, as well as and along with do not change the number of the verb." },
+    { level: "uni", q: "A series of experiments ___ conducted last year, and the results ___ published recently.", options: ["was, were", "were, was", "was, was", "were, were"], answer: 0, explanation: "A series is treated as one group, so “was”. The results are separate findings, so “were”.", trap: "A series, a pair and a group are singular collective nouns." }
+  ];
+
+  // ======================= VOCABULARY =======================
+  Q.vocabulary = [
+    { q: "Choose the word nearest in meaning to the underlined word. The politician’s fame was ephemeral.", options: ["short lived", "growing", "widespread", "deserved"], answer: 0, explanation: "Ephemeral means lasting for a very short time.", trap: "Do not choose by sound. Test each option in the sentence.",
+      variants: [{ q: "Choose the option nearest in meaning to ephemeral: The beauty of the flower was ephemeral.", options: ["brief", "famous", "rare", "ordinary"], answer: 0, explanation: "Ephemeral means lasting only a short time, so brief is the nearest." }] },
+    { q: "Choose the word nearest in meaning to candid: She gave a candid opinion of the plan.", options: ["frank", "polite", "secret", "hostile"], answer: 0, explanation: "Candid means open and honest, so frank is the closest." },
+    { q: "Choose the word opposite in meaning to benevolent: A benevolent ruler.", options: ["malevolent", "generous", "kind", "weak"], answer: 0, explanation: "Benevolent means well meaning and kind. Its opposite is malevolent, meaning wishing harm.", trap: "Read the instruction: antonym means opposite. Generous and kind are synonyms, which are the wrong direction." },
+    { q: "Choose the word opposite in meaning to obsolete: The machine is obsolete.", options: ["current", "broken", "old", "heavy"], answer: 0, explanation: "Obsolete means no longer in use because newer things exist. The opposite is current." },
+    { q: "Choose the word nearest in meaning to laconic: His reply was laconic.", options: ["brief", "rude", "confusing", "emotional"], answer: 0, explanation: "A laconic reply uses very few words, so the nearest meaning is brief.", trap: "Brief and rude are different. A short reply is not always an impolite one.",
+      variants: [{ q: "A speaker who is laconic is one who", options: ["uses very few words", "talks for a very long time", "avoids every question", "speaks very softly"], answer: 0, explanation: "Laconic describes a person who expresses much in few words." }] },
+    { q: "Choose the word nearest in meaning to meticulous: The accountant was meticulous in her work.", options: ["very careful", "very quick", "rather lazy", "quite proud"], answer: 0, explanation: "Meticulous means showing great attention to detail, so very careful is closest." },
+    { q: "Choose the word opposite in meaning to verbose: The report was verbose.", options: ["concise", "lengthy", "detailed", "forceful"], answer: 0, explanation: "Verbose means using more words than necessary. The opposite is concise, using few words.", trap: "Lengthy and detailed are close to verbose, so they cannot be opposites." },
+    { q: "Choose the word opposite in meaning to scarce: Fuel was scarce in the town.", options: ["plentiful", "costly", "poor", "limited"], answer: 0, explanation: "Scarce means in short supply. The opposite is plentiful." },
+    { q: "Which of these pairs are synonyms? I. diligent and industrious. II. frugal and extravagant. III. pensive and thoughtful.", options: ["I and III only", "I and II only", "II and III only", "I, II and III"], answer: 0, explanation: "Diligent and industrious both mean hard working. Pensive and thoughtful both describe deep thinking. Frugal means careful with money and extravagant means wasteful, so II is a pair of opposites.", trap: "Check whether each pair means the same or the opposite before you choose." },
+    { q: "Which of the following words is correctly spelt?", options: ["accommodation", "acommodation", "accomodation", "acommodasion"], answer: 0, explanation: "Accommodation has double c and double m. A useful memory line is that it is roomy enough for two c and two m.", trap: "Spelling traps often hide a missing or extra double letter.",
+      variants: [{ q: "Choose the correct spelling.", options: ["necessary", "neccessary", "necesary", "nessecary"], answer: 0, explanation: "Necessary has one c and two s. Remember one collar and two sleeves." }] },
+    { level: "uni", q: "Choose the word nearest in meaning to ubiquitous: Mobile phones have become ubiquitous in the city.", options: ["found everywhere", "very costly", "quite harmful", "newly invented"], answer: 0, explanation: "Ubiquitous means present or found everywhere at the same time.", trap: "The context talks about how common phones are, not about price or harm." },
+    { level: "uni", q: "Choose the word nearest in meaning to mitigate: The new drains will mitigate the effects of flooding.", options: ["lessen", "increase", "predict", "explain"], answer: 0, explanation: "To mitigate is to make something less severe. The drains reduce the effects of floods.", trap: "Do not confuse mitigate with militate. Mitigate reduces harm." },
+    { q: "The word 'bat' in 'A bat flew out of the cave' and in 'He swung the bat at the ball' is an example of", options: ["a homonym", "a synonym", "an antonym", "an idiom"], answer: 0, explanation: "A homonym is one word, spelt and sounded the same, that has different meanings. Here bat is an animal and also a piece of sports equipment." },
+    { q: "In the sentence 'The pipes were made of lead', the word 'lead' means", options: ["a heavy grey metal", "to guide", "to be in front", "a strap for a dog"], answer: 0, explanation: "The pipes are made of a material, so lead here is the metal, pronounced /led/.", trap: "The same spelling can stand for different words. Use the sentence to decide." },
+    { q: "Choose the word nearest in meaning to abundant: Rain was abundant that year.", options: ["plentiful", "scarce", "harmful", "unusual"], answer: 0, explanation: "Abundant means existing in large amounts, so plentiful is the nearest." },
+        { q: "Choose the word opposite in meaning to conceal: He tried to conceal the truth.", options: ["reveal", "hide", "cover", "bury"], answer: 0, explanation: "Conceal means to hide. Its opposite is reveal, which means to make known.", trap: "Hide, cover and bury are synonyms, which are the wrong direction for an antonym question." }
+  ];
+
+  // ======================= TENSES =======================
+  Q.tenses = [
+    { q: "By the time the bus arrived, we ___ for two hours.", options: ["had been waiting", "have waited", "were waiting", "waited"], answer: 0, explanation: "The phrase “by the time” with a past event needs the past perfect continuous: had been waiting.", trap: "Two past events: the earlier one takes the past perfect.",
+      variants: [{ q: "When the manager came in, the workers ___ the machine for an hour.", options: ["had been repairing", "have repaired", "repaired", "were repair"], answer: 0, explanation: "The repair started and continued before the manager came in, so we use the past perfect continuous." }] },
+    { q: "If I ___ you, I would accept the offer.", options: ["were", "was", "am", "had been"], answer: 0, explanation: "A condition that is not true in the present uses were for all persons in formal English.", trap: "Was sounds natural in speech but JAMB expects were in the subjunctive.",
+      variants: [{ q: "If she ___ the principal, she would change the rule.", options: ["were", "was", "is", "had been"], answer: 0, explanation: "An unreal present condition takes were in formal English." }] },
+    { q: "No sooner ___ he sat down than the phone rang.", options: ["had", "has", "did", "was"], answer: 0, explanation: "No sooner is followed by the past perfect: No sooner had he sat down than...", trap: "No sooner ... than, hardly ... when and scarcely ... when all take the past perfect." },
+    { q: "___ the assignment, she went out to play.", options: ["Having completed", "Completing", "To have completed", "She completed"], answer: 0, explanation: "The completion came before going out, so the perfect participle “having completed” shows that the first action was finished.", trap: "Option B suggests the two actions happen at the same time." },
+    { q: "I wish I ___ more money when we were at the market.", options: ["had had", "have", "had", "would have"], answer: 0, explanation: "A wish about a past situation uses the past perfect: I wish I had had more money.", trap: "Wish about the present uses the past simple. Wish about the past uses the past perfect." },
+    { q: "The teacher said that she ___ the results the following day.", options: ["would announce", "will announce", "announces", "has announced"], answer: 0, explanation: "In reported speech, will changes to would after a past reporting verb. The following day also marks the report.", trap: "Check the reporting verb. Said is past, so the verb in the clause moves back." },
+    { q: "By this time next year, he ___ the course.", options: ["will have completed", "will complete", "has completed", "completes"], answer: 0, explanation: "By this time next year refers to a future point by which the action will be finished, which needs the future perfect.", trap: "The words by this time next year point to the future perfect." },
+    { q: "If he had studied harder, he ___ the examination.", options: ["would have passed", "would pass", "will pass", "had passed"], answer: 0, explanation: "The condition belongs to the past, so the result clause uses would have plus the past participle.", trap: "If had ... would have is the third conditional, which talks about something that did not happen." },
+    { gen: function (R, S) {
+        var useYear = R.int(0, 1) === 1, who = R.pick(["He", "She", "My uncle", "The principal"]), what = R.pick(["has been teaching at the school", "has lived in Lagos", "has worked in the bank", "has known the family"]);
+        var correct = useYear ? "since" : "for", span = useYear ? String(R.int(2005, 2020)) : R.pick(["six years", "two decades", "a long time", "many months"]);
+        var pool = ["since", "for", "from", "during", "by", "at"].filter(function (x) { return x !== correct; });
+        return {
+          q: who + " " + what + " ___ " + span + ".", correct: correct, wrong: SW.shuffle(pool).slice(0, 3),
+          explanation: useYear ? "With the present perfect, a starting point in time such as a year takes “since”." : "With the present perfect, a length of time takes “for”.",
+          steps: ["The verb is in the present perfect.", useYear ? "The phrase gives a point in time, a year." : "The phrase gives a length of time.", "So the correct word is " + correct + "."],
+          trap: "Since goes with a starting point. For goes with a length of time."
+        };
+      } },
+    { q: "Which of these sentences is correct? I. I have been waiting here since morning. II. She has gone to school yesterday. III. They had left before we arrived.", options: ["I and III only", "I and II only", "II and III only", "I, II and III"], answer: 0, explanation: "I is correct. III is correct because the leaving was before the arrival. II is wrong because yesterday is a finished time and needs the simple past: She went to school yesterday.", trap: "A finished time word such as yesterday cannot go with the present perfect." },
+    { level: "uni", q: "Had it not been for the heavy rain, the event ___ as planned.", options: ["would have gone ahead", "would go ahead", "will go ahead", "had gone ahead"], answer: 0, explanation: "This is an inverted third conditional. The meaning is “If it had not been for the heavy rain”, so the main clause uses would have plus the past participle.", trap: "Inverting had, were or should can replace if. The tense pattern stays the same." }
+  ];
+
+  // ======================= IDIOMS AND FIGURES =======================
+  Q.idioms = [
+    { q: "The meeting ended when the two leaders decided to bury the hatchet. This means that they", options: ["made peace", "buried a weapon", "started a quarrel", "left in anger"], answer: 0, explanation: "To bury the hatchet is to end a quarrel and make peace.",
+      variants: [{ q: "After years of silence, the two cousins agreed to bury the hatchet. What did they do?", options: ["ended their dispute", "began a farm", "moved away", "shared an inheritance"], answer: 0, explanation: "To bury the hatchet means to settle a quarrel." }] },
+    { q: "The detective realised that the muddy shoes were a red herring. This means the shoes were", options: ["a misleading clue", "a vital clue", "an ugly object", "a missing item"], answer: 0, explanation: "A red herring is something that leads people away from the truth." },
+    { q: "Losing the job turned out to be a blessing in disguise. This means it", options: ["had a good result that was not seen at first", "was a religious event", "was well hidden", "cost very little"], answer: 0, explanation: "A blessing in disguise looks like bad luck at first but brings a good result." },
+    { q: "The proprietor said that the final decision was now in the hands of the board; the ball was in their court. This means that", options: ["it was now their turn to act", "they had lost the game", "they were the only players", "the decision could not be made"], answer: 0, explanation: "The ball is in your court means it is your turn to act or decide.", trap: "Idioms are not literal. A sports word does not mean a game is being played.",
+      variants: [{ q: "After the company sent its offer, the ball was in the worker's court. What was the worker expected to do?", options: ["respond to the offer", "wait for another offer", "leave the company", "give back the money"], answer: 0, explanation: "The ball is in someone's court when it is that person's turn to act." }] },
+    { q: "Buying the new generator cost him an arm and a leg. This means that it was", options: ["very expensive", "very painful", "badly made", "poorly advertised"], answer: 0, explanation: "To cost an arm and a leg means to cost a very large amount of money." },
+    { q: "When the lecturer said the new rule was unfair, he hit the nail on the head. He", options: ["described the problem exactly", "damaged the notice board", "angered the students", "spoke too late"], answer: 0, explanation: "To hit the nail on the head is to say or do exactly the right thing." },
+    { q: "The quarrel over the seat was just a storm in a teacup. This means that it was", options: ["a big fuss over a small matter", "a very dangerous event", "a long and secret fight", "a serious crime"], answer: 0, explanation: "A storm in a teacup is great excitement over something of little importance." },
+    { q: "The officer turned a blind eye to the late arrival of the principal. This means that the officer", options: ["pretended not to notice", "was unable to see", "reported it at once", "was angry about it"], answer: 0, explanation: "To turn a blind eye is to ignore something on purpose.", trap: "The eye is not literal. The idiom is about choosing to ignore." },
+    { q: "Which figure of speech is used in the sentence: “The wind whispered through the trees”?", options: ["Personification", "Simile", "Hyperbole", "Irony"], answer: 0, explanation: "Whispering is a human action, but here it is given to the wind. This is personification.",
+      variants: [{ q: "“The old house groaned as the storm approached.” Which figure of speech is this?", options: ["Personification", "Simile", "Metaphor", "Hyperbole"], answer: 0, explanation: "The house is given a human action, groaning. This is personification." }] },
+    { q: "Match each sentence to its figure of speech. I. “She is as quick as a cheetah.” II. “Time is a thief.” III. “I have told you a million times.”", options: ["I simile, II metaphor, III hyperbole", "I metaphor, II simile, III irony", "I simile, II personification, III hyperbole", "I hyperbole, II metaphor, III simile"], answer: 0, explanation: "I uses as, so it is a simile. II says time is a thief without using like or as, so it is a metaphor. III is a clear exaggeration, so it is hyperbole.", trap: "Check for like or as first. Without them, a direct comparison is a metaphor." },
+    { level: "uni", q: "Which device is shown in the phrase “a deafening silence”?", options: ["Oxymoron", "Simile", "Euphemism", "Alliteration"], answer: 0, explanation: "An oxymoron joins two ideas that seem to contradict each other. Deafening describes loud sound, yet silence is the absence of sound.", trap: "Do not confuse oxymoron with irony. Oxymoron is a contradiction inside a short phrase." },
+    { level: "uni", q: "“The company let 200 workers go.” For “dismissed 200 workers”, this expression is an example of", options: ["euphemism", "hyperbole", "metonymy", "personification"], answer: 0, explanation: "A euphemism is a softer expression used in place of one that sounds harsh. “Let go” softens “dismissed”." }
+  ];
+
+  // ======================= LONGER PASSAGES =======================
+  Q.passages = [
+    { q: "According to the passage, why might a nurse in Nigeria accept a foreign job?", passageId: "brain", options: ["Her pay does not cover her costs while a foreign hospital offers much more", "She dislikes working double shifts only", "Her colleagues have asked her to leave", "She wants to train young graduates abroad"], answer: 0,
+      explanation: "The passage says a nurse who works double shifts for a salary that cannot cover rent will listen when a foreign hospital offers four times as much.", trap: "Option B is part of the picture but is not the reason. The reason is the pay gap." },
+    { q: "Which of the following is NOT mentioned as a benefit of people leaving the country?", passageId: "brain", options: ["It lowers the cost of training professionals at home", "Money sent home pays fees and builds clinics", "Some return with skills and contacts", "Some advise former colleagues from abroad"], answer: 0,
+      explanation: "The passage mentions money sent home, returning migrants with skills, and advice from abroad. It never says that departure lowers the cost of training at home.", trap: "In a NOT question, tick the three you can find in the passage. The rest is the answer." },
+    { q: "In the passage, the word lopsided describes the movement of professionals as", passageId: "brain", options: ["uneven and unfair", "illegal and secret", "slow and temporary", "complete and final"], answer: 0,
+      explanation: "The writer explains that the country trains many professionals but gives them no reason to stay. This one directional flow is uneven, so lopsided means uneven.",
+      variants: [{ q: "As used in the third paragraph, the expression “the movement is lopsided” means that", passageId: "brain", options: ["the flow is mainly in one direction", "the movement is against the law", "few people are moving", "people move only at night"], answer: 0, explanation: "Lopsided means unevenly balanced. The movement goes out much more than it comes in." }] },
+    { q: "The writer's attitude towards the departure of professionals is best described as", passageId: "brain", options: ["concerned but balanced", "bitterly angry", "carefree", "cheerful and approving"], answer: 0,
+      explanation: "The writer admits the loss but also lists benefits, and then suggests practical steps. This is concern with balance, not anger.", trap: "A writer who lists both loss and benefit is balanced, not one sided." },
+    { q: "The writer says that appeals to patriotism will sound hollow to a person who has not been paid for three months. This suggests that", passageId: "brain", options: ["love of country cannot replace fair pay", "workers have no feeling for their country", "patriotism is a crime", "wages should be paid quarterly"], answer: 0,
+      explanation: "Hollow means empty. Appeals to patriotism seem empty without fair pay, so love of country alone cannot keep workers.",
+      variants: [{ q: "Which of the following is the writer's main message in the last paragraph?", passageId: "brain", options: ["Fair pay and good conditions give people reasons to stay", "Professionals who leave should be punished", "Patriotism alone can solve the problem", "Migration should stop completely"], answer: 0, explanation: "The writer says the government must pay fairly, supply equipment and reward merit, so that staying is a sensible choice." }] },
+
+    { q: "Why does the writer mention uncovered containers in a warm room?", passageId: "water", options: ["They become breeding places for disease", "They keep water cool", "They are cheap to buy", "They show that families have wells"], answer: 0,
+      explanation: "The writer says that containers left uncovered in a warm room become breeding places for disease." },
+    { q: "What does the writer mean by “money tends to follow what is visible rather than what is effective”?", passageId: "water", options: ["Spending goes to projects that look impressive, not those that work best", "Money is always spent wisely", "Visible things cost more", "Effective projects are never funded"], answer: 0,
+      explanation: "The example of the ribbon cut at a new hospital against a well kept sewer shows that money goes to what people can see, even when other projects do more good.", trap: "Option D is too extreme. The word tends does not mean never." },
+    { q: "According to the committee members, their success owes more to", passageId: "water", options: ["trust than to money", "technology than to people", "the government than to residents", "luck than to planning"], answer: 0,
+      explanation: "The passage says the members insist that their success owes less to money than to trust. People pay because they can see what happens to their contributions." },
+    { q: "Which of the following can be inferred from the passage? I. Politicians often prefer visible projects. II. Hospitals are not needed. III. Community management can work.", passageId: "water", options: ["I and III only", "I and II only", "II and III only", "I, II and III"], answer: 0,
+      explanation: "I follows from the remark about ribbons and photographs. III follows from the riverside committee. II is not supported: the writer says prevention is cheaper than treatment, not that hospitals are useless.", trap: "An inference must follow from the lines. The writer prefers prevention but never says hospitals are unnecessary." },
+    { q: "The writer's purpose in the passage is mainly to", passageId: "water", options: ["argue that prevention deserves more attention than treatment", "describe how cholera is cured", "complain about the cost of boreholes", "advise families on storing water"], answer: 0,
+      explanation: "The passage keeps returning to prevention: working taps, cleared drains and the committee. The last paragraph states that the cheapest cure is the problem that never arises." },
+
+    { q: "In the passage, the phrase “the comfort is cold” means that", passageId: "work", options: ["the general assurance gives no relief to a person who has just lost a job", "the weather is unkind to workers", "history is a cold subject", "optimists are unkind"], answer: 0,
+      explanation: "The writer admits that technology has created more work over time, but this offers no relief to the person who is jobless now.", trap: "Cold is figurative. Ask what a comfort that is cold would feel like.",
+      variants: [{ q: "“Yet the comfort is cold for the individual who loses a job in March.” What does the writer suggest?", passageId: "work", options: ["Hopeful words about the future mean little to someone out of work today", "Cold weather causes job losses", "Individuals should be thankful", "Job losses happen only in March"], answer: 0, explanation: "The writer shows that long term benefits do not ease immediate hardship." }] },
+    { q: "According to the passage, which skills are likely to last?", passageId: "work", options: ["Learning quickly, judging results and explaining decisions", "Narrow technical skills for one trade", "Memorising answers", "Operating one kind of machine"], answer: 0,
+      explanation: "The passage says the skills that endure are habits of mind: learning quickly, judging whether a result makes sense and explaining a decision." },
+    { q: "What does the writer say about schools?", passageId: "work", options: ["They emphasise memorised answers and are slow to teach important habits", "They are the best preparation for work", "They should be closed", "They teach too many technical skills"], answer: 0,
+      explanation: "The writer says the important qualities are exactly those that schools, with their emphasis on memorised answers, are slowest to teach." },
+    { q: "Which of the following is NOT supported by the passage?", passageId: "work", options: ["Workers who live from one wage to the next can easily retrain", "Weavers once smashed machines", "A clerk's job may be automated quickly", "Help is needed to cross the gap between old jobs and new ones"], answer: 0,
+      explanation: "The writer says people with savings can retrain, while those living from one wage to the next cannot. Option A reverses this.", trap: "Option A sounds plausible but is the opposite of the passage." },
+    { q: "The last paragraph of the passage suggests that the writer believes", passageId: "work", options: ["people must stay in control of how tools are used", "machines should be destroyed", "technology cannot change anything", "calculators ended mathematics"], answer: 0,
+      explanation: "The writer says that machines should not be feared or smashed, and that what matters is that people decide what the tools are for." }
+  ];
+  // ======================= THE LEKKI HEADMASTER =======================
+  // Facts come from student study guides supplied by the site owner. Students should confirm them in the novel.
+  Q.lekki = [
+    { q: "Who is the Managing Director of Stardom Schools in The Lekki Headmaster?", options: ["Mrs Ibidun Gloss", "Seri", "Mrs Ignatius", "Ummi"], answer: 0,
+      explanation: "Mrs Ibidun Gloss is the Managing Director of Stardom Schools. She is more interested in revenue than in Bepo's ideals of integrity and student welfare.", trap: "Seri is Bepo's wife. Other names may belong to characters from other set books." },
+    { q: "Where is Stardom Schools located?", options: ["Lekki, Lagos State", "Ibadan, Oyo State", "Ikeja, Lagos State", "Abuja"], answer: 0, explanation: "The novel is set mainly at Stardom Schools, an elite private school in Lekki, Lagos State.", trap: "Ibadan appears in the story as the place of the passport office, but it is not the location of the school." },
+    { q: "Why does Mr Adebepo Adewale announce his resignation?", options: ["His wife is pressing him to join her and the children in the United Kingdom", "He has been dismissed by the Managing Director", "He wants to start a new school", "He is retiring because of old age"], answer: 0,
+      explanation: "Bepo resigns under pressure from his wife Seri, who has already moved to the United Kingdom with their children Nike and Kike.", trap: "He clashes with Mrs Gloss, but the reason given for the resignation is the pressure from his family.",
+      variants: [{ q: "What makes the principal of Stardom Schools resign at the start of the novel?", options: ["Pressure from his wife who is abroad with their children", "A scandal over school fees", "An offer from Beesway Group of Schools", "Failure of his own school"], answer: 0, explanation: "His wife Seri and the children Nike and Kike are in the United Kingdom, and she presses him to join them." }] },
+    { q: "Who are the children of Bepo and Seri?", options: ["Nike and Kike", "Banky and Tosh", "Fafore and Audu", "Didi and Ogba"], answer: 0, explanation: "Seri lives in the United Kingdom with their two children, Nike and Kike.", trap: "Banky and Tosh are students who contest the prefect election." },
+    { q: "How does Banky campaign against Tosh in the prefect election?", options: ["He calls Tosh the son of an ex convict", "He accuses Tosh of cheating in an examination", "He reports Tosh to the Managing Director", "He steals Tosh's campaign posters"], answer: 0,
+      explanation: "Banky uses Tosh's family history against him, calling him the son of an ex convict because of what happened to Tosh's father.", trap: "Do not add details that the story does not give. The focus is on the family history used as a weapon.",
+      variants: [{ q: "Which weapon does Banky use against Tosh during the prefect campaign?", options: ["The past of Tosh's father", "Tosh's poor grades", "Tosh's age", "Tosh's friends"], answer: 0, explanation: "Banky uses Tosh's father's past, which is the family history of an ex convict." }] },
+    { q: "Who is Chief Didi Ogba in the novel?", options: ["Tosh's father, who spent 36 months in detention over a contract case", "Banky's father, who owns Stardom Schools", "Bepo's former employer at Beesway Group of Schools", "The Managing Director's husband"], answer: 0,
+      explanation: "Chief Didi Ogba is Tosh's father. He spent 36 months in detention over a contract of 2.5 billion naira.", trap: "Check each option against the character list. Tosh is the one linked to the Ogba name." },
+    { q: "Which of these statements about the novel is correct? I. Bepo spent two decades building up Stardom Schools. II. Mrs Gloss puts revenue ahead of moral integrity. III. Bepo boards the flight to London.", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], answer: 0,
+      explanation: "I and II are correct according to the study guides. III is false: Bepo chooses not to board the flight.", trap: "A statement question hides one false statement. The ending of the story is the usual place for it." },
+    { q: "What happens to Bepo at the airport?", options: ["He has a nightmare about leaving and decides to stay in Nigeria", "He is stopped by officers and sent home", "He meets Seri and travels with her", "He misses his flight because of traffic"], answer: 0,
+      explanation: "At the Murtala Muhammed International Airport, Bepo has a frightening nightmare in which migration looks like slavery and loss of identity. He wakes up and chooses not to board.", trap: "The story turns on his own change of heart, not on an outside event." },
+    { q: "The central theme of The Lekki Headmaster is", options: ["the Japa syndrome and brain drain", "the importance of sports in schools", "the dangers of cities", "the joy of retirement"], answer: 0,
+      explanation: "The novel examines why skilled Nigerians leave the country and what it costs. Bepo's final choice to stay answers this theme." },
+    { q: "Which literary device is used when the novel returns to Bepo's earlier work at Fruitful Future and Beesway Group of Schools?", options: ["Flashback", "Foreshadowing", "Hyperbole", "Allegory"], answer: 0,
+      explanation: "The reader is taken back to events before the present story to learn about Bepo's earlier career. A return to the past is a flashback.", trap: "Foreshadowing hints at the future. A flashback looks back at the past." },
+    { level: "uni", q: "The movement of the twelve chapters from Dusk to Dawn is best read as", options: ["a symbol of Bepo's journey from doubt to a clear decision", "a plain record of one day only", "an example of hyperbole", "a mark of the author's travels"], answer: 0,
+      explanation: "Study guides read the movement from Dusk to Dawn as symbolic: it follows Bepo from doubt to a clear awakening about where he belongs.", trap: "A symbol stands for an idea beyond its literal meaning. Dusk and dawn here stand for doubt and clarity." }
+  ];
+
+  // ======================= EXPOSITION =======================
+  Q.exposition = [
+    { q: "According to the passage, the first stage of the filter removes", passageId: "expo1", options: ["leaves, insects and other large particles", "germs that cause disease", "unpleasant tastes and smells", "the film of living matter"], answer: 0,
+      explanation: "The passage says the layer of coarse gravel holds back leaves, insects and other large particles.", trap: "Germs are trapped in the second stage, by the film on the sand." },
+    { q: "In the second paragraph, the word 'seeps' most nearly means", passageId: "expo1", options: ["flows slowly downward", "jumps quickly", "boils", "freezes"], answer: 0,
+      explanation: "The water moves gently down into the fine sand, so seeps means flows slowly.", trap: "Put each option in the sentence. Only flows slowly fits the picture of water going down through sand." },
+    { q: "Which of the following gives the correct order of the three stages?", passageId: "expo1", options: ["gravel, sand, charcoal", "sand, gravel, charcoal", "charcoal, sand, gravel", "gravel, charcoal, sand"], answer: 0,
+      explanation: "The signal words first, next and finally show the order: gravel, then sand, then charcoal." },
+    { q: "What is the main purpose of the third paragraph?", passageId: "expo1", options: ["To show the benefits of the filter and the need to clean it", "To describe how charcoal is made", "To compare sand with gravel", "To warn against drinking well water"], answer: 0,
+      explanation: "The paragraph states the benefits (less medicine, fewer missed school days) and then warns that the filter must be cleaned." },
+    { q: "According to the passage, families may drink untreated water because", passageId: "expo1", options: ["a clogged filter makes the water very slow", "the charcoal spoils the taste", "gravel is too costly", "sand cannot remove germs"], answer: 0,
+      explanation: "When the top layer is clogged, the water slows to a trickle and families are tempted to skip the process.", trap: "The passage says sand does remove many germs, so option D is false." },
+    { q: "Which of the following is NOT stated as a result of using the filter?", passageId: "expo1", options: ["Water becomes cheaper than tap water", "Households spend less on medicine", "Children miss fewer days of school", "Unpleasant tastes and smells are absorbed"], answer: 0,
+      explanation: "The passage mentions less spending on medicine, fewer missed school days and the absorption of tastes and smells. It says nothing about the price of tap water.", trap: "In a NOT question, find three statements in the passage. The remaining one is the answer." },
+    { q: "According to the passage, what does the film on the sand grains do?", passageId: "expo1", options: ["It traps and consumes many germs", "It removes large particles", "It improves the taste of the water", "It slows the water to a trickle"], answer: 0,
+      explanation: "The passage says the thin, sticky film traps and consumes many of the germs that pass through." },
+    { q: "The word 'Consequently' at the start of the third paragraph signals", passageId: "expo1", options: ["a result", "a contrast", "an example", "a comparison"], answer: 0,
+      explanation: "Consequently means as a result. The benefits that follow are the results of using the filter." },
+    { q: "The main idea of the second passage is that", passageId: "expo2", options: ["sleep helps students remember what they have studied", "students should stop studying before examinations", "tired students always fail", "researchers disagree about sleep"], answer: 0,
+      explanation: "The whole passage explains how sleep supports memory and recall, and advises students to rest.", trap: "The writer does not tell students to stop studying. The last paragraph says the opposite." },
+    { q: "According to the passage, what happens during deep sleep?", passageId: "expo2", options: ["Information moves from short term memory to long term memory", "The brain stops working", "Old lessons are forgotten", "Facts are rewritten as new ones"], answer: 0,
+      explanation: "The second paragraph says information gathered while awake is moved from short term to long term memory." },
+    { q: "In the second paragraph, the word 'recall' means", passageId: "expo2", options: ["remember", "forget", "write down", "cancel"], answer: 0,
+      explanation: "Facts that are hard to recall under pressure are facts that are hard to remember." },
+    { q: "Which of the following is given as a reason for sleeping well before an examination?", passageId: "expo2", options: ["A tired brain reacts slowly", "Examinations are held at night", "Books are not allowed in the hall", "Long sleep removes the need to study"], answer: 0,
+      explanation: "The passage says a tired brain reacts slowly, so even well learnt facts are hard to recall." },
+    { q: "In the third paragraph, the phrase 'For this reason' refers to", passageId: "expo2", options: ["the effect of sleep on memory and recall", "the length of the examination", "the work of researchers", "the cost of rest"], answer: 0,
+      explanation: "It points back to the explanation of how sleep helps memory and how tiredness harms recall." },
+    { q: "The experts advise students to", passageId: "expo2", options: ["study in shorter sessions and leave time for rest", "avoid studying in the last week", "study only at night", "sleep for four hours"], answer: 0,
+      explanation: "The last sentence says the advice is to study in shorter sessions and leave time for rest." },
+    { q: "Which sentence is the topic sentence of the second paragraph?", passageId: "expo2", options: ["During deep sleep, information gathered while awake is moved from short term memory to long term memory.", "A student who sleeps after studying therefore remembers more than one who studies without rest.", "In addition, a tired brain reacts slowly.", "Even well learnt facts are hard to recall under pressure."], answer: 0,
+      explanation: "The first sentence states the main point of the paragraph, and the other sentences develop it.", trap: "The other options are supporting statements that depend on the first." },
+    { q: "The tone of the passage on sleep is best described as", passageId: "expo2", options: ["informative", "mocking", "angry", "doubtful"], answer: 0,
+      explanation: "The writer explains what researchers say and gives advice calmly, without strong feeling." }
+  ];
+    // ======================= ARGUMENTATION AND PERSUASION =======================
+  Q.argument = [
+    { q: "The writer's attitude to the present library policy is best described as", passageId: "arg1", options: ["critical", "approving", "indifferent", "amused"], answer: 0,
+      explanation: "The writer says the policy 'makes little sense' and calls on the ministry to act now. This is a critical attitude." },
+    { q: "The writer's main purpose in the passage is to", passageId: "arg1", options: ["persuade the ministry to open libraries at weekends", "describe the work of a librarian", "report a decision by the ministry", "advise students on how to rest"], answer: 0,
+      explanation: "The writer argues against the closure and ends with 'the ministry should act now'." },
+    { q: "Which of the following is a statement of opinion?", passageId: "arg1", options: ["This is a policy that makes little sense.", "Public school libraries are closed on Saturdays.", "Some officials argue that opening on weekends would be too costly.", "Some students have no quiet room at home."], answer: 0,
+      explanation: "'Makes little sense' is a judgment. The other statements report things that can be checked.", trap: "Reporting what officials argue is a fact about what they say, not the writer's opinion." },
+    { q: "How does the writer answer the claim that students need rest at weekends?", passageId: "arg1", options: ["By pointing out that nobody is forced to attend", "By saying that rest is not important", "By blaming the librarians", "By ignoring the claim"], answer: 0,
+      explanation: "The writer admits the claim is true but says nobody is forcing students to attend." },
+    { q: "The comparison of the library with a hospital is used to show that", passageId: "arg1", options: ["a service fails people if it is closed when they need it", "libraries should treat illness", "hospitals are better than libraries", "patients should study"], answer: 0,
+      explanation: "A hospital that opens only when patients are well would be useless. A library open only when students are already in class is equally unhelpful to those who need it." },
+    { q: "It can be inferred that the writer considers the cost argument", passageId: "arg1", options: ["weak", "unanswerable", "strong", "honest"], answer: 0,
+      explanation: "The writer says the cost is 'small beside the cost of a generation that cannot study'. This shows that the cost argument is weak.", trap: "An inference must follow from the lines. Here the word small points to a weak argument." },
+    { q: "In the last paragraph, the word 'Therefore' introduces", passageId: "arg1", options: ["a conclusion drawn from earlier points", "an example of a hospital", "a new problem", "an opposing view"], answer: 0,
+      explanation: "Therefore signals a result or conclusion. Here it leads to the writer's call for action." },
+    { q: "Which of the following statements would the writer most likely agree with?", passageId: "arg1", options: ["Students without quiet homes lose most when libraries are closed", "Weekends should be free of study", "Libraries should charge a fee", "Officials are always right"], answer: 0,
+      explanation: "The opening sentence says that students who have no quiet room at home lose a day of study." },
+    { q: "The tone of the passage on mobile payments is best described as", passageId: "arg2", options: ["balanced", "sarcastic", "furious", "hopeless"], answer: 0,
+      explanation: "The writer states the views of supporters and critics fairly and then says both sides have a point." },
+    { q: "The writer's conclusion is that", passageId: "arg2", options: ["mobile payments should be supported by better coverage and training", "mobile payments should be banned", "cash should be abandoned at once", "rural users do not need payments"], answer: 0,
+      explanation: "The last paragraph says the sensible course is to expand coverage and teach new users before encouraging everyone to abandon cash." },
+    { q: "Which of the following statements expresses the writer's opinion about mobile payments?", passageId: "arg2", options: ["A policy that leaves rural users behind cannot be called a success.", "Many young people no longer carry cash at all.", "A trader in Onitsha can receive money from a customer in Kano within seconds.", "In some villages network signals fail."], answer: 0,
+      explanation: "The first option is a judgment about what counts as success. The other statements describe things that can be checked." },
+    { q: "According to the critics, why may a farmer suffer under the system?", passageId: "arg2", options: ["A transfer can hang for hours where signals fail", "The payment is always too small", "Traders refuse to pay him", "Fraudsters take his goods"], answer: 0,
+      explanation: "The critics say that a farmer who has delivered goods may wait for payment while his family waits for food, because transfers can hang where signals fail." },
+    { q: "Which of the following is NOT an advantage claimed by the supporters?", passageId: "arg2", options: ["It works well without network signals", "It is fast", "It is cheap", "It is safer than carrying notes"], answer: 0,
+      explanation: "Supporters say the system is fast, cheap and safer than carrying notes. The problem of network failure is raised by the critics.", trap: "Check who is speaking. Network failure is the critics' point, not the supporters'." },
+    { q: "It can be inferred that the writer thinks the critics", passageId: "arg2", options: ["have raised a serious concern", "are dishonest", "do not understand money", "should be ignored"], answer: 0,
+      explanation: "The writer says both sides have a point and agrees that leaving rural users behind is not a success." },
+    { q: "The sentence 'Both sides have a point' shows that the writer", passageId: "arg2", options: ["recognises merit in each view", "supports only the critics", "supports only the supporters", "has no opinion at all"], answer: 0,
+      explanation: "The writer gives credit to both views before recommending a way forward." },
+    { q: "The writer's main purpose in the last paragraph is to", passageId: "arg2", options: ["recommend a way forward", "describe how fraud is done", "praise the supporters", "condemn mobile payments"], answer: 0,
+      explanation: "The last paragraph weighs both views and then says what the sensible course is." }
+  ];
+
+  // ======================= CLOZE PASSAGES AND REGISTER =======================
+  Q.cloze = [
+    { q: "Choose the word that best fills blank (1).", passageId: "cloze1", options: ["examination", "election", "exhibition", "expedition"], answer: 0, explanation: "The passage is about the education register, and a board conducts an examination for people who want to enter tertiary institutions." },
+    { q: "Choose the word that best fills blank (2).", passageId: "cloze1", options: ["candidates", "customers", "patients", "tenants"], answer: 0, explanation: "People who sit an examination are called candidates." },
+    { q: "Choose the word that best fills blank (3).", passageId: "cloze1", options: ["register", "retire", "resign", "reduce"], answer: 0, explanation: "A person enrols at an approved centre by registering." },
+    { q: "Choose the word that best fills blank (4).", passageId: "cloze1", options: ["candidate", "conductor", "defendant", "passenger"], answer: 0, explanation: "The sentence refers to a person writing the examination, so candidate fits." },
+    { q: "Choose the word that best fills blank (5).", passageId: "cloze1", options: ["invigilators", "umpires", "auditors", "ushers"], answer: 0, explanation: "Invigilators are the officials who supervise an examination hall." },
+    { q: "Choose the word that best fills blank (6).", passageId: "cloze1", options: ["malpractice", "misprint", "mistrial", "misfortune"], answer: 0, explanation: "Cheating in an examination is called examination malpractice." },
+    { q: "Choose the word that best fills blank (7).", passageId: "cloze1", options: ["results", "verdicts", "harvests", "receipts"], answer: 0, explanation: "After the scripts are marked, the results are released." },
+    { q: "Choose the word that best fills blank (8).", passageId: "cloze1", options: ["cut off", "cut in", "cut out", "cut down"], answer: 0, explanation: "A cut off mark is the minimum score needed for admission to a course." },
+    { q: "Choose the word that best fills blank (9).", passageId: "cloze1", options: ["admission", "admiration", "adoption", "admonition"], answer: 0, explanation: "A candidate who meets the cut off mark is offered admission.", trap: "Admiration, adoption and admonition sound similar but belong to different fields." },
+    { q: "Choose the word that best fills blank (10).", passageId: "cloze1", options: ["matriculation", "mortification", "manufacture", "migration"], answer: 0, explanation: "Matriculation is the formal process of becoming a student of a university." },
+    { q: "In the health passage, choose the word that best fills blank (1).", passageId: "cloze2", options: ["clinic", "cinema", "courtroom", "workshop"], answer: 0, explanation: "A patient with a fever goes to a clinic, which belongs to the health register." },
+    { q: "In the health passage, choose the word that best fills blank (2).", passageId: "cloze2", options: ["history", "mystery", "fiction", "rumour"], answer: 0, explanation: "A doctor takes a history of the symptoms, meaning a record of how the illness developed." },
+    { q: "In the health passage, choose the word that best fills blank (3).", passageId: "cloze2", options: ["test", "sermon", "pledge", "ritual"], answer: 0, explanation: "A doctor may order a laboratory test." },
+    { q: "In the health passage, choose the word that best fills blank (4).", passageId: "cloze2", options: ["prescribe", "describe", "inscribe", "subscribe"], answer: 0, explanation: "A doctor prescribes medicine by writing the order for it.", trap: "Describe sounds close to prescribe, but it means to give an account of something." },
+    { q: "In the health passage, choose the word that best fills blank (5).", passageId: "cloze2", options: ["medication", "meditation", "mediation", "medallion"], answer: 0, explanation: "A pharmacist dispenses medication, which is the medicine the doctor ordered." }
+  ];
+
+  // ======================= WORD CLASSES AND SENTENCE PATTERNS =======================
+  Q.grammar = [
+    { q: "In the sentence 'The tired farmer slowly climbed the hill', the word 'slowly' is", options: ["an adverb", "an adjective", "a verb", "a preposition"], answer: 0, explanation: "Slowly describes how the farmer climbed, so it modifies a verb. A word that modifies a verb is an adverb." },
+    { q: "Identify the pronoun in the sentence: 'Ngozi gave the book to him after the lecture.'", options: ["him", "Ngozi", "book", "lecture"], answer: 0, explanation: "Him takes the place of a noun that names a male person. Ngozi, book and lecture are nouns." },
+    { q: "Which word is a conjunction in the sentence: 'She stayed at home because it was raining'?", options: ["because", "stayed", "home", "raining"], answer: 0, explanation: "Because joins the main clause to the clause that gives the reason." },
+    { q: "In the sentence 'Hurray! We have won the match', the word 'Hurray' is", options: ["an interjection", "a conjunction", "an adverb", "a pronoun"], answer: 0, explanation: "Hurray expresses sudden feeling and stands apart from the grammar of the sentence, so it is an interjection." },
+    { q: "'Although the road was bad, we arrived early.' This sentence is", options: ["complex", "simple", "compound", "an exclamation"], answer: 0, explanation: "Although the road was bad is a subordinate clause, and we arrived early is a main clause. A sentence with both is complex.", trap: "Two clauses do not always make a compound sentence. Look for the word although, which starts a subordinate clause." },
+    { q: "'The driver stopped and the passengers got out.' This sentence is", options: ["compound", "simple", "complex", "a command"], answer: 0, explanation: "Two equal main clauses are joined by and, so the sentence is compound." },
+    { q: "In the sentence 'I know that he is honest', the clause 'that he is honest' is", options: ["a noun clause", "an adjective clause", "an adverb clause", "a main clause"], answer: 0, explanation: "The clause is the object of know, so it acts as a noun." },
+    { q: "In 'The boy who won the prize is my cousin', the clause 'who won the prize' functions as", options: ["an adjective clause", "an adverb clause", "a noun clause", "a main clause"], answer: 0, explanation: "The clause describes the noun boy, so it works as an adjective." },
+    { q: "Choose the correct preposition to complete the sentence: He has been absent ___ school since Monday.", options: ["from", "at", "in", "by"], answer: 0, explanation: "The correct phrase is absent from.", trap: "Prepositions go with particular words. Learn them as pairs, such as good at, absent from and proud of." }
+  ];
+   // ======================= GRAMMAR MECHANICS =======================
+  Q.mechanics = [
+    { q: "Choose the correct form to complete the sentence: This is the ___ book I have ever read.", options: ["most interesting", "more interesting", "interestingest", "very interesting"], answer: 0, explanation: "A long adjective forms its superlative with most, and the sentence compares one book with all others." },
+    { q: "Choose the correct option: Of the two sisters, Ada is the ___.", options: ["taller", "tallest", "more tall", "most tall"], answer: 0, explanation: "Only two people are compared, so the comparative is used. Tall is a short adjective, so it takes er." },
+    { q: "Choose the correct question tag: She can swim, ___?", options: ["can't she", "can she", "isn't she", "doesn't she"], answer: 0, explanation: "The statement is positive, so the tag is negative. It repeats the helping verb can." },
+    { q: "Choose the correct question tag: Let us go now, ___?", options: ["shall we", "will we", "don't we", "aren't we"], answer: 0, explanation: "A suggestion that begins with let us takes the tag shall we." },
+    { q: "Choose the correct question tag: You have never been to Kano, ___?", options: ["have you", "haven't you", "do you", "didn't you"], answer: 0, explanation: "The word never makes the statement negative, so the tag is positive and repeats have." },
+    { q: "Which of the following sentences is in the imperative mood?", options: ["Close the window, please.", "You closed the window.", "Did you close the window?", "I wish I could close the window."], answer: 0, explanation: "An imperative gives a command or request. The other options state a fact, ask a question or express a wish." },
+    { q: "Choose the correct option: I wish I ___ taller.", options: ["were", "was", "am", "have been"], answer: 0, explanation: "A wish about an unreal present situation uses the subjunctive were, even after I.", trap: "Was is common in speech, but JAMB expects were in this pattern." },
+    { q: "'She has been writing since morning.' The verb phrase shows", options: ["the perfect continuous aspect", "the simple past", "the simple perfect aspect", "the past continuous"], answer: 0, explanation: "Has been writing combines the perfect (has) with the continuous (been writing), and the action started earlier and is still going on." },
+    { q: "Which of the following sentences is correctly punctuated?", options: ["The children's toys were on the floor.", "The childrens' toys were on the floor.", "The childrens toys were on the floor.", "The children's toy's were on the floor."], answer: 0, explanation: "Children is a plural that does not end in s, so the possessive adds apostrophe s. A plain plural never takes an apostrophe." },
+    { q: "Choose the correctly spelt word.", options: ["occurrence", "occurence", "ocurrence", "occurrance"], answer: 0, explanation: "Occurrence has double c and double r. A useful memory aid is that it occurs with two of each." },
+    { q: "What is the plural form of 'phenomenon'?", options: ["phenomena", "phenomenons", "phenomenas", "phenomenones"], answer: 0, explanation: "Phenomenon comes from Greek and keeps its Greek plural, phenomena.", trap: "Criterion and criteria, and bacterium and bacteria, follow the same pattern." }
+  ];
+
+  // ======================= SENTENCE INTERPRETATION =======================
+  Q.interpretation = [
+    { q: "Only the principal and the bursar were allowed to enter the vault. This means that", options: ["no other person could enter the vault", "the principal and the bursar were forbidden to enter", "everyone could enter the vault", "the vault was always locked"], answer: 0, explanation: "Only limits the permission to two people, so nobody else was allowed in." },
+    { q: "Had the driver been more careful, the accident would not have happened. This means that", options: ["the driver was not careful and the accident happened", "the driver was careful and there was no accident", "the accident happened because of a faulty car", "the driver was careful but the accident still happened"], answer: 0, explanation: "A past unreal condition shows the opposite of what happened. He was not careful, and the accident happened." },
+    { q: "Not until the bell rang did the students leave the hall. This means that", options: ["the students left after the bell rang", "the students left before the bell rang", "the students never left", "the bell rang when they left"], answer: 0, explanation: "Not until means that the action did not happen before that moment. They left after the bell rang." },
+    { q: "Ngozi is as tall as her brother. This means that", options: ["they are of the same height", "Ngozi is taller than her brother", "her brother is taller than Ngozi", "they are not related"], answer: 0, explanation: "The pattern as tall as shows equal height." },
+    { q: "No sooner had the speaker sat down than the crowd began to cheer. This means that", options: ["the cheering began immediately after he sat down", "the crowd cheered before he sat down", "the crowd did not cheer", "the speaker sat down late"], answer: 0, explanation: "No sooner than shows that the second event followed the first at once." },
+    { q: "Few of the candidates passed the test. This means that", options: ["hardly any candidate passed", "a good number passed", "all of them passed", "some passed easily"], answer: 0, explanation: "Few, without a, means hardly any. Compare 'a few', which means some.", trap: "A few is positive and few is negative. They are not the same." },
+    { q: "She would rather walk than ride in that old van. This means that", options: ["she prefers walking to riding in the van", "she cannot walk", "she likes the van", "she will ride later"], answer: 0, explanation: "Would rather shows preference, and the thing after than is the one she does not prefer." },
+    { q: "Unless you work harder, you will not succeed. This means that", options: ["success depends on working harder", "you will succeed whatever you do", "you will succeed if you do not work", "hard work is not important"], answer: 0, explanation: "Unless means if not. You will not succeed if you do not work harder." }
+  ];
+
+  // ======================= ORAL ENGLISH: VOWELS =======================
+  Q.vowels = [
+    { q: "Choose the word that has the same vowel sound as the one in 'seat'.", options: ["machine", "bit", "bread", "bite"], answer: 0, explanation: "Seat has the long vowel /iː/. Machine is pronounced /məˈʃiːn/ and has the same vowel in its last syllable.", trap: "Compare sounds, not spellings. Bit has the short vowel /ɪ/." },
+    { q: "Choose the word that has the same vowel sound as the one in 'bed'.", options: ["head", "bead", "bad", "bid"], answer: 0, explanation: "Bed has /e/. Head is pronounced /hed/. Bead has /iː/, bad has /æ/ and bid has /ɪ/." },
+    { q: "Which of the following words contains a diphthong?", options: ["boy", "cat", "sit", "pull"], answer: 0, explanation: "Boy is pronounced /bɔɪ/ and glides from one vowel sound to another. Cat, sit and pull each have a single steady vowel." },
+    { q: "Choose the word that has the same vowel sound as the one in 'car'.", options: ["calm", "cat", "cut", "call"], answer: 0, explanation: "Car has /ɑː/. Calm is pronounced /kɑːm/. Cat has /æ/, cut has /ʌ/ and call has /ɔː/." },
+    { q: "Choose the word whose vowel sound is different from the others.", options: ["book", "food", "moon", "rule"], answer: 0, explanation: "Food, moon and rule all have the long vowel /uː/. Book has the short vowel /ʊ/." },
+    { q: "Choose the word that has the same vowel sound as the one in 'bird'.", options: ["heard", "beard", "board", "bard"], answer: 0, explanation: "Bird has /ɜː/. Heard is pronounced /hɜːd/. Beard has /ɪə/, board has /ɔː/ and bard has /ɑː/.", trap: "Heard and beard have the same spelling pattern but different sounds." },
+    { q: "Choose the word that has the same vowel sound as the one in 'day'.", options: ["weigh", "said", "key", "bet"], answer: 0, explanation: "Day has the diphthong /eɪ/. Weigh is pronounced /weɪ/. Said and bet have /e/, and key has /iː/." },
+    { q: "The word 'fire', pronounced /faɪə/, is usually given as an example of", options: ["a triphthong", "a monophthong", "a consonant cluster", "a silent letter"], answer: 0, explanation: "A triphthong is a glide through three vowel sounds in one syllable. Fire and hour are the usual examples." }
+  ];
+
+  // ======================= ORAL ENGLISH: CONSONANTS =======================
+  Q.consonants = [
+    { q: "Choose the word that begins with the same consonant sound as 'ship'.", options: ["sugar", "chair", "sip", "thin"], answer: 0, explanation: "Ship begins with /ʃ/. Sugar is pronounced /ˈʃʊɡə/. Chair has /tʃ/, sip has /s/ and thin has /θ/." },
+    { q: "The 'th' in 'this' and the 'th' in 'thin' are", options: ["different, one voiced and one voiceless", "both voiceless", "both voiced", "identical"], answer: 0, explanation: "The th in this is the voiced sound /ð/. The th in thin is the voiceless sound /θ/." },
+    { q: "Which of the following words begins with a consonant cluster?", options: ["street", "ship", "chair", "this"], answer: 0, explanation: "Street begins with three consonant sounds, /str/. Ship, chair and this each begin with a single consonant sound." },
+    { q: "Choose the word in which the letter 'c' is pronounced /s/.", options: ["cent", "cat", "cold", "cut"], answer: 0, explanation: "The letter c is pronounced /s/ before e, i and y. Before a, o and u it is pronounced /k/." },
+    { q: "Which of the following words ends with the sound /k/?", options: ["cake", "cage", "cave", "case"], answer: 0, explanation: "Cake ends with /k/. Cage ends with /dʒ/, cave with /v/ and case with /s/." },
+    { q: "Which of the following words has a silent letter k?", options: ["knee", "kite", "keep", "kind"], answer: 0, explanation: "In knee the k is not pronounced, and the word begins with /n/. The k is pronounced in the other words." },
+    { q: "In which word is the sound /dʒ/ heard?", options: ["judge", "chair", "ship", "yes"], answer: 0, explanation: "Judge begins and ends with /dʒ/. Chair has /tʃ/, ship has /ʃ/ and yes has /j/." },
+    { q: "Which of the following words begins with a voiced consonant?", options: ["bat", "pat", "cat", "fat"], answer: 0, explanation: "Bat begins with /b/, which is voiced. Pat, cat and fat begin with /p/, /k/ and /f/, which are voiceless." }
+  ];
+  
+  // ======================= ORAL ENGLISH: RHYMES AND HOMOPHONES =======================
+  Q.rhymes = [
+    { q: "Choose the word that rhymes with 'night'.", options: ["bite", "bit", "bait", "bout"], answer: 0, explanation: "Night ends in /aɪt/. Bite also ends in /aɪt/. Bait has /eɪt/ and bout has /aʊt/." },
+    { q: "Choose the word that rhymes with 'weight'.", options: ["late", "wheat", "white", "wit"], answer: 0, explanation: "Weight is pronounced /weɪt/ and late is pronounced /leɪt/. They share the ending /eɪt/." },
+    { q: "Which word is a homophone of 'right'?", options: ["write", "wrote", "riot", "rift"], answer: 0, explanation: "Right and write are both pronounced /raɪt/ but have different meanings and spellings." },
+    { q: "Choose the word that sounds the same as 'weather'.", options: ["whether", "feather", "water", "wither"], answer: 0, explanation: "Weather and whether are both pronounced /ˈweðə/. Feather only rhymes with them.", trap: "A rhyme shares the ending. A homophone sounds identical." },
+    { q: "Which pair of words are homophones?", options: ["pair and pear", "ship and sheep", "bat and bet", "cut and cat"], answer: 0, explanation: "Pair and pear are both pronounced /peə/. The other pairs differ in a vowel sound." },
+    { q: "Which word rhymes with 'tough'?", options: ["enough", "though", "through", "cough"], answer: 0, explanation: "Tough ends in /ʌf/, and so does enough. Though ends in /əʊ/, through in /uː/ and cough in /ɒf/.", trap: "The letters ough have many sounds, so never trust the spelling." },
+    { q: "Which of the following words does NOT rhyme with the others?", options: ["though", "bough", "cow", "how"], answer: 0, explanation: "Bough, cow and how all end in /aʊ/. Though ends in /əʊ/." },
+    { q: "The word 'sea' is a homophone of", options: ["see", "sew", "say", "sue"], answer: 0, explanation: "Sea and see are both pronounced /siː/." }
+  ];
+
+  // ======================= ORAL ENGLISH: STRESS AND INTONATION =======================
+  Q.stress = [
+    { q: "Which of the following words has the main stress on the second syllable?", options: ["decide", "garden", "table", "pencil"], answer: 0, explanation: "Decide is stressed deCIDE. Garden, table and pencil are stressed on the first syllable." },
+    { q: "Which of the following words has the main stress on the first syllable?", options: ["teacher", "begin", "reply", "allow"], answer: 0, explanation: "Teacher is stressed TEAcher. Begin, reply and allow are stressed on the second syllable." },
+    { q: "The word 'record' is stressed on the first syllable when it is used as", options: ["a noun", "a verb", "an adverb", "a conjunction"], answer: 0, explanation: "The noun is REcord, as in 'a school record', and the verb is reCORD.", trap: "Several words change stress with their job, such as present, import and object." },
+    { q: "In which of the following words does the main stress fall on the third syllable?", options: ["engineer", "banana", "elephant", "computer"], answer: 0, explanation: "Engineer is stressed engiNEER. Banana and computer are stressed on the second syllable, and elephant on the first." },
+    { q: "Which of the following words is stressed on the second syllable?", options: ["photographer", "photograph", "photographic", "photographs"], answer: 0, explanation: "Photographer is stressed phoTOgrapher. Photograph and photographs are stressed on the first syllable, and photographic on the third." },
+    { q: "In the sentence 'Ade ate the RICE, not the beans', the stress on RICE shows that", options: ["it was rice, and not beans, that Ade ate", "Ade ate only a little", "someone else ate the rice", "Ade did not eat at all"], answer: 0, explanation: "Emphatic stress marks the word that is being contrasted. The speaker is contrasting rice with beans." },
+    { q: "John bought a blue car, not a red one. In the reply to 'Did John buy the red car?', which word carries the emphatic stress in 'No, he bought the blue car'?", options: ["blue", "bought", "he", "car"], answer: 0, explanation: "The contrast is between red and blue, so the stress falls on blue.", trap: "Emphatic stress goes on the word that corrects the other speaker, not on the verb or the noun." },
+    { q: "Which of the following sentences would normally end with a rising tone?", options: ["Are you coming with us?", "Where do you live?", "Close the door.", "I live in Lagos."], answer: 0, explanation: "A question that expects yes or no usually rises at the end. Statements, commands and wh questions usually fall." }
+  ];
+
+  window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
+  window.JAMB_QUESTIONS["english"] = Q;
+})();
