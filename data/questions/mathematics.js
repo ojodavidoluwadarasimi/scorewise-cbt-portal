@@ -183,8 +183,7 @@
           trap: "The second percentage is taken on the new price, not on the original. So the two changes do not simply cancel or subtract."
         };
       } },
-
-      { gen: function (R, S) {
+        { gen: function (R, S) {
         var B = R.pick([4000, 6000, 8000, 12000, 20000]), p = R.pick([20, 25, 50]), N = B * (1 + p / 100);
         return {
           q: "After a " + p + "% increase, the price of a pair of shoes became ₦" + S.comma(N) + ". What was the price before the increase?",
@@ -251,8 +250,7 @@
         };
       } }
   ];
-
-   // ======================= LOGARITHMS =======================
+  // ======================= LOGARITHMS =======================
   Q.logarithms = [
     { gen: function (R, S) {
         var p = R.int(2, 4), q = R.int(2, 4), N = Math.pow(2, p) * Math.pow(3, q), right = p + "a + " + q + "b";
@@ -331,8 +329,6 @@
         { q: "Evaluate log₂ 3 × log₃ 5 × log₅ 8.", options: ["3", "8", "2", "15"], answer: 0, explanation: "The chain cancels: (ln 3/ln 2)(ln 5/ln 3)(ln 8/ln 5) = ln 8/ln 2 = log₂ 8 = 3." }
       ] }
   ];
-
-  
   // ======================= PROBABILITY =======================
   Q.probability = [
     { gen: function (R, S) {
@@ -415,9 +411,8 @@
         };
       } }
   ];
-
-
-// ======================= SURDS =======================
+                  
+    // ======================= SURDS =======================
   Q.surds = [
     { gen: function (R, S) {
         var k = R.int(2, 6), m = R.pick([2, 3, 5, 6, 7]), N = k * k * m, right = k + "√" + m;
@@ -484,133 +479,200 @@
   Q.indices.push({ q: 'If 3x + 5 = 20, find x.', options: ['5', '3', '10', '15'], answer: 0, explanation: 'Subtract five from both sides to obtain 3x = 15, then divide by three. The value of x is five.', level: "jamb" });
   Q.quadratics.push({ q: 'A trader buys an item for ₦800 and sells it for ₦1,000. Find the profit percentage.', options: ['25%', '20%', '15%', '10%'], answer: 0, explanation: 'Profit is ₦200. Divide by the cost price of ₦800 and multiply by 100 to obtain 25%.', level: "jamb" });
   Q.percentages.push({ q: 'The sum of the interior angles of a triangle is', options: ['180°', '90°', '270°', '360°'], answer: 0, explanation: 'The interior angles of every Euclidean triangle add up to 180 degrees.', level: "jamb" });
-
-})();   
-
+                  
+  
   // ======================= NUMBER BASES =======================
-    { q: "Evaluate 1011₂ + 1101₂ in base 2.", options: ["11000₂", "10010₂", "11100₂", "10110₂"], answer: 0,
-      explanation: "Adding column by column in base 2: 1+1=10 (write 0, carry 1), 1+0+0+carry=10 (write 0, carry 1), 0+1+1+carry=11 (write 1, carry 1), 1+1+carry=11. Result is 11000₂.",
-      steps: ["Align the binary numbers vertically.", "Add each column from right to left, remembering that 1 + 1 = 10₂ and 1 + 1 + 1 = 11₂.", "Result is 11000₂."], trap: "Do not treat binary addition like base 10. Remember that a sum of 2 results in a carry of 1 into the next column." },
-    { gen: function (R, S) {
-        var x = R.int(2, 5), ans = 2 * x + 3;
-        return {
-          q: "If 23_" + x + " = " + ans + "₁₀, find the value of base x.",
-          correct: "x = " + x, wrong: S.distract("x = " + x, ["x = " + (x + 1), "x = " + (x - 1), "x = " + (x + 2), "x = 6"]),
-          explanation: "Expand 23_" + x + " in powers of x: 2(x) + 3(1) = " + ans + ". Solving gives 2x = " + (ans - 3) + ", so x = " + x + ".",
-          steps: ["Expand digits: 2 × x¹ + 3 × x⁰ = " + ans + ".", "Simplify: 2x + 3 = " + ans + ".", "Isolate x to get x = " + x + "."],
-          trap: "The subscript indicates the base. The digit must always be strictly less than the base (here x > 3)."
-        };
-      } }
+  Q.bases = [
+    { q: "Convert 1011₂ to a number in base ten.", options: ["11", "13", "9", "10"], answer: 0,
+      explanation: "Write the place values 8, 4, 2, 1 under the digits. 1 × 8 + 0 × 4 + 1 × 2 + 1 × 1 = 8 + 0 + 2 + 1 = 11.",
+      steps: ["Place values from the right are 1, 2, 4, 8.", "Add the place values that have a digit 1: 8 + 2 + 1 = 11."], trap: "Read the place values from the right, starting at 1, not from the left." },
+    { q: "Express 25 in base ten as a number in base two.", options: ["11001₂", "10011₂", "11010₂", "10101₂"], answer: 0,
+      explanation: "Divide by 2 repeatedly: 25 gives remainder 1, 12 gives 0, 6 gives 0, 3 gives 1, 1 gives 1. Reading the remainders from the last to the first gives 11001.",
+      steps: ["25 ÷ 2 = 12 remainder 1; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0.", "3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.", "Read the remainders from the bottom up: 11001."], trap: "The remainders must be read from the last one to the first one, not in the order you found them." },
+    { q: "Evaluate 34₅ + 23₅, giving the answer in base five.", options: ["112₅", "102₅", "121₅", "211₅"], answer: 0,
+      explanation: "34₅ = 3 × 5 + 4 = 19 and 23₅ = 2 × 5 + 3 = 13. The sum is 32. Now 32 = 1 × 25 + 1 × 5 + 2, so the answer is 112₅.",
+      steps: ["Change both numbers to base ten: 19 and 13.", "Add: 19 + 13 = 32.", "Change 32 back to base five: 112₅."], trap: "Do not add the digits as if they were in base ten. Convert, add, then convert back." },
+    { q: "If 25 in base b equals 17 in base ten, find b.", options: ["6", "7", "5", "12"], answer: 0,
+      explanation: "25 in base b means 2 × b + 5. So 2b + 5 = 17, giving 2b = 12 and b = 6. The digit 5 is allowed because 6 is greater than 5.",
+      steps: ["Write 25 in base b as 2b + 5.", "Solve 2b + 5 = 17 to get b = 6."], trap: "A base must be larger than every digit used, so b = 5 cannot work when the digit 5 appears." },
+    { q: "Evaluate 110₂ × 11₂, giving the answer in base two.", options: ["10010₂", "1110₂", "10100₂", "11010₂"], answer: 0,
+      explanation: "110₂ = 6 and 11₂ = 3, so the product is 18. In base two, 18 = 16 + 2 = 10010₂.",
+      steps: ["Convert: 110₂ = 6 and 11₂ = 3.", "Multiply: 6 × 3 = 18.", "Convert 18 to base two: 10010₂."], trap: "Converting to base ten first is safer than multiplying column by column with carries in base two." },
+    { q: "Express 100₈ as a number in base two.", options: ["1000000₂", "100000₂", "10000000₂", "1001000₂"], answer: 0,
+      explanation: "100₈ = 1 × 8² = 64. Since 64 = 2⁶, it is 1 followed by six zeros in base two: 1000000₂.",
+      steps: ["100₈ = 8² = 64.", "64 = 2⁶, so write 1 followed by six zeros."], trap: "Count the zeros carefully. 2⁶ has six zeros, not five or seven." },
+    { q: "Evaluate 1101₂ − 101₂, giving the answer in base two.", options: ["1000₂", "1010₂", "1001₂", "111₂"], answer: 0,
+      explanation: "1101₂ = 13 and 101₂ = 5. The difference is 8, which is 1000₂.",
+      steps: ["Convert: 1101₂ = 13 and 101₂ = 5.", "Subtract: 13 − 5 = 8.", "8 = 1000₂."], trap: "Borrowing in base two means borrowing 2, not 10." }
   ];
 
   // ======================= SETS =======================
   Q.sets = [
     { gen: function (R, S) {
-        var U = R.pick([50, 60, 100]), A = R.int(25, 35), B = R.int(20, 30), both = R.int(5, 12), neither = U - (A + B - both);
+        var U = R.pick([70, 80, 100]), A = R.int(25, 35), B = R.int(20, 30), both = R.int(5, 12), neither = U - (A + B - both);
         return {
           q: "In a class of " + U + " students, " + A + " study Economics, " + B + " study Government, and " + both + " study both. How many study neither subject?",
-          correct: String(neither), wrong: S.distract(String(neither), [String(U - A - B), String(neither + both), String(neither - 3), String(neither + 5)]),
-          explanation: "Using the principle of inclusion-exclusion, students studying at least one subject = " + A + " + " + B + " " + M + " " + both + " = " + (A + B - both) + ". Neither = " + U + " " + M + " " + (A + B - both) + " = " + neither + ".",
-          steps: ["Total studying at least one = n(E) + n(G) − n(E ∩ G) = " + (A + B - both) + ".", "Subtract from universal set U: " + U + " − " + (A + B - both) + " = " + neither + "."],
-          trap: "Do not forget to subtract the intersection (both) once. Adding A and B directly double-counts students taking both."
+          correct: String(neither), wrong: S.distract(String(neither), [String(U - A - B), String(neither + both), String(neither + 3), String(neither + 5)]),
+          explanation: "Students studying at least one subject = " + A + " + " + B + " " + M + " " + both + " = " + (A + B - both) + ". Neither = " + U + " " + M + " " + (A + B - both) + " = " + neither + ".",
+          steps: ["Total studying at least one = n(E) + n(G) " + M + " n(E ∩ G) = " + (A + B - both) + ".", "Subtract from the universal set: " + U + " " + M + " " + (A + B - both) + " = " + neither + "."],
+          trap: "Subtract the overlap once. Adding A and B directly counts the students taking both subjects twice."
         };
       } },
-    { q: "If P = {prime numbers less than 10} and Q = {even numbers less than 10}, find P ∩ Q.", options: ["{2}", "{2, 3, 5, 7}", "{4, 6, 8}", "{}"], answer: 0,
-      explanation: "P = {2, 3, 5, 7} and Q = {2, 4, 6, 8}. Their intersection (elements in both sets) is {2}.",
-      steps: ["List elements of P: {2, 3, 5, 7}.", "List elements of Q: {2, 4, 6, 8}.", "Find common elements: {2}."], trap: "1 is not a prime number. Do not include 1 in set P." }
+    { q: "If P = {prime numbers less than 10} and Q = {even numbers less than 10}, find P ∩ Q.", options: ["{2}", "{2, 3, 5, 7}", "{4, 6, 8}", "{ }"], answer: 0,
+      explanation: "P = {2, 3, 5, 7} and Q = {2, 4, 6, 8}. The only element in both sets is 2.",
+      steps: ["List P: {2, 3, 5, 7}.", "List Q: {2, 4, 6, 8}.", "Common elements: {2}."], trap: "1 is not a prime number, so it does not belong in P." },
+    { q: "If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, find A ∪ B.", options: ["{1, 2, 3, 4, 5, 6}", "{3, 4}", "{1, 2, 5, 6}", "{1, 2, 3, 4, 5}"], answer: 0,
+      explanation: "The union contains every element that is in A or in B, written once each: {1, 2, 3, 4, 5, 6}.",
+      steps: ["Write all elements of A.", "Add the elements of B that are not already listed: 5 and 6."], trap: "Do not write 3 and 4 twice. Each element appears once in a set." },
+    { q: "How many subsets does a set with 4 elements have?", options: ["16", "8", "4", "15"], answer: 0,
+      explanation: "A set with n elements has 2ⁿ subsets. For n = 4 this is 2⁴ = 16, which includes the empty set and the set itself.",
+      steps: ["Use the formula 2ⁿ.", "2⁴ = 16."], trap: "15 is the number of proper subsets, which leaves out the set itself. Read the question to see which one is asked." },
+    { q: "How many proper subsets does a set with 3 elements have?", options: ["7", "8", "6", "3"], answer: 0,
+      explanation: "A set with 3 elements has 2³ = 8 subsets. A proper subset excludes the set itself, so there are 8 − 1 = 7.",
+      steps: ["Total subsets = 2³ = 8.", "Remove the set itself: 8 − 1 = 7."], trap: "The empty set counts as a proper subset. Only the full set is removed." },
+    { q: "In a group of 50 people, 30 like football and 25 like basketball. Everyone likes at least one of the two games. How many like both?", options: ["5", "55", "20", "10"], answer: 0,
+      explanation: "n(F ∪ B) = n(F) + n(B) − n(F ∩ B). So 50 = 30 + 25 − n(F ∩ B), which gives n(F ∩ B) = 55 − 50 = 5.",
+      steps: ["Write 50 = 30 + 25 − both.", "both = 55 − 50 = 5."], trap: "30 + 25 is more than 50, and the extra 5 is exactly the people counted twice." },
+    { q: "If A = {1, 3, 5, 7, 9} and B = {3, 6, 9}, find the elements that are in A but not in B.", options: ["{1, 5, 7}", "{3, 9}", "{6}", "{1, 3, 5, 6, 7, 9}"], answer: 0,
+      explanation: "Remove from A the elements that also belong to B (3 and 9). What is left is {1, 5, 7}.",
+      steps: ["Elements common to A and B: 3 and 9.", "Remove them from A: {1, 5, 7}."], trap: "The element 6 is in B only, so it never appears in A minus B." }
   ];
 
-  // ======================= PROGRESSIONS (AP & GP) =======================
+ // ======================= PROGRESSIONS (AP AND GP) =======================
   Q.progressions = [
-    { gen: function (R, S) {
-        var a = R.int(2, 9), d = R.int(2, 5), n = R.int(10, 20), term = a + (n - 1) * d, sum = (n / 2) * (2 * a + (n - 1) * d);
-        return {
-          q: "Find the sum of the first " + n + " terms of the AP: " + a + ", " + (a + d) + ", " + (a + 2 * d) + ", ...",
-          correct: String(sum), wrong: S.distract(String(sum), [String(sum + d * 10), String(term * n), String(sum - 20), String(sum + 50)]),
-          explanation: "First term a = " + a + ", common difference d = " + d + ", number of terms n = " + n + ". Use Sn = (n/2)[2a + (n - 1)d] to get " + sum + ".",
-          steps: ["Identify a = " + a + ", d = " + d + ", n = " + n + ".", "Apply sum formula S_n = (n/2)[2a + (n - 1)d].", "Calculate: (" + n + "/2)[2(" + a + ") + (" + (n - 1) + ")(" + d + ")] = " + sum + "."],
-          trap: "Check whether the question asks for the nth term or the sum of n terms."
-        };
-      } },
-    { gen: function (R, S) {
-        var a = R.int(2, 4), r = R.int(2, 3), n = 5, term = a * Math.pow(r, n - 1);
-        return {
-          q: "The 1st term of a Geometric Progression is " + a + " and the 3rd term is " + (a * r * r) + ". Find the 5th term.",
-          correct: String(term), wrong: S.distract(String(term), [String(term * 2), String(term + 6), String(a * r * 4), String(term / 2)]),
-          explanation: "ar² = " + (a * r * r) + " and a = " + a + ", so r² = " + (r * r) + " giving r = " + r + ". The 5th term is ar⁴ = " + a + " × " + Math.pow(r, 4) + " = " + term + ".",
-          steps: ["Use ar² = " + (a * r * r) + " to find r = " + r + ".", "Calculate 5th term T₅ = ar⁴.", "Result: " + a + " × " + Math.pow(r, 4) + " = " + term + "."],
-          trap: "In a GP, powers increase by n-1. The 5th term is ar⁴, not ar⁵."
-        };
-      } }
+    { q: "The first term of an AP is 3 and the common difference is 4. Find the 10th term.", options: ["39", "43", "36", "47"], answer: 0,
+      explanation: "Tn = a + (n − 1)d = 3 + 9 × 4 = 39.",
+      steps: ["Use Tn = a + (n − 1)d.", "T10 = 3 + 9 × 4 = 39."], trap: "Use n − 1 = 9, not 10. The first term has no common difference added." },
+    { q: "Find the sum of the first 10 terms of the AP 2, 5, 8, ...", options: ["155", "148", "175", "310"], answer: 0,
+      explanation: "a = 2 and d = 3. Sn = (n/2)(2a + (n − 1)d) = 5 × (4 + 27) = 5 × 31 = 155.",
+      steps: ["a = 2, d = 3, n = 10.", "S10 = 5 × (2 × 2 + 9 × 3) = 5 × 31 = 155."], trap: "Remember the n ÷ 2 in front. 310 is what you get if you forget to halve." },
+    { q: "Find the 5th term of the GP 2, 6, 18, ...", options: ["162", "486", "54", "324"], answer: 0,
+      explanation: "a = 2 and r = 3. Tn = arⁿ⁻¹, so T5 = 2 × 3⁴ = 2 × 81 = 162.",
+      steps: ["r = 6 ÷ 2 = 3.", "T5 = 2 × 3⁴ = 162."], trap: "The power is n − 1 = 4, not 5. Using 3⁵ gives 486." },
+    { q: "Find the sum to infinity of the GP 8, 4, 2, ...", options: ["16", "12", "32", "15"], answer: 0,
+      explanation: "a = 8 and r = 1/2, which is between −1 and 1, so the sum exists. S∞ = a ÷ (1 − r) = 8 ÷ (1/2) = 16.",
+      steps: ["r = 4 ÷ 8 = 1/2.", "S∞ = 8 ÷ (1 − 1/2) = 16."], trap: "The sum to infinity exists only when r lies between −1 and 1." },
+    { q: "Find the sum of the first 5 terms of the GP 3, 6, 12, ...", options: ["93", "189", "45", "186"], answer: 0,
+      explanation: "a = 3 and r = 2. Sn = a(rⁿ − 1) ÷ (r − 1) = 3 × (32 − 1) ÷ 1 = 93.",
+      steps: ["Use Sn = a(rⁿ − 1) ÷ (r − 1).", "S5 = 3 × (2⁵ − 1) ÷ 1 = 93."], trap: "Use r⁵ = 32 for five terms. 189 comes from using six terms." },
+    { q: "The 3rd term of an AP is 8 and the 7th term is 20. Find the first term.", options: ["2", "5", "3", "11"], answer: 0,
+      explanation: "Four steps take the 3rd term to the 7th term, so 4d = 20 − 8 = 12 and d = 3. Then a + 2d = 8 gives a = 8 − 6 = 2.",
+      steps: ["4d = 20 − 8, so d = 3.", "a = 8 − 2 × 3 = 2."], trap: "From the 3rd term to the 7th term is 4 steps, not 7 − 3 + 1 = 5." },
+    { q: "If x, 6 and 9 are consecutive terms of a GP, find x.", options: ["4", "3", "2", "5"], answer: 0,
+      explanation: "In a GP the ratio is constant, so 6 ÷ x = 9 ÷ 6 = 3/2. Then x = 6 × 2/3 = 4.",
+      steps: ["Set 6 ÷ x = 9 ÷ 6.", "Cross multiply: 9x = 36, so x = 4."], trap: "This is a GP, so use ratios. Using a common difference would give x = 3." }
   ];
 
-  // ======================= MATRICES & DETERMINANTS =======================
+  // ======================= MATRICES AND DETERMINANTS =======================
   Q.matrices = [
-    { gen: function (R, S) {
-        var a = R.int(1, 5), b = R.int(1, 4), c = R.int(2, 6), d = R.int(1, 5), det = a * d - b * c;
-        return {
-          q: "Find the determinant of the matrix A = [(" + a + ", " + b + "), (" + c + ", " + d + ")].",
-          correct: String(det).replace("-", M), wrong: S.distract(String(det), [String(a * d + b * c), String(a * c - b * d), String(a + d - b - c), String(-det)]),
-          explanation: "Determinant of [a b; c d] is ad − bc = (" + a + " × " + d + ") " + M + " (" + b + " × " + c + ") = " + det + ".",
-          steps: ["Multiply main diagonal: " + a + " × " + d + " = " + (a * d) + ".", "Multiply off diagonal: " + b + " × " + c + " = " + (b * c) + ".", "Subtract: " + (a * d) + " − " + (b * c) + " = " + det + "."],
-          trap: "Always subtract ad minus bc. Reversing the order changes the sign."
-        };
-      } },
-    { q: "If M = [(2, 3), (1, 4)] and N = [(1, 0), (2, 5)], find M + N.",
-      options: ["[(3, 3), (3, 9)]", "[(2, 0), (2, 20)]", "[(3, 4), (3, 9)]", "[(1, 3), (1, 1)]"], answer: 0,
-      explanation: "Add corresponding elements: 2+1=3, 3+0=3, 1+2=3, 4+5=9. Result is [(3, 3), (3, 9)].",
-      steps: ["Add row 1 column 1: 2 + 1 = 3.", "Add corresponding elements for remaining positions."], trap: "Matrices can only be added when they have the exact same dimensions." }
+    { q: "Find the determinant of the matrix [2 3; 1 4], where the rows are separated by a semicolon.", options: ["5", "11", "−5", "6"], answer: 0,
+      explanation: "For [a b; c d] the determinant is ad − bc = 2 × 4 − 3 × 1 = 8 − 3 = 5.",
+      steps: ["Multiply the main diagonal: 2 × 4 = 8.", "Multiply the other diagonal: 3 × 1 = 3.", "Subtract: 8 − 3 = 5."], trap: "Subtract the second diagonal from the first. Adding gives 11." },
+    { q: "If A = [1 2; 3 4] and B = [0 1; 2 1], find A + B.", options: ["[1 3; 5 5]", "[1 2; 6 4]", "[0 3; 5 5]", "[1 3; 5 4]"], answer: 0,
+      explanation: "Add the entries in the same position: 1 + 0 = 1, 2 + 1 = 3, 3 + 2 = 5 and 4 + 1 = 5.",
+      steps: ["Top row: 1 + 0 and 2 + 1 give 1 and 3.", "Bottom row: 3 + 2 and 4 + 1 give 5 and 5."], trap: "Match each entry with the one in the same position in the other matrix." },
+    { q: "Find 2 × [1 3; 0 4].", options: ["[2 6; 0 8]", "[2 3; 0 4]", "[2 6; 0 4]", "[1 6; 0 8]"], answer: 0,
+      explanation: "Multiplying by 2 multiplies every entry by 2: [2 6; 0 8].",
+      steps: ["Multiply each of the four entries by 2.", "2 × 1 = 2, 2 × 3 = 6, 2 × 0 = 0 and 2 × 4 = 8."], trap: "Every entry is multiplied, including the zero and the entries in the second row." },
+    { q: "If the determinant of [x 2; 3 4] is 2, find x.", options: ["2", "1", "4", "−2"], answer: 0,
+      explanation: "The determinant is 4x − 6. Setting 4x − 6 = 2 gives 4x = 8, so x = 2.",
+      steps: ["Write 4x − 2 × 3 = 2.", "4x = 8, so x = 2."], trap: "The determinant uses ad − bc, so the term 2 × 3 is subtracted." },
+    { q: "Find the inverse of the matrix [2 1; 1 1].", options: ["[1 −1; −1 2]", "[2 −1; −1 1]", "[1 1; 1 2]", "[−1 1; 1 −2]"], answer: 0,
+      explanation: "The determinant is 2 × 1 − 1 × 1 = 1. Swap the diagonal entries, change the signs of the other two, and divide by 1: [1 −1; −1 2].",
+      steps: ["Determinant = 2 − 1 = 1.", "Swap 2 and 1 on the main diagonal, change the signs of 1 and 1.", "Divide every entry by the determinant."], trap: "Swap the main diagonal entries, but only change the signs of the other diagonal." },
+    { q: "Find the product [1 2; 0 1] × [3 0; 1 2].", options: ["[5 4; 1 2]", "[3 0; 0 2]", "[5 2; 1 4]", "[4 4; 2 1]"], answer: 0,
+      explanation: "Row 1 with column 1: 1 × 3 + 2 × 1 = 5. Row 1 with column 2: 1 × 0 + 2 × 2 = 4. Row 2 with column 1: 0 × 3 + 1 × 1 = 1. Row 2 with column 2: 0 × 0 + 1 × 2 = 2.",
+      steps: ["Multiply each row of the first matrix by each column of the second.", "The four results are 5, 4, 1 and 2."], trap: "Matrix multiplication is row by column, not entry by entry." },
+    { q: "For what value of k is the matrix [k 4; 3 6] singular?", options: ["2", "4", "3", "1"], answer: 0,
+      explanation: "A matrix is singular when its determinant is zero. 6k − 12 = 0 gives k = 2.",
+      steps: ["Determinant = 6k − 4 × 3 = 6k − 12.", "Set it to zero: k = 2."], trap: "Singular means determinant zero, so the matrix has no inverse." }
   ];
 
-  // ======================= TRIGONOMETRY =======================
+   // ======================= TRIGONOMETRY =======================
   Q.trigonometry = [
-    { q: "From a point P on level ground, the angle of elevation of the top of a vertical tower 30 m high is 30°. Find the distance of P from the base of the tower.",
-      options: ["30√3 m", "10√3 m", "15 m", "60 m"], answer: 0,
-      explanation: "tan 30° = opposite / adjacent = 30 / x. Therefore x = 30 / (1/√3) = 30√3 m.",
-      steps: ["Sketch right-angled triangle with height 30 and angle 30°.", "Use tan(30°) = 30 / x.", "Solve for x = 30 / tan(30°) = 30√3."], trap: "Remember that tan 30° = 1/√3, so x becomes 30 multiplied by √3, not divided." },
-    { q: "In triangle ABC, a = 7 cm, b = 8 cm and c = 9 cm. Find cos A using the cosine rule.",
-      options: ["2/3", "1/2", "3/4", "1/3"], answer: 0,
-      explanation: "Cosine rule: a² = b² + c² − 2bc cos A. 7² = 8² + 9² − 2(8)(9) cos A => 49 = 64 + 81 − 144 cos A => 144 cos A = 96 => cos A = 96/144 = 2/3.",
-      steps: ["Substitute side lengths into a² = b² + c² − 2bc cos A.", "Simplify numerical values: 49 = 145 − 144 cos A.", "Isolate cos A = 96 / 144 = 2/3."], trap: "Be careful with order of operations when rearranging the cosine rule formula." }
+    { q: "Find the value of sin 30°.", options: ["1/2", "√3/2", "1", "√3/3"], answer: 0,
+      explanation: "In the 30°, 60°, 90° triangle with sides 1, √3 and 2, the side opposite 30° is 1 and the hypotenuse is 2. So sin 30° = 1/2.",
+      steps: ["Sketch the 30°, 60°, 90° triangle with sides 1, √3, 2.", "sin 30° = opposite ÷ hypotenuse = 1/2."], trap: "sin 60° is √3/2. Do not swap the values for 30° and 60°." },
+    { q: "Find the value of tan 45°.", options: ["1", "0", "√3", "1/2"], answer: 0,
+      explanation: "At 45° the opposite side and the adjacent side are equal, so tan 45° = opposite ÷ adjacent = 1.",
+      steps: ["Draw a right triangle with two equal legs.", "tan 45° = 1."], trap: "tan 0° is 0 and tan 60° is √3. Only 45° gives exactly 1." },
+    { q: "A right angled triangle has a hypotenuse of 10 cm and an angle of 30°. Find the side opposite the 30° angle.", options: ["5 cm", "5√3 cm", "10 cm", "20 cm"], answer: 0,
+      explanation: "opposite = hypotenuse × sin 30° = 10 × 1/2 = 5 cm.",
+      steps: ["sin 30° = opposite ÷ 10.", "opposite = 10 × 1/2 = 5."], trap: "5√3 is the side opposite 60°, not 30°." },
+    { q: "In a right angled triangle the hypotenuse is 5 and the side opposite θ is 3. Find sin θ.", options: ["3/5", "4/5", "3/4", "5/3"], answer: 0,
+      explanation: "sin θ = opposite ÷ hypotenuse = 3/5. The other side is 4, since 3² + 4² = 5².",
+      steps: ["Use sin θ = opposite ÷ hypotenuse.", "sin θ = 3/5."], trap: "4/5 is cos θ, and 3/4 is tan θ." },
+    { q: "A tower is 20 m high. From a point on level ground 20 m from the foot of the tower, find the angle of elevation of the top.", options: ["45°", "30°", "60°", "90°"], answer: 0,
+      explanation: "tan θ = height ÷ distance = 20 ÷ 20 = 1. Since tan 45° = 1, the angle is 45°.",
+      steps: ["tan θ = 20 ÷ 20 = 1.", "θ = 45°."], trap: "Use tan because the height and the distance along the ground are the two legs." },
+    { q: "Simplify sin²θ + cos²θ.", options: ["1", "0", "2", "tan²θ"], answer: 0,
+      explanation: "This is the basic identity of trigonometry. For any angle θ, sin²θ + cos²θ = 1.",
+      steps: ["Recall the identity for any angle θ.", "sin²θ + cos²θ = 1."], trap: "The identity holds for every angle, not only for special angles." },
+    { q: "If 2 sin x = √3 and x is between 0° and 90°, find x.", options: ["60°", "30°", "45°", "90°"], answer: 0,
+      explanation: "sin x = √3/2. The acute angle with this sine is 60°.",
+      steps: ["Divide both sides by 2: sin x = √3/2.", "From the special angles, x = 60°."], trap: "sin 30° is 1/2. Match √3/2 with 60°." }
   ];
 
   // ======================= CALCULUS =======================
   Q.calculus = [
-    { gen: function (R, S) {
-        var a = R.int(2, 5), n = R.int(3, 4), c = R.int(1, 10);
-        return {
-          q: "Find the derivative of y = " + a + "x" + S.sup(n) + " + " + c + "x with respect to x.",
-          correct: (a * n) + "x" + S.sup(n - 1) + " + " + c,
-          wrong: S.distract((a * n) + "x" + S.sup(n - 1) + " + " + c, [a + "x" + S.sup(n - 1) + " + " + c, (a * n) + "x" + S.sup(n) + " + " + c, (a * n) + "x" + S.sup(n - 1), a + "x" + S.sup(n)]),
-          explanation: "Use the power rule d/dx(xⁿ) = n xⁿ⁻¹. So d/dx(" + a + "x" + S.sup(n) + ") = " + (a * n) + "x" + S.sup(n - 1) + " and d/dx(" + c + "x) = " + c + ".",
-          steps: ["Multiply coefficient by power: " + a + " × " + n + " = " + (a * n) + ".", "Reduce power by 1 to get " + (n - 1) + ".", "Derivative of " + c + "x is " + c + "."],
-          trap: "Do not forget to reduce the exponent by 1 when differentiating."
-        };
-      } },
-    { q: "Evaluate ∫ (3x² + 4x − 5) dx.", options: ["x³ + 2x² − 5x + K", "3x³ + 4x² − 5x + K", "x³ + 4x² − 5x + K", "6x + 4 + K"], answer: 0,
-      explanation: "Integrate term by term: ∫3x² dx = x³, ∫4x dx = 2x², ∫-5 dx = -5x. Add constant of integration K.",
-      steps: ["Increase power by 1 and divide by new power for each term.", "3x³/3 + 4x²/2 − 5x + K = x³ + 2x² − 5x + K."], trap: "Always include the constant of integration (+ K) for indefinite integrals." }
+    { q: "Differentiate y = 3x⁴ with respect to x.", options: ["12x³", "12x⁴", "3x³", "4x³"], answer: 0,
+      explanation: "Multiply by the power and reduce the power by 1: 4 × 3 = 12 and x⁴ becomes x³. So dy/dx = 12x³.",
+      steps: ["Bring down the power 4 and multiply by 3.", "Reduce the power to 3."], trap: "Do not forget to multiply by the number in front of x." },
+    { q: "Find dy/dx if y = x³ − 4x + 7.", options: ["3x² − 4", "3x² + 4", "x² − 4", "3x² − 4x"], answer: 0,
+      explanation: "Differentiate term by term: x³ gives 3x², 4x gives 4, and the constant 7 gives 0. So dy/dx = 3x² − 4.",
+      steps: ["x³ becomes 3x².", "−4x becomes −4.", "7 becomes 0."], trap: "The derivative of a constant is zero, and 4x becomes 4, not 4x." },
+    { q: "Find the gradient of the curve y = x² at the point where x = 3.", options: ["6", "9", "3", "2"], answer: 0,
+      explanation: "dy/dx = 2x. At x = 3 the gradient is 2 × 3 = 6.",
+      steps: ["Differentiate: dy/dx = 2x.", "Substitute x = 3."], trap: "9 is the value of y at x = 3, not the gradient." },
+    { q: "Find the value of x at the stationary point of y = x² − 6x + 5.", options: ["x = 3", "x = −3", "x = 6", "x = 2"], answer: 0,
+      explanation: "A stationary point is where dy/dx = 0. dy/dx = 2x − 6 = 0, so x = 3.",
+      steps: ["dy/dx = 2x − 6.", "Set it to zero and solve: x = 3."], trap: "Set the derivative to zero. Setting y to zero finds the roots, not the stationary point." },
+    { q: "Evaluate the integral of 6x² with respect to x.", options: ["2x³ + K", "3x³ + K", "12x + K", "6x³ + K"], answer: 0,
+      explanation: "Increase the power by 1 and divide by the new power: 6x³ ÷ 3 = 2x³. Add the constant K.",
+      steps: ["x² becomes x³ ÷ 3.", "6 ÷ 3 = 2, so the result is 2x³ + K."], trap: "Always add the constant of integration K for an indefinite integral." },
+    { q: "Evaluate the definite integral of 3x² with respect to x from x = 0 to x = 2.", options: ["8", "6", "12", "4"], answer: 0,
+      explanation: "The integral of 3x² is x³. Then the value is 2³ − 0³ = 8.",
+      steps: ["Integrate: 3x² gives x³.", "Substitute the limits: 8 − 0 = 8."], trap: "Substitute the upper limit first, then subtract the value at the lower limit." },
+    { q: "Find the value of dy/dx at x = 2 if y = 5x² + 3x.", options: ["23", "13", "20", "43"], answer: 0,
+      explanation: "dy/dx = 10x + 3. At x = 2 this is 20 + 3 = 23.",
+      steps: ["Differentiate: 10x + 3.", "Substitute x = 2."], trap: "Do not drop the 3 that comes from differentiating 3x." }
   ];
 
   // ======================= STATISTICS =======================
   Q.statistics = [
     { gen: function (R, S) {
         var arr = [R.int(2, 6), R.int(7, 10), R.int(11, 15), R.int(16, 20), R.int(21, 25)];
-        var sum = arr.reduce(function(a, b){return a+b;}, 0), mean = sum / arr.length;
+        var sum = arr.reduce(function (a, b) { return a + b; }, 0), mean = sum / arr.length;
         return {
           q: "Find the mean of the numbers: " + arr.join(", ") + ".",
           correct: S.num(mean, 2), wrong: S.distract(S.num(mean, 2), [S.num(mean + 2, 2), S.num(mean - 1, 2), S.num(sum, 2), S.num(mean * 2, 2)]),
           explanation: "Sum = " + sum + ". Number of items = " + arr.length + ". Mean = sum ÷ count = " + sum + " ÷ " + arr.length + " = " + S.num(mean, 2) + ".",
-          steps: ["Add all numbers together: " + sum + ".", "Divide by total count (" + arr.length + ").", "Result = " + S.num(mean, 2) + "."],
-          trap: "Make sure you count all items correctly in the denominator."
+          steps: ["Add all the numbers: " + sum + ".", "Divide by the number of items (" + arr.length + ").", "Result = " + S.num(mean, 2) + "."],
+          trap: "Count all the items correctly for the denominator."
         };
       } },
-    { q: "Find the median of the set of scores: 4, 9, 2, 7, 5, 8, 1.", options: ["5", "6", "7", "4"], answer: 0,
-      explanation: "First arrange in ascending order: 1, 2, 4, 5, 7, 8, 9. Since there are 7 numbers, the median is the 4th term, which is 5.",
-      steps: ["Order the dataset: 1, 2, 4, 5, 7, 8, 9.", "Locate the middle value (n+1)/2 = 4th position.", "The 4th term is 5."], trap: "Always sort numbers in numerical order before finding the median." }
+    { q: "Find the median of the scores: 4, 9, 2, 7, 5, 8, 1.", options: ["5", "6", "7", "4"], answer: 0,
+      explanation: "Arrange in order: 1, 2, 4, 5, 7, 8, 9. There are 7 numbers, so the median is the 4th term, which is 5.",
+      steps: ["Order the data: 1, 2, 4, 5, 7, 8, 9.", "The middle position is (7 + 1) ÷ 2 = 4th.", "The 4th term is 5."], trap: "Always arrange the numbers in order before choosing the middle one." },
+    { q: "Find the mode of the scores: 2, 3, 3, 5, 3, 7, 5.", options: ["3", "5", "2", "7"], answer: 0,
+      explanation: "The mode is the value that occurs most often. 3 occurs three times, 5 occurs twice and the others once.",
+      steps: ["Count how often each value appears.", "3 appears most, three times."], trap: "The mode is the most frequent value itself, not how many times it occurs." },
+    { q: "Find the median of 3, 5, 7, 9, 11, 13.", options: ["8", "7", "9", "6"], answer: 0,
+      explanation: "There are 6 numbers, so the median is the mean of the 3rd and 4th terms: (7 + 9) ÷ 2 = 8.",
+      steps: ["Six values, so take the two middle ones: 7 and 9.", "Their mean is 8."], trap: "With an even number of values the median is the mean of the two middle values." },
+    { q: "Find the range of the scores: 12, 5, 9, 20, 3.", options: ["17", "20", "15", "23"], answer: 0,
+      explanation: "Range = highest − lowest = 20 − 3 = 17.",
+      steps: ["Highest is 20 and lowest is 3.", "20 − 3 = 17."], trap: "The range is a difference, not the highest value." },
+    { q: "The mean of 4 numbers is 10. When a fifth number 20 is added, find the new mean.", options: ["12", "15", "11", "13"], answer: 0,
+      explanation: "The sum of the first four numbers is 4 × 10 = 40. With 20 added the sum is 60 for 5 numbers, so the mean is 60 ÷ 5 = 12.",
+      steps: ["Sum of the four numbers = 40.", "New sum = 60 and new count = 5.", "New mean = 12."], trap: "Do not average 10 and 20. Use the totals and the new count." },
+    { q: "The mean of 3, x, 9 and 5 is 6. Find x.", options: ["7", "6", "8", "5"], answer: 0,
+      explanation: "The sum must be 4 × 6 = 24. So 3 + x + 9 + 5 = 24, which gives 17 + x = 24 and x = 7.",
+      steps: ["Total = 4 × 6 = 24.", "x = 24 − 17 = 7."], trap: "Multiply the mean by the number of values to get the total first." }
   ];
 
-window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
-  window.JAMB_QUESTIONS["mathematics"] = Q;
 
- 
+  window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
+  window.JAMB_QUESTIONS["mathematics"] = Q;
+})();
+              
