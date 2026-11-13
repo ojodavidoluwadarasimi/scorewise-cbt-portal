@@ -33,6 +33,11 @@
   var flash = "";
   var editing = null; // null = decide on first draw, then true or false
   var PENCIL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var adminFor = { id: "", yes: false };
+  function checkAdmin(id, cb) {
+    if (adminFor.id === id) return cb(adminFor.yes);
+    sb.rpc("is_admin").then(function (r) { adminFor = { id: id, yes: !!(r && r.data === true) }; cb(adminFor.yes); }, function () { cb(false); });
+  }
   function renderProfile() {
     var u = me();
     if (!sb || !u.id) {
@@ -45,12 +50,13 @@
     if (!editing) {
       show(head + '<div class="card sw-prof-card sw-view">' +
         '<button type="button" class="sw-edit" id="swEdit" aria-label="Edit profile" title="Edit profile">' + PENCIL + '</button>' +
-        '<div class="sw-view-top">' + avatar(u.avatar, u.name, "sw-avatar-xl") + '<h2>' + esc(u.name || "Student") + '</h2></div>' +
+        '<div class="sw-view-top">' + avatar(u.avatar, u.name, "sw-avatar-xl") + '<h2>' + esc(u.name || "Student") + '</h2><span class="sw-badge" id="swAdminTag" hidden>Admin</span></div>' +
         '<dl class="sw-facts"><div><dt>School</dt><dd>' + esc(u.school || "Not added yet") + '</dd></div>' +
         '<div><dt>Email address</dt><dd>' + esc(u.email) + '</dd><p class="muted sw-small">Only you can see your email address.</p></div>' +
         '<div><dt>Find me by name</dt><dd>' + (u.searchable !== false ? "Yes, other students can find me" : "No, I am hidden from search") + '</dd></div></dl>' +
         '<p class="sw-msg ok" id="swMsg" role="status">' + esc(flash) + '</p></div></div>', "profile");
       flash = "";
+      checkAdmin(u.id, function (yes) { var t = document.getElementById("swAdminTag"); if (t) t.hidden = !yes; });
       document.getElementById("swEdit").addEventListener("click", function () { editing = true; pending = null; renderProfile(); });
       return;
     }
