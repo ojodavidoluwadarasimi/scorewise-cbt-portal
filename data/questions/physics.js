@@ -122,7 +122,6 @@
           steps: ["Square the speed: " + v + "² = " + v * v + ".", "Multiply by the mass: " + m + " × " + v * v + " = " + m * v * v + ".", "Divide by the radius: " + m * v * v + " ÷ " + r + " = " + F + " N."],
           trap: "The radius goes at the bottom and the speed is squared. Check by units: kg × m²/s² ÷ m gives newtons." }; } }
   ];
-
   // ======================= ENERGY =======================
   Q.energy = [
     { gen: function (R, S) { var m = R.pick([20, 30, 50]), h = R.pick([2, 3, 4]), t = R.pick([5, 10]), P = m * 10 * h / t;
@@ -181,7 +180,7 @@
           trap: "Momentum is conserved in this collision but kinetic energy is not. The missing energy becomes heat and sound." }; } }
   ];
 
-  // ======================= HEAT =======================
+   // ======================= HEAT =======================
   Q.heat = [
     { gen: function (R, S) { var m = R.pick([0.5, 2]), dT = R.pick([20, 40]), Q2 = m * 4200 * dT;
         return { q: "How much heat is needed to raise the temperature of " + m + " kg of water by " + dT + " °C? Specific heat capacity of water = 4200 J/kg°C.", correct: S.comma(Q2) + " J",
@@ -288,7 +287,464 @@
           steps: ["Charge passed Q = It = " + N(I * tm) + " C.", "Each electron carries 1.6 × 10" + S.sup(-19) + " C.", "n = " + N(I * tm) + " ÷ (1.6 × 10" + S.sup(-19) + ") = " + c + ".0 × 10" + S.sup(20) + "."],
           trap: "Watch the power of ten. Dividing by 10" + S.sup(-19) + " raises the exponent, it does not lower it." }; } }
   ];
+// ======================= BATCH A: MEASUREMENTS, VECTORS, PROJECTILES, CIRCULAR MOTION =======================
+  function ps(q, a, b, d, e, expl, trap, vs, level) {
+    var o = { q: q, options: [a, b, d, e], answer: 0, explanation: expl };
+    if (trap) o.trap = trap;
+    if (level) o.level = level;
+    if (vs) o.variants = vs.map(function (v) { return { q: v[0], options: [v[1], v[2], v[3], v[4]], answer: 0, explanation: v[5] }; });
+    return o;
+  }
+
+  Q.units = [
+    ps("Which of the following is a derived SI unit?", "Newton", "Kilogram", "Ampere", "Kelvin",
+      "The newton is defined from the kilogram, metre and second (N = kg m/s²), so it is derived. The other three are base units.", "Base units are the seven that are defined on their own. Anything built from them is derived.",
+      [["Which of these is NOT a base SI unit?", "Joule", "Metre", "Second", "Ampere", "The joule is derived (J = kg m²/s²). The metre, second and ampere are base units."]]),
+    ps("The dimensions of pressure are", "M L⁻¹ T⁻²", "M L T⁻²", "M L² T⁻²", "M L⁻² T⁻²",
+      "Pressure = force ÷ area. Force is M L T⁻² and area is L², so pressure is M L T⁻² ÷ L² = M L⁻¹ T⁻².", "Divide the dimensions of force by those of area. The length power drops from 1 to −1.",
+      [["The dimensions of energy are", "M L² T⁻²", "M L T⁻²", "M L⁻¹ T⁻²", "M L² T⁻³", "Energy = force × distance = M L T⁻² × L = M L² T⁻²."]]),
+    ps("A student wants to check the formula s = ut + ½at². This is dimensionally correct because", "every term has the dimension of length", "the half has no unit", "u and a have the same dimensions", "the equation contains time",
+      "ut has dimensions (L T⁻¹)(T) = L and at² has (L T⁻²)(T²) = L. Every term is a length, so the equation is homogeneous.", "A formula is homogeneous only when every term has the same dimensions.",
+      [["Which of these equations is dimensionally wrong?", "v = u + at²", "v = u + at", "s = ut", "v² = u² + 2as", "In v = u + at², the term at² has dimension L, while v and u have L T⁻¹, so the terms do not match."]]),
+    { gen: function (R, S) { var main = R.pick([2.1, 2.4, 3.2, 3.7, 4.5]), div = R.pick([3, 5, 6, 8]), ze = R.pick([0.02, 0.03]), ans = main + div * 0.01 - ze;
+        return { q: "A vernier caliper has a least count of 0.01 cm. The main scale reads " + N(main) + " cm and vernier division number " + div + " coincides with a main scale mark. If the zero error is +" + N(ze) + " cm, what is the true length?", correct: N(ans) + " cm",
+          wrong: S.distract(N(ans) + " cm", [N(main + div * 0.01 + ze) + " cm", N(main + div * 0.01) + " cm", N(main + div * 0.1 - ze) + " cm", N(main + ze) + " cm"]),
+          explanation: "Reading = " + N(main) + " + " + div + " × 0.01 = " + N(main + div * 0.01) + " cm. A positive zero error is subtracted: " + N(main + div * 0.01) + " " + M + " " + N(ze) + " = " + N(ans) + " cm.",
+          steps: ["Observed reading = main scale + division × least count = " + N(main + div * 0.01) + " cm.", "The zero error is positive, so subtract it.", "True length = " + N(ans) + " cm."],
+          trap: "A positive zero error means the instrument reads too high, so it is subtracted. A negative zero error is added." }; } },
+    { gen: function (R, S) { var sl = R.pick([4.5, 5.0, 5.5, 6.0]), th = R.pick([12, 24, 28, 35, 43]), ans = sl + th * 0.01;
+        return { q: "A micrometer screw gauge reads " + N(sl) + " mm on the sleeve and " + th + " on the thimble scale. If each thimble division is 0.01 mm and there is no zero error, find the diameter of the wire.", correct: N(ans) + " mm",
+          wrong: S.distract(N(ans) + " mm", [N(sl + th * 0.1) + " mm", N(sl + th) + " mm", N(th * 0.01 + sl - 0.5) + " mm", N(sl * 10 + th * 0.01) + " mm"]),
+          explanation: "Diameter = sleeve reading + thimble reading × 0.01 = " + N(sl) + " + " + th + " × 0.01 = " + N(ans) + " mm.",
+          steps: ["Sleeve reading = " + N(sl) + " mm.", "Thimble reading = " + th + " × 0.01 = " + N(th * 0.01) + " mm.", "Add: " + N(ans) + " mm."],
+          trap: "Each thimble division is a hundredth of a millimetre. Do not add the division count directly." }; } },
+    { gen: function (R, S) { var kmh = R.pick([36, 54, 72, 90, 108]), ms = kmh / 3.6;
+        return { q: "Convert a speed of " + kmh + " km/h to m/s.", correct: ms + " m/s",
+          wrong: S.distract(ms + " m/s", [kmh * 3.6 + " m/s", N(kmh / 36) + " m/s", N(kmh * 10 / 36 * 2) + " m/s", kmh + " m/s"]),
+          explanation: "1 km/h = 1000 m ÷ 3600 s = 1/3.6 m/s. So " + kmh + " ÷ 3.6 = " + ms + " m/s.", steps: ["Change km to m: multiply by 1000.", "Change hours to seconds: divide by 3600.", kmh + " × 1000 ÷ 3600 = " + ms + " m/s."],
+          trap: "Divide by 3.6 to go from km/h to m/s. Multiply by 3.6 to go the other way." }; } },
+    { gen: function (R, S) { var L = R.pick([20, 25, 40, 50, 80]), e = R.pick([0.2, 0.4, 0.5, 1]), p = e / L * 100;
+        return { q: "A length is measured as " + L + " cm with an error of " + N(e) + " cm. Find the percentage error.", correct: N(p) + "%",
+          wrong: S.distract(N(p) + "%", [N(e / L) + "%", N(L / e) + "%", N(e * 100) + "%", N(p * 2) + "%"]),
+          explanation: "Percentage error = (error ÷ measured value) × 100 = (" + N(e) + " ÷ " + L + ") × 100 = " + N(p) + "%.", steps: ["Divide the error by the measured value: " + N(e) + " ÷ " + L + " = " + N(e / L) + ".", "Multiply by 100 to get " + N(p) + "%."],
+          trap: "Divide by the measured value, not the other way round." }; } },
+    ps("The most suitable instrument for measuring the diameter of a thin copper wire accurately is the", "micrometer screw gauge", "metre rule", "vernier caliper", "measuring cylinder",
+      "A micrometer reads to 0.01 mm, which is best for a very thin wire. A metre rule is too coarse and a vernier caliper is less precise for such small widths.", "Choose the instrument whose least count suits the size of the object.",
+      [["Which instrument is best for measuring the depth of a small hole to the nearest 0.01 cm?", "Vernier caliper", "Metre rule", "Measuring cylinder", "Stopwatch", "A vernier caliper has a depth probe and reads to 0.01 cm."]]),
+    ps("The time of an event is measured as 0.000045 s. In standard form this is", "4.5 × 10⁻⁵ s", "4.5 × 10⁻⁴ s", "45 × 10⁻⁶ s", "4.5 × 10⁵ s",
+      "Move the decimal point five places to the right to get 4.5, so the power of ten is −5: 4.5 × 10⁻⁵ s.", "Count the places carefully. Small numbers have negative powers.",
+      [["The mass 3 600 000 g written in standard form is", "3.6 × 10⁶ g", "3.6 × 10⁵ g", "36 × 10⁵ g", "3.6 × 10⁷ g", "Move the point six places to the left: 3.6 × 10⁶ g."]]),
+    { gen: function (R, S) { var d = R.pick([1.0, 2.7, 7.8, 11.3, 0.8]), k = d * 1000;
+        return { q: "A metal has a density of " + N(d) + " g/cm³. Express this in kg/m³.", correct: S.comma(k) + " kg/m³",
+          wrong: S.distract(S.comma(k) + " kg/m³", [S.comma(d) + " kg/m³", S.comma(d * 100) + " kg/m³", S.comma(d * 1000000) + " kg/m³", S.comma(d / 1000) + " kg/m³"]),
+          explanation: "1 g/cm³ = 1000 kg/m³ (since 1 g = 10⁻³ kg and 1 cm³ = 10⁻⁶ m³). So " + N(d) + " g/cm³ = " + S.comma(k) + " kg/m³.", steps: ["1 g = 0.001 kg.", "1 cm³ = 0.000001 m³.", "Ratio gives a factor of 1000, so " + N(d) + " × 1000 = " + S.comma(k) + " kg/m³."],
+          trap: "Cubic units need cubic conversions. Do not use a factor of 100." }; } },
+    ps("The unit of the spring constant k in the equation F = ke is", "N/m", "N m", "kg m", "N/m²",
+      "k = F ÷ e, so the unit is newton per metre, which is also kg s⁻².", "Rearrange the formula and divide the units. Do not use area.",
+      [["The unit of power written in base units is", "kg m² s⁻³", "kg m² s⁻²", "kg m s⁻²", "kg m s⁻³", "Power = energy ÷ time = kg m² s⁻² ÷ s = kg m² s⁻³."]]),
+    ps("A student takes five readings of the period of a pendulum: 2.01 s, 2.03 s, 1.99 s, 2.02 s and 2.00 s. The mean period is", "2.01 s", "2.02 s", "2.00 s", "10.05 s",
+      "Mean = (2.01 + 2.03 + 1.99 + 2.02 + 2.00) ÷ 5 = 10.05 ÷ 5 = 2.01 s.", "Divide the total by the number of readings. 10.05 s is the sum, not the mean.", null, "uni")
+  ];
+Q.vectors = [
+    ps("Which of these physical quantities has both magnitude and direction?", "Momentum", "Energy", "Speed", "Power",
+      "Momentum has size and direction, so it is a vector. Energy, speed and power have size only.", "Energy and work are scalars even though force and displacement are vectors.",
+      [["Which of these is a scalar quantity?", "Work", "Force", "Velocity", "Acceleration", "Work is force × distance moved in the direction of the force, and it has no direction of its own, so it is a scalar."]]),
+    { gen: function (R, S) { var t = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20]]), a = t[0], b = t[1], r = t[2];
+        return { q: "Two forces of " + a + " N and " + b + " N act at right angles to each other on a body. Find the magnitude of the resultant force.", correct: r + " N",
+          wrong: S.distract(r + " N", [(a + b) + " N", (b - a) + " N", N(Math.sqrt(a * b)) + " N", (a * a + b * b) + " N"]),
+          explanation: "For perpendicular vectors, R = √(a² + b²) = √(" + a * a + " + " + b * b + ") = √" + (a * a + b * b) + " = " + r + " N.", steps: ["The forces are at right angles, so use Pythagoras.", "R² = " + a + "² + " + b + "² = " + (a * a + b * b) + ".", "R = " + r + " N."],
+          trap: "Perpendicular forces do not simply add. Adding gives " + (a + b) + " N, which is the largest the resultant could ever be." }; } },
+    { gen: function (R, S) { var F = R.pick([20, 40, 60, 100]), v = F / 2, h = F * Math.sqrt(3) / 2;
+        return { q: "A force of " + F + " N acts at 30° above the horizontal. Find its vertical component.", correct: v + " N",
+          wrong: S.distract(v + " N", [N(h) + " N", F + " N", N(F * 0.6) + " N", N(F * Math.sqrt(2) / 2) + " N"]),
+          explanation: "The vertical component is F sin θ = " + F + " × sin 30° = " + F + " × 0.5 = " + v + " N.", steps: ["The vertical component uses sine: F sin θ.", "sin 30° = 0.5.", F + " × 0.5 = " + v + " N."],
+          trap: "Sine goes with the component opposite the angle. Using cosine would give the horizontal component, " + N(h) + " N." }; } },
+    { gen: function (R, S) { var a = R.pick([8, 10, 12, 15]), b = R.pick([3, 4, 5, 6]), mx = a + b, mn = a - b;
+        return { q: "The resultant of two forces of " + a + " N and " + b + " N cannot be", correct: (mx + 5) + " N",
+          wrong: S.distract((mx + 5) + " N", [mx + " N", mn + " N", N((mx + mn) / 2) + " N", (mn + 2) + " N"]),
+          explanation: "The resultant is largest when the forces act in the same direction (" + mx + " N) and smallest when they act in opposite directions (" + mn + " N). Any value between " + mn + " N and " + mx + " N is possible, but " + (mx + 5) + " N is outside that range.", steps: ["Largest resultant = " + a + " + " + b + " = " + mx + " N.", "Smallest resultant = " + a + " " + M + " " + b + " = " + mn + " N.", (mx + 5) + " N is bigger than the largest."],
+          trap: "The resultant of two forces always lies between their difference and their sum." }; } },
+    { gen: function (R, S) { var a = R.pick([20, 25, 30, 40]), b = R.pick([10, 15, 20]), same = a - b, opp = a + b;
+        return { q: "Car A travels at " + a + " m/s and car B travels at " + b + " m/s in the same direction along a straight road. Find the velocity of A relative to B.", correct: same + " m/s",
+          wrong: S.distract(same + " m/s", [opp + " m/s", a + " m/s", b + " m/s", N(a * b) + " m/s"]),
+          explanation: "For motion in the same direction, relative velocity = " + a + " " + M + " " + b + " = " + same + " m/s.", steps: ["Both move the same way, so subtract.", a + " " + M + " " + b + " = " + same + " m/s."],
+          trap: "Add the speeds only when the cars move towards each other. Here they move the same way." }; } },
+    { gen: function (R, S) { var v = R.pick([3, 4, 6, 8]), u = v === 3 ? 4 : (v === 4 ? 3 : (v === 6 ? 8 : 6)), r = Math.sqrt(v * v + u * u), W = R.pick([120, 200, 240]), t = W / v;
+        return { q: "A boat heads straight across a river of width " + W + " m at " + v + " m/s in still water. The river flows at " + u + " m/s. How long does the boat take to cross?", correct: N(t) + " s",
+          wrong: S.distract(N(t) + " s", [N(W / r) + " s", N(W / u) + " s", N(W / (v + u)) + " s", N(W * v) + " s"]),
+          explanation: "The current carries the boat downstream but does not change its speed across the river. Time = width ÷ speed across = " + W + " ÷ " + v + " = " + N(t) + " s.", steps: ["Only the velocity across the river decides the crossing time.", "Speed across = " + v + " m/s.", "t = " + W + " ÷ " + v + " = " + N(t) + " s."],
+          trap: "The resultant speed of " + N(r) + " m/s is along a slanted path, which is longer than the width. Use the component across the river." }; } },
+    ps("Two forces of 10 N each act on a body at an angle of 120° to each other. The resultant is", "10 N", "20 N", "0 N", "14.1 N",
+      "At 120°, the resultant of two equal forces F equals F. The triangle formed is equilateral, so the third side is also 10 N.", "At 0° the resultant is 20 N, at 90° it is 14.1 N and at 180° it is zero. At 120° it is 10 N.",
+      [["Two equal forces of 6 N act at 120° to each other. The magnitude of their resultant is", "6 N", "12 N", "0 N", "8.5 N", "For two equal forces at 120°, the resultant has the same magnitude as each, so it is 6 N."]], "uni"),
+    ps("A man walks 4 km due east and then 3 km due north. His displacement from the starting point is", "5 km", "7 km", "1 km", "12 km",
+      "The two legs are at right angles, so displacement = √(4² + 3²) = 5 km. The distance covered is 7 km.", "Distance is the length of the path (7 km). Displacement is the straight line from start to finish.",
+      [["A boy walks 6 km east and then 8 km north. The magnitude of his displacement is", "10 km", "14 km", "2 km", "48 km", "Displacement = √(6² + 8²) = 10 km."]]),
+    ps("Two equal forces act at right angles to each other. The resultant makes an angle with each force of", "45°", "30°", "60°", "90°",
+      "The resultant of two equal perpendicular forces lies along the diagonal of a square, so it makes 45° with each force.", "tan θ = 1 gives θ = 45°.", null),
+    ps("The triangle law of vector addition states that when two vectors are represented in size and direction by two sides of a triangle taken in order, the resultant is represented by", "the third side taken in the opposite order", "the third side taken in the same order", "the longest side only", "the sum of the lengths of the two sides",
+      "Place the vectors head to tail. The resultant goes from the tail of the first to the head of the second, which is the third side in the opposite order.", "Head to tail is the key. The resultant joins the start to the end.", null),
+    { gen: function (R, S) { var a = R.pick([200, 250, 300]), w = R.pick([30, 40, 50]), g = a + w, h = a - w;
+        return { q: "An aircraft flies due east at " + a + " km/h in still air. A wind blows from the west at " + w + " km/h. Find the ground speed of the aircraft.", correct: g + " km/h",
+          wrong: S.distract(g + " km/h", [h + " km/h", a + " km/h", N(Math.sqrt(a * a + w * w)) + " km/h", w + " km/h"]),
+          explanation: "A wind from the west blows towards the east, which is the same way the aircraft flies. The speeds add: " + a + " + " + w + " = " + g + " km/h.", steps: ["A wind from the west blows to the east.", "It helps the aircraft, so add: " + a + " + " + w + " = " + g + " km/h."],
+          trap: "A wind named from a direction blows from that direction. A west wind blows towards the east." }; } },
+    ps("Which of these quantities is conserved in a collision in a closed system but is NOT a scalar?", "Linear momentum", "Kinetic energy", "Mass", "Total energy",
+      "Linear momentum is a vector and is conserved in a closed system. Kinetic energy, mass and total energy are scalars.", "Check for direction. Only momentum has one among these four.", null, "uni")
+  ];
+Q.projectiles = [
+    { gen: function (R, S) { var h = R.pick([20, 45, 80]), v = R.pick([5, 10, 20]), t = Math.sqrt(h / 5), x = v * t;
+        return { q: "A stone is thrown horizontally at " + v + " m/s from the top of a cliff " + h + " m high. Taking g = 10 m/s², find the horizontal distance from the foot of the cliff to where it lands.", correct: x + " m",
+          wrong: S.distract(x + " m", [h + " m", (v * h) + " m", N(v * t * 2) + " m", N(v * t / 2) + " m", N(Math.sqrt(2 * h * v)) + " m"]),
+          explanation: "Fall time: h = ½gt² gives t = √(2h/g) = √(" + 2 * h + "/10) = " + t + " s. Horizontal distance = v × t = " + v + " × " + t + " = " + x + " m.", steps: ["Find the time of fall: t = √(2h ÷ g) = " + t + " s.", "The horizontal speed stays " + v + " m/s.", "x = " + v + " × " + t + " = " + x + " m."],
+          trap: "The time comes from the vertical motion, and the distance from the horizontal motion. Keep them separate." }; } },
+    ps("For a given speed of projection, the horizontal range of a projectile is greatest when the angle of projection is", "45°", "30°", "60°", "90°",
+      "The range R = u² sin 2θ ÷ g is largest when sin 2θ = 1, that is 2θ = 90°, so θ = 45°.", "At 90° the object goes straight up and has no range.",
+      [["A footballer wants the longest possible kick for a given speed on level ground. The best angle of kick is", "45°", "30°", "60°", "75°", "Maximum range occurs at 45° when air resistance is ignored."]]),
+    { gen: function (R, S) { var u = R.pick([10, 20, 30, 40]), r = u * u / 10;
+        return { q: "A ball is kicked at " + u + " m/s at 45° to level ground. Taking g = 10 m/s² and ignoring air resistance, find its horizontal range.", correct: r + " m",
+          wrong: S.distract(r + " m", [N(r / 2) + " m", N(r * 2) + " m", u + " m", N(u * u / 20) + " m", N(u / 10) + " m"]),
+          explanation: "R = u² sin 2θ ÷ g = " + u * u + " × sin 90° ÷ 10 = " + u * u + " ÷ 10 = " + r + " m.", steps: ["sin 2θ = sin 90° = 1.", "R = u² ÷ g = " + u * u + " ÷ 10.", "R = " + r + " m."],
+          trap: "At 45° the factor sin 2θ is 1, so range is simply u²/g." }; } },
+    { gen: function (R, S) { var u = R.pick([20, 40]), H = u * u / 80;
+        return { q: "A projectile is launched at " + u + " m/s at 30° to the horizontal. Taking g = 10 m/s², find the maximum height reached.", correct: H + " m",
+          wrong: S.distract(H + " m", [N(H * 2) + " m", N(H * 4) + " m", N(u * u / 20) + " m", N(H / 2) + " m", N(u / 2) + " m"]),
+          explanation: "The vertical speed is u sin 30° = " + u / 2 + " m/s. At the top v = 0, so H = (u sin θ)² ÷ 2g = " + u * u / 4 + " ÷ 20 = " + H + " m.", steps: ["Vertical component = " + u + " × 0.5 = " + u / 2 + " m/s.", "Use v² = u² " + M + " 2gH with v = 0.", "H = " + u * u / 4 + " ÷ 20 = " + H + " m."],
+          trap: "Use only the vertical component of the launch speed, not the full speed." }; } },
+    { gen: function (R, S) { var u = R.pick([20, 40, 50]), T = u / 10;
+        return { q: "A ball is thrown at " + u + " m/s at 30° above the horizontal from level ground. Find its time of flight. Take g = 10 m/s².", correct: T + " s",
+          wrong: S.distract(T + " s", [N(T / 2) + " s", N(T * 2) + " s", N(u / 20) + " s", N(T * 1.73) + " s", N(u / 5) + " s"]),
+          explanation: "T = 2u sin θ ÷ g = 2 × " + u + " × 0.5 ÷ 10 = " + T + " s.", steps: ["Vertical component = " + u / 2 + " m/s.", "Time up = " + u / 20 + " s.", "Total time = twice that = " + T + " s."],
+          trap: "The time to the top is only half of the total flight time on level ground." }; } },
+    ps("At the highest point of its path, a projectile launched at an angle to the horizontal has", "horizontal velocity only", "zero velocity", "vertical velocity only", "zero acceleration",
+      "At the top the vertical component is zero, but the horizontal component u cos θ remains. The acceleration is still g downward.", "Velocity is not zero at the top. The horizontal part never changes if air resistance is ignored.",
+      [["The velocity of a projectile at the top of its flight is directed", "horizontally", "vertically upward", "vertically downward", "at 45° to the horizontal", "The vertical component is zero at the top, so the velocity is along the horizontal."]]),
+    ps("A projectile has the same range when launched at 30° and at", "60°", "45°", "75°", "90°",
+      "Ranges are equal for complementary angles, since sin 2θ is the same for θ and 90° − θ. The complement of 30° is 60°.", "Complementary means adding up to 90°.",
+      [["A projectile fired at 20° has the same range as another fired at the same speed at", "70°", "40°", "60°", "80°", "Complementary angles give equal ranges: 90° − 20° = 70°."]]),
+    ps("Ignoring air resistance, the horizontal component of a projectile’s velocity", "stays constant throughout the flight", "increases steadily", "decreases steadily", "is zero at the start",
+      "No horizontal force acts, so there is no horizontal acceleration. The horizontal speed stays constant.", "Gravity acts only downward. It does not slow the horizontal motion.", null),
+    { gen: function (R, S) { var Rg = R.pick([10, 40, 90, 160]), u = Math.sqrt(10 * Rg);
+        return { q: "A ball thrown at 45° to level ground lands " + Rg + " m away. Find its speed of projection. Take g = 10 m/s².", correct: N(u) + " m/s",
+          wrong: S.distract(N(u) + " m/s", [N(u * u) + " m/s", N(u / 2) + " m/s", N(u * 2) + " m/s", N(Rg / 10) + " m/s"]),
+          explanation: "R = u²/g at 45°, so u² = gR = 10 × " + Rg + " = " + 10 * Rg + ". Then u = √" + 10 * Rg + " = " + N(u) + " m/s.", steps: ["At 45° the range is R = u² ÷ g.", "u² = " + 10 * Rg + ".", "u = " + N(u) + " m/s."],
+          trap: "Take the square root at the end. " + N(u * u) + " is u², not u." }; } },
+    { gen: function (R, S) { var v = R.pick([2, 3, 4]), tr = R.pick([20, 25, 30]), r = v + tr;
+        return { q: "A passenger walks at " + v + " m/s along the aisle of a train towards the front. The train moves at " + tr + " m/s relative to the ground. Find the passenger’s speed relative to the ground.", correct: r + " m/s",
+          wrong: S.distract(r + " m/s", [(tr - v) + " m/s", tr + " m/s", v + " m/s", N(Math.sqrt(tr * tr + v * v)) + " m/s"]),
+          explanation: "The passenger moves the same way as the train, so the speeds add: " + tr + " + " + v + " = " + r + " m/s.", steps: ["Both velocities point forward.", "Add them: " + tr + " + " + v + " = " + r + " m/s."],
+          trap: "If the passenger walked towards the back, the speeds would subtract." }; } },
+    ps("A body is projected vertically upward from the top of a tower. A second body is projected horizontally from the same place at the same speed. Which statement is correct?", "Their accelerations are equal", "The first has a larger acceleration", "The second has a larger acceleration", "Neither has an acceleration",
+      "Both are projectiles moving freely under gravity. Each has an acceleration of g downward, whatever the direction of launch.", "Launch direction affects the path but not the acceleration.", null, "uni"),
+    ps("The time taken by a projectile to reach its greatest height compared with the total time of flight over level ground is", "half", "equal", "double", "one quarter",
+      "The motion up and the motion down are symmetric on level ground, so the time to the top is half the total flight time.", "Symmetry of the path is what gives you half.", null)
+  ];
+
+  
+  Q.circular = [
+    { gen: function (R, S) { var w = R.pick([2, 5, 10]), r = R.pick([0.5, 2, 4]), v = w * r;
+        return { q: "A particle moves in a circle of radius " + r + " m with an angular velocity of " + w + " rad/s. Find its linear speed.", correct: v + " m/s",
+          wrong: S.distract(v + " m/s", [N(w / r) + " m/s", N(w * r * r) + " m/s", N(w + r) + " m/s", N(r / w) + " m/s"]),
+          explanation: "Linear speed v = ωr = " + w + " × " + r + " = " + v + " m/s.", steps: ["Use v = ωr.", w + " × " + r + " = " + v + " m/s."], trap: "Speed along the circle equals angular velocity multiplied by the radius." }; } },
+    { gen: function (R, S) { var n = R.pick([[60, "2π"], [120, "4π"], [300, "10π"], [600, "20π"]]), rpm = n[0], w = n[1];
+        return { q: "A wheel rotates at " + rpm + " revolutions per minute. Express its angular velocity in rad/s.", correct: w + " rad/s",
+          wrong: S.distract(w + " rad/s", [(rpm / 60) * 2 + "π² rad/s", rpm / 60 + " rad/s", rpm + "π rad/s", (rpm / 30) * 3 + "π rad/s", "π/" + rpm + " rad/s"]),
+          explanation: "One revolution is 2π radians and one minute is 60 s. So ω = " + rpm + " × 2π ÷ 60 = " + w + " rad/s.", steps: ["Convert revolutions per minute to per second: " + rpm + " ÷ 60 = " + rpm / 60 + " rev/s.", "Multiply by 2π: " + rpm / 60 + " × 2π = " + w + " rad/s."],
+          trap: "Multiply by 2π and divide by 60. Forgetting the 2π leaves revolutions per second, not radians." }; } },
+    { gen: function (R, S) { var t = R.pick([[0.5, 4, 2, 4], [2, 6, 3, 24], [1, 10, 5, 20], [3, 4, 6, 8], [0.2, 10, 4, 5]]), m = t[0], v = t[1], r = t[2], F = t[3];
+        return { q: "A stone of mass " + m + " kg is whirled in a horizontal circle of radius " + r + " m at a constant speed of " + v + " m/s. Find the tension in the string.", correct: F + " N",
+          wrong: S.distract(F + " N", [N(m * v * r) + " N", N(m * v / r) + " N", N(m * v * v) + " N", N(F * 2) + " N", N(m * v) + " N"]),
+          explanation: "The tension provides the centripetal force: F = mv²/r = " + m + " × " + v * v + " ÷ " + r + " = " + F + " N.", steps: ["Use F = mv² ÷ r.", "v² = " + v * v + ".", "F = " + m + " × " + v * v + " ÷ " + r + " = " + F + " N."],
+          trap: "Square the speed before multiplying. Only v is squared, not m or r." }; } },
+    { gen: function (R, S) { var f = R.pick([2, 4, 5, 10]), T = 1 / f;
+        return { q: "A body completes " + f + " revolutions every second in a circle. Find its period.", correct: N(T) + " s",
+          wrong: S.distract(N(T) + " s", [f + " s", N(2 * Math.PI / f) + " s", N(f / 2) + " s", N(T * 10) + " s"]),
+          explanation: "Period = 1 ÷ frequency = 1 ÷ " + f + " = " + N(T) + " s.", steps: ["Frequency f = " + f + " Hz.", "T = 1/f = " + N(T) + " s."], trap: "Period is the time for one revolution, so it is the inverse of frequency." }; } },
+    { gen: function (R, S) { var v = R.pick([10, 20]), r = R.pick([5, 10, 20, 50]), a = v * v / r;
+        return { q: "A car moves at " + v + " m/s round a circular bend of radius " + r + " m. Find its centripetal acceleration.", correct: a + " m/s²",
+          wrong: S.distract(a + " m/s²", [N(v / r) + " m/s²", N(v * r) + " m/s²", N(v * v * r) + " m/s²", N(a * 2) + " m/s²", N(a / 2) + " m/s²"]),
+          explanation: "a = v²/r = " + v * v + " ÷ " + r + " = " + a + " m/s².", steps: ["Square the speed: " + v + "² = " + v * v + ".", "Divide by the radius: " + v * v + " ÷ " + r + " = " + a + " m/s²."], trap: "The speed is squared. v/r gives a different quantity." }; } },
+    ps("A body moves in a circle at constant speed. The direction of its acceleration is", "towards the centre of the circle", "along the tangent", "away from the centre", "zero, because the speed is constant",
+      "The velocity changes direction all the time, so there is an acceleration. It points to the centre. It is called the centripetal acceleration.", "Constant speed does not mean zero acceleration. Acceleration is a change in velocity, and velocity includes direction.",
+      [["The force that keeps a stone moving in a circle on the end of a string acts", "towards the centre", "along the direction of motion", "away from the centre", "at 45° to the radius", "The tension in the string pulls the stone to the centre. This is the centripetal force."]]),
+    { gen: function (R, S) { var mu = 0.5, r = R.pick([20, 45, 80]), v = Math.sqrt(mu * 10 * r);
+        return { q: "A car goes round a flat circular bend of radius " + r + " m. The coefficient of friction between the tyres and the road is 0.5. Find the greatest speed at which it can go round without skidding. Take g = 10 m/s².", correct: N(v) + " m/s",
+          wrong: S.distract(N(v) + " m/s", [N(v * v) + " m/s", N(v / 2) + " m/s", N(Math.sqrt(10 * r)) + " m/s", N(v * 2) + " m/s"]),
+          explanation: "Friction supplies the centripetal force: μmg = mv²/r, so v = √(μgr) = √(0.5 × 10 × " + r + ") = √" + 5 * r + " = " + N(v) + " m/s.", steps: ["Set friction equal to centripetal force: μmg = mv²/r.", "The mass cancels: v² = μgr = 5 × " + r + " = " + 5 * r + ".", "v = " + N(v) + " m/s."],
+          trap: "The mass cancels, so the safe speed does not depend on the car’s mass." }; } },
+    ps("A satellite moves round the Earth in a circular orbit. The force that provides the centripetal force is", "the gravitational attraction of the Earth", "the thrust of its engines", "the weight of the satellite’s fuel", "the Earth’s magnetic field",
+      "Gravity pulls the satellite towards the centre of the Earth, which is the centripetal force needed for the circular motion.", "Centripetal force is not a separate force. Something real must supply it, and here it is gravity.", null),
+    ps("A stone whirled in a horizontal circle on a string is suddenly released when the string breaks. The stone will", "move off along the tangent to the circle", "continue in the circle", "move radially outward", "fall vertically at once",
+      "Once the centripetal force vanishes, the stone moves in a straight line in the direction it had at that instant, which is along the tangent. It then falls under gravity.", "Newton’s first law: without a resultant force, a body moves in a straight line.", null),
+    { gen: function (R, S) { var m = R.pick([0.5, 1, 2]), r = R.pick([1, 2, 4]), v = 4, T = m * 10 + m * v * v / r;
+        return { q: "A stone of mass " + m + " kg is whirled in a vertical circle of radius " + r + " m. At the lowest point its speed is " + v + " m/s. Find the tension in the string at that point. Take g = 10 m/s².", correct: N(T) + " N",
+          wrong: S.distract(N(T) + " N", [N(m * v * v / r) + " N", N(m * 10) + " N", N(m * v * v / r - m * 10) + " N", N(T + m * 10) + " N"]),
+          explanation: "At the bottom the tension must support the weight and supply the centripetal force: T = mg + mv²/r = " + m * 10 + " + " + N(m * v * v / r) + " = " + N(T) + " N.", steps: ["Weight mg = " + m * 10 + " N.", "Centripetal force mv²/r = " + N(m * v * v / r) + " N.", "At the bottom, T " + M + " mg = mv²/r, so T = " + N(T) + " N."],
+          trap: "At the bottom the tension is bigger than the centripetal force, because it must also cancel the weight. At the top the tension is smaller." }; } },
+    { gen: function (R, S) { var w = R.pick([20, 30, 40]), t = R.pick([4, 5, 10]), a = w / t;
+        return { q: "A flywheel starts from rest and reaches an angular velocity of " + w + " rad/s in " + t + " s with uniform angular acceleration. Find the angular acceleration.", correct: N(a) + " rad/s²",
+          wrong: S.distract(N(a) + " rad/s²", [N(w * t) + " rad/s²", N(w + t) + " rad/s²", N(t / w) + " rad/s²", N(a * 2) + " rad/s²"]),
+          explanation: "α = (ω₂ " + M + " ω₁) ÷ t = (" + w + " " + M + " 0) ÷ " + t + " = " + N(a) + " rad/s².", steps: ["Change in angular velocity = " + w + " rad/s.", "α = " + w + " ÷ " + t + " = " + N(a) + " rad/s²."], trap: "Angular acceleration is the change in angular velocity per second, so divide by time." }; } },
+    ps("One complete revolution corresponds to an angle of", "2π radians", "π radians", "360 radians", "π/2 radians",
+      "A full circle is 360° and 360° = 2π radians.", "Do not mix up degrees and radians. 360 is the number of degrees.", null)
+  ];
+
+   // ======================= BATCH B: S.H.M., EQUILIBRIUM, FRICTION, GRAVITATION, ELASTICITY, MACHINES =======================
+  function sci(S, x, unit) {
+    var e = Math.floor(Math.log10(Math.abs(x))), m = Math.round(x / Math.pow(10, e) * 100) / 100;
+    if (m >= 10) { m = m / 10; e += 1; }
+    return (e === 0 ? String(m) : m + " × 10" + S.sup(e)) + (unit ? " " + unit : "");
+  }
+
+  Q.shm = [
+    { gen: function (R, S) { var l = R.pick([0.4, 0.9, 1.6, 2.5]), c = 2 * Math.sqrt(l / 10), cs = N(c);
+        return { q: "A simple pendulum of length " + l + " m oscillates with a small amplitude. Taking g = 10 m/s², find its period.", correct: cs + "π s",
+          wrong: S.distract(cs + "π s", [N(2 * Math.sqrt(l * 10)) + "π s", N(Math.sqrt(l / 10)) + "π s", N(l / 5) + "π s", N(4 * Math.sqrt(l / 10)) + "π s", N(c / 2) + "π s"]),
+          explanation: "T = 2π√(l/g) = 2π√(" + l + " ÷ 10) = 2π × " + N(Math.sqrt(l / 10)) + " = " + cs + "π s.", steps: ["Use T = 2π√(l ÷ g).", "l ÷ g = " + l + " ÷ 10 = " + N(l / 10) + ", whose square root is " + N(Math.sqrt(l / 10)) + ".", "T = 2π × " + N(Math.sqrt(l / 10)) + " = " + cs + "π s."],
+          trap: "The mass of the bob does not appear in the formula. Take the square root of l/g, not of l alone." }; } },
+    { gen: function (R, S) { var T = R.pick([0.1, 0.2, 0.25, 0.5, 0.04]), f = 1 / T;
+        return { q: "A body in S.H.M. completes one oscillation in " + T + " s. Find its frequency.", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(T) + " Hz", N(2 * Math.PI * f) + " Hz", N(f / 2) + " Hz", N(f * 2) + " Hz"]),
+          explanation: "f = 1 ÷ T = 1 ÷ " + T + " = " + N(f) + " Hz.", steps: ["Frequency is the inverse of the period.", "f = 1 ÷ " + T + " = " + N(f) + " Hz."], trap: "Frequency and period are inverses of each other. Do not multiply them by 2π unless you want ω." }; } },
+    { gen: function (R, S) { var t = R.pick([[0.5, 200], [2, 200], [1, 100], [4, 100], [0.4, 40]]), m = t[0], k = t[1], c = 2 * Math.sqrt(m / k), cs = N(c);
+        return { q: "A mass of " + m + " kg is attached to a spring of force constant " + k + " N/m and set oscillating vertically. Find its period.", correct: cs + "π s",
+          wrong: S.distract(cs + "π s", [N(2 * Math.sqrt(k / m)) + "π s", N(Math.sqrt(m / k)) + "π s", N(2 * m / k) + "π s", N(c * 2) + "π s", N(c / 2) + "π s"]),
+          explanation: "T = 2π√(m/k) = 2π√(" + m + " ÷ " + k + ") = 2π × " + N(Math.sqrt(m / k)) + " = " + cs + "π s.", steps: ["Use T = 2π√(m ÷ k).", "m ÷ k = " + N(m / k) + ", whose square root is " + N(Math.sqrt(m / k)) + ".", "T = 2π × " + N(Math.sqrt(m / k)) + " = " + cs + "π s."],
+          trap: "A stiffer spring has a shorter period, so k is in the denominator under the root." }; } },
+    { gen: function (R, S) { var w = R.pick([2, 5, 10]), A = R.pick([0.02, 0.05, 0.1]), v = w * A;
+        return { q: "A particle in S.H.M. has an amplitude of " + A + " m and an angular frequency of " + w + " rad/s. Find its maximum speed.", correct: N(v) + " m/s",
+          wrong: S.distract(N(v) + " m/s", [N(w * w * A) + " m/s", N(w / A) + " m/s", N(A / w) + " m/s", N(w + A) + " m/s"]),
+          explanation: "The maximum speed is v = ωA = " + w + " × " + A + " = " + N(v) + " m/s. It occurs at the mean position.", steps: ["Maximum speed = ωA.", w + " × " + A + " = " + N(v) + " m/s."], trap: "ω² goes with maximum acceleration. Maximum speed uses ω only." }; } },
+    { gen: function (R, S) { var w = R.pick([2, 5, 10]), A = R.pick([0.02, 0.05, 0.1]), a = w * w * A;
+        return { q: "A particle in S.H.M. has an amplitude of " + A + " m and an angular frequency of " + w + " rad/s. Find its maximum acceleration.", correct: N(a) + " m/s²",
+          wrong: S.distract(N(a) + " m/s²", [N(w * A) + " m/s²", N(w * w / A) + " m/s²", N(w * A * A) + " m/s²", N(2 * w * A) + " m/s²"]),
+          explanation: "Maximum acceleration = ω²A = " + w * w + " × " + A + " = " + N(a) + " m/s². It occurs at the ends of the swing.", steps: ["Maximum acceleration = ω²A.", "ω² = " + w * w + ".", w * w + " × " + A + " = " + N(a) + " m/s²."], trap: "Square the angular frequency. Using ωA gives the maximum speed instead." }; } },
+    ps("At the mean position of a body in S.H.M.,", "the kinetic energy is greatest and the acceleration is zero", "the potential energy is greatest and the speed is zero", "both the speed and the acceleration are zero", "the acceleration is greatest",
+      "At the centre the displacement is zero, so the acceleration is zero. The speed is greatest there, so the kinetic energy is greatest.", "At the ends it is the other way round: speed zero and acceleration greatest.",
+      [["At the extreme position of a pendulum swing,", "the speed is zero and the acceleration is greatest", "the speed is greatest and the acceleration is zero", "the kinetic energy is greatest", "the acceleration is zero", "At each end the bob stops for an instant, so the speed is zero. The restoring force, and so the acceleration, is greatest."]]),
+    { gen: function (R, S) { var k = R.pick([100, 200, 400]), A = R.pick([0.1, 0.2]), E = k * A * A / 2;
+        return { q: "A mass on a spring of force constant " + k + " N/m oscillates with an amplitude of " + A + " m. Find the total energy of the oscillation.", correct: N(E) + " J",
+          wrong: S.distract(N(E) + " J", [N(k * A * A) + " J", N(k * A / 2) + " J", N(k * A) + " J", N(E / 2) + " J", N(E * 2 * A) + " J"]),
+          explanation: "The total energy is E = ½kA² = ½ × " + k + " × " + N(A * A) + " = " + N(E) + " J.", steps: ["Use E = ½kA².", "A² = " + N(A * A) + ".", "E = ½ × " + k + " × " + N(A * A) + " = " + N(E) + " J."], trap: "Square the amplitude. Do not use the extension at some other point." }; } },
+    ps("A pendulum has a period of 2 s. If its length is increased to four times the original value, the new period is", "4 s", "8 s", "1 s", "2 s",
+      "T is proportional to √l. With l multiplied by 4, T is multiplied by √4 = 2. The new period is 4 s.", "The period depends on the square root of the length, not on the length itself.",
+      [["The length of a simple pendulum is reduced to one quarter of its original value. The period becomes", "half of the original", "one quarter of the original", "double the original", "unchanged", "T is proportional to √l, so a quarter of the length gives half the period."]]),
+    ps("A mass on a spring is taken from the Earth to the Moon. Compared with its period on Earth, its period on the Moon is", "the same", "longer", "shorter", "zero",
+      "The spring period T = 2π√(m/k) does not contain g, so it is the same. A pendulum would take longer on the Moon.", "Only a pendulum depends on g. A spring and mass does not.", null),
+    ps("Which of these conditions defines simple harmonic motion?", "The acceleration is proportional to the displacement and directed towards a fixed point", "The speed is constant", "The force is constant in size", "The body moves in a straight line",
+      "In S.H.M. a = −ω²x. The acceleration is proportional to the displacement from the equilibrium point and is directed towards it.", "A constant speed or constant force is not S.H.M.", null),
+    ps("A body vibrates with a displacement given by x = 0.05 sin 10t, where x is in metres and t is in seconds. Its period is", "0.2π s", "2π s", "10π s", "5π s",
+      "Comparing with x = A sin ωt gives ω = 10 rad/s. The period is T = 2π ÷ ω = 2π ÷ 10 = 0.2π s.", "The number multiplying t is ω, not the frequency.", null, "uni"),
+    ps("A child on a swing is pushed at regular intervals so that the amplitude grows larger and larger. This is an example of", "resonance", "damping", "diffraction", "interference",
+      "The pushes repeat at the same frequency as the natural frequency of the swing, so energy builds up and the amplitude grows. This is resonance.", "Damping would make the amplitude fall.", null)
+  ];
+
+   Q.equilibrium = [
+    { gen: function (R, S) { var F = R.pick([20, 50, 80, 100]), d = R.pick([0.5, 2, 3]), m = F * d;
+        return { q: "A force of " + F + " N acts at right angles to a spanner at a distance of " + d + " m from the nut. Find the moment of the force about the nut.", correct: N(m) + " N m",
+          wrong: S.distract(N(m) + " N m", [N(F / d) + " N m", N(F * d * 2) + " N m", N(F * d / 2) + " N m", N(F * d * 10) + " N m"]),
+          explanation: "Moment = force × perpendicular distance = " + F + " × " + d + " = " + N(m) + " N m.", steps: ["Use moment = F × d.", F + " × " + d + " = " + N(m) + " N m."], trap: "A moment is a product of force and distance, not a quotient." }; } },
+    { gen: function (R, S) { var t = R.pick([[300, 2, 1.5, 400], [200, 3, 2, 300], [400, 1, 2, 200], [600, 1, 3, 200], [450, 2, 3, 300]]), W1 = t[0], d1 = t[1], d2 = t[2], W2 = t[3];
+        return { q: "A uniform seesaw is balanced at its centre. A boy of weight " + W1 + " N sits " + d1 + " m from the pivot. What weight must a second boy have to balance the seesaw if he sits " + d2 + " m from the pivot on the opposite side?", correct: W2 + " N",
+          wrong: S.distract(W2 + " N", [N(W1 * d2 / d1) + " N", N(W1 + W2) + " N", W1 + " N", N(W1 * d1 * d2) + " N", N(W1 / 2) + " N"]),
+          explanation: "Clockwise moment = anticlockwise moment: " + W1 + " × " + d1 + " = W × " + d2 + ", so W = " + W1 * d1 + " ÷ " + d2 + " = " + W2 + " N.", steps: ["Moment of the first boy = " + W1 + " × " + d1 + " = " + W1 * d1 + " N m.", "Set W × " + d2 + " equal to " + W1 * d1 + ".", "W = " + W2 + " N."],
+          trap: "The heavier person must sit closer to the pivot. Check that your answer makes sense in that way." }; } },
+    { gen: function (R, S) { var W = R.pick([60, 100, 120, 200]);
+        return { q: "A weight of " + W + " N is hung from the middle of a light string whose two halves each make an angle of 30° with the horizontal. Find the tension in each half.", correct: W + " N",
+          wrong: S.distract(W + " N", [W / 2 + " N", W * 2 + " N", N(W * Math.sqrt(3) / 2) + " N", N(W / Math.sqrt(3)) + " N"]),
+          explanation: "The upward components of the two tensions support the weight: 2T sin 30° = " + W + ". Since sin 30° = 0.5, T = " + W + " N.", steps: ["Vertical balance: 2T sin 30° = " + W + ".", "sin 30° = 0.5, so 2T × 0.5 = T.", "T = " + W + " N."], trap: "Each string carries more than half the weight when it is slanted, because only a component of the tension acts upward." }; } },
+    { gen: function (R, S) { var F = R.pick([10, 25, 40]), d = R.pick([0.2, 0.4, 0.5]), m = F * d;
+        return { q: "A couple consists of two parallel forces of " + F + " N each, acting in opposite directions " + d + " m apart. Find the moment of the couple.", correct: N(m) + " N m",
+          wrong: S.distract(N(m) + " N m", [N(2 * m) + " N m", N(F / d) + " N m", N(F + d) + " N m", "0 N m"]),
+          explanation: "The moment of a couple = one force × perpendicular distance between the forces = " + F + " × " + d + " = " + N(m) + " N m.", steps: ["Use one of the forces, not the sum of both.", F + " × " + d + " = " + N(m) + " N m."], trap: "Do not double the force. The two forces together give a turning effect equal to one force times the distance between them." }; } },
+    { gen: function (R, S) { var W = R.pick([40, 80, 120, 200]);
+        return { q: "A uniform beam weighing " + W + " N rests horizontally on two supports, one at each end. Find the reaction at each support.", correct: W / 2 + " N",
+          wrong: S.distract(W / 2 + " N", [W + " N", W * 2 + " N", W / 4 + " N", W * 3 / 2 + " N"]),
+          explanation: "The weight acts at the centre, so the supports share it equally. Each reaction is " + W + " ÷ 2 = " + W / 2 + " N.", steps: ["Sum of reactions = weight = " + W + " N.", "By symmetry the reactions are equal.", "Each is " + W / 2 + " N."], trap: "The two reactions together equal the weight. Each one alone is half." }; } },
+    ps("A rigid body is in equilibrium when", "the resultant force and the resultant moment on it are both zero", "only the resultant force is zero", "only the resultant moment is zero", "its speed is constant",
+      "Both conditions are needed. Zero resultant force stops it accelerating, and zero resultant moment stops it turning.", "A couple has zero resultant force but still turns a body, so zero force alone is not enough.",
+      [["Which pair of conditions must be satisfied for a body to stay in equilibrium?", "The forces balance and the moments balance", "The forces balance only", "The moments balance only", "No force acts on it at all", "Zero resultant force and zero resultant moment are both required."]]),
+    ps("A cone rests on its side on a horizontal table. Its equilibrium is", "neutral", "stable", "unstable", "not an equilibrium",
+      "When the cone rolls, its centre of gravity stays at the same height, so the equilibrium is neutral.", "A cone on its base is stable and a cone balanced on its tip is unstable.",
+      [["A cone balanced on its tip is in", "unstable equilibrium", "stable equilibrium", "neutral equilibrium", "no equilibrium", "A slight push lowers its centre of gravity and it topples, so the equilibrium is unstable."]]),
+    ps("A body is in stable equilibrium if, when tilted slightly, its centre of gravity", "rises and the body returns to its position", "falls and the body topples", "stays at the same height", "moves out of the body",
+      "A rise in the centre of gravity means the weight produces a moment that returns the body to its original position.", "Rise means stable. Fall means unstable. Level means neutral.", null),
+    ps("The moment of a force about a point on its line of action is", "zero", "equal to the force", "equal to the distance", "infinite",
+      "The perpendicular distance from the point to the line of action is zero, so the moment is zero.", "This is why we take moments about the point where an unknown force acts.", null),
+    { gen: function (R, S) { var t = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]), a = t[0], b = t[1], r = t[2];
+        return { q: "Two forces of " + a + " N and " + b + " N act at a point at right angles to each other. What is the magnitude of the equilibrant?", correct: r + " N",
+          wrong: S.distract(r + " N", [(a + b) + " N", (b - a) + " N", "0 N", N(a * b) + " N"]),
+          explanation: "The equilibrant has the same size as the resultant and points the opposite way. Resultant = √(" + a * a + " + " + b * b + ") = " + r + " N.", steps: ["Find the resultant by Pythagoras: √(" + a * a + " + " + b * b + ") = " + r + " N.", "The equilibrant is equal in size and opposite in direction: " + r + " N."], trap: "The equilibrant balances the resultant. It is not the difference of the forces." }; } },
+    { gen: function (R, S) { var t = R.pick([[60, 40, 80, 30], [40, 30, 60, 20], [50, 40, 100, 20], [30, 40, 60, 20]]), m1 = t[0], d1 = t[1], m2 = t[2], d2 = t[3];
+        return { q: "A uniform metre rule is pivoted at its 50 cm mark. A mass of " + m1 + " g hangs " + d1 + " cm from the pivot on one side. A mass of " + m2 + " g is hung on the other side to balance it. How far from the pivot must it be hung?", correct: d2 + " cm",
+          wrong: S.distract(d2 + " cm", [N(m2 * d1 / m1) + " cm", N(d1 + d2) + " cm", d1 + " cm", N(m1 * d1 * m2) + " cm"]),
+          explanation: "Moments balance: " + m1 + " × " + d1 + " = " + m2 + " × d, so d = " + m1 * d1 + " ÷ " + m2 + " = " + d2 + " cm.", steps: ["Moment on the first side = " + m1 + " × " + d1 + " = " + m1 * d1 + ".", "Set " + m2 + " × d equal to " + m1 * d1 + ".", "d = " + d2 + " cm."], trap: "The ruler is uniform and pivoted at its centre, so its own weight has no moment. The heavier mass goes nearer the pivot." }; } },
+    ps("Lami’s theorem applies to three forces that are in equilibrium and act at a point. It states that each force is proportional to", "the sine of the angle between the other two forces", "the cosine of the angle between the other two forces", "the tangent of the angle between the other two forces", "the square of the angle between the other two forces",
+      "Lami’s theorem: F₁ ÷ sin α = F₂ ÷ sin β = F₃ ÷ sin γ, where each angle lies between the other two forces.", "The angle used is the one opposite the force, that is between the other two.", null, "uni")
+  ];
+  Q.friction = [
+    { gen: function (R, S) { var m = R.pick([5, 10, 20, 40]), mu = R.pick([0.2, 0.3, 0.4, 0.5]), F = mu * m * 10;
+        return { q: "A block of mass " + m + " kg rests on a horizontal surface. The coefficient of limiting friction is " + mu + ". Find the limiting friction. Take g = 10 m/s².", correct: N(F) + " N",
+          wrong: S.distract(N(F) + " N", [N(m * 10) + " N", N(mu * m) + " N", N(F * 10) + " N", N(m * 10 / mu) + " N"]),
+          explanation: "R = mg = " + m + " × 10 = " + m * 10 + " N. F = μR = " + mu + " × " + m * 10 + " = " + N(F) + " N.", steps: ["The normal reaction R = mg = " + m * 10 + " N.", "F = μR = " + mu + " × " + m * 10 + " = " + N(F) + " N."], trap: "Friction uses the normal reaction R, which here equals the weight in newtons, not the mass in kilograms." }; } },
+    { gen: function (R, S) { var t = R.pick([[30, 10, 0.3], [20, 5, 0.4], [60, 20, 0.3], [80, 20, 0.4], [50, 25, 0.2]]), F = t[0], m = t[1], mu = t[2];
+        return { q: "A horizontal force of " + F + " N is just enough to make a block of mass " + m + " kg start sliding on a floor. Find the coefficient of limiting friction. Take g = 10 m/s².", correct: N(mu),
+          wrong: S.distract(N(mu), [N(F * m / 10), N(F / m), N(mu * 10), N(m / F), N(1 - mu)]),
+          explanation: "μ = F ÷ R = " + F + " ÷ (" + m + " × 10) = " + F + " ÷ " + m * 10 + " = " + N(mu) + ".", steps: ["R = mg = " + m * 10 + " N.", "μ = F ÷ R = " + F + " ÷ " + m * 10 + " = " + N(mu) + "."], trap: "Divide by the weight in newtons, not by the mass. The coefficient has no unit." }; } },
+    ps("The coefficient of limiting friction between two surfaces is greater than the coefficient of dynamic friction. This means that", "more force is needed to start a body sliding than to keep it sliding", "less force is needed to start a body sliding than to keep it sliding", "friction is zero once the body moves", "the two forces are always equal",
+      "Limiting (static) friction is larger than kinetic friction, so starting a motion is harder than keeping it going.", "That is why a heavy box is hardest to move at the very start.", null),
+    ps("Which of these methods would INCREASE friction?", "Spreading sand on a wet road", "Oiling the axle of a wheel", "Fitting ball bearings", "Polishing the surface",
+      "Sand makes the road surface rougher, so friction rises. Oil, ball bearings and polishing all reduce friction.", "Read the word INCREASE carefully. Three options reduce friction.",
+      [["Which of the following is a way of reducing friction?", "Using ball bearings", "Sprinkling sand on the floor", "Making the surfaces rougher", "Adding weight to the block", "Ball bearings replace sliding by rolling, which gives much less friction."]]),
+    { gen: function (R, S) { var t = R.pick([[1, 2, 0.5], [2, 5, 0.4], [3, 5, 0.6], [3, 4, 0.75], [6, 10, 0.6]]), h = t[0], b = t[1], mu = t[2];
+        return { q: "A block just begins to slide down a plank when the plank is raised until its height is " + h + " m over a horizontal base of " + b + " m. Find the coefficient of limiting friction.", correct: N(mu),
+          wrong: S.distract(N(mu), [N(b / h), N(h * b), N(1 - mu), N(mu / 2), N(mu * 2)]),
+          explanation: "At the point of sliding, μ = tan θ = height ÷ base = " + h + " ÷ " + b + " = " + N(mu) + ".", steps: ["tan θ = height ÷ base.", "At the limiting angle μ = tan θ.", "μ = " + h + " ÷ " + b + " = " + N(mu) + "."], trap: "Tangent is opposite over adjacent, which is height over base. The other way round is greater than 1 here." }; } },
+    ps("Which of the following is a disadvantage of friction?", "It causes wear and tear in machine parts", "It allows us to walk without slipping", "It enables a nail to hold in wood", "It enables a car to brake",
+      "Friction wears the parts of machines and wastes energy as heat. The other three are useful effects.", "Think of what the question lists as an unwanted effect.", null),
+    ps("When the temperature of a liquid rises, its viscosity", "decreases", "increases", "stays the same", "becomes zero",
+      "The molecules move faster and the layers slide over each other more easily, so the viscosity of a liquid falls as it heats. That is why warm honey pours easily.", "For gases the opposite is true. The viscosity of a gas rises with temperature.", null),
+    ps("A small steel ball falls at its terminal velocity through oil. At that instant", "the resultant force on the ball is zero", "the ball has a downward acceleration of 10 m/s²", "the weight is less than the upthrust", "the viscous drag is zero",
+      "At terminal velocity the weight is balanced by the upthrust and the viscous drag. The resultant force is zero and the speed is steady.", "No acceleration does not mean no motion. The ball is still falling, at a constant speed.",
+      [["A parachutist falls at a constant terminal velocity. The air resistance on him is", "equal to his weight", "greater than his weight", "less than his weight", "zero", "With no acceleration, the upward resistance equals the downward weight."]]),
+    ps("According to Stokes’ law, the viscous force on a small sphere moving through a liquid at a given speed is proportional to", "the radius of the sphere", "the square of the radius", "the mass of the sphere", "the density of the sphere",
+      "Stokes’ law gives F = 6πηrv. For a given speed and liquid, F is proportional to r.", "Do not confuse the force with the terminal velocity. The terminal velocity is proportional to r².", null),
+    ps("Two spheres of the same material but with radii in the ratio 1 to 2 fall through the same liquid. The ratio of their terminal velocities is", "1 to 4", "1 to 2", "2 to 1", "4 to 1",
+      "The terminal velocity is proportional to r². The ratio is 1² to 2², which is 1 to 4.", "Square the ratio of radii.", null, "uni"),
+    ps("The friction between two surfaces in contact does not depend on", "the area of contact", "the nature of the surfaces", "the normal reaction", "the roughness of the surfaces",
+      "For solid surfaces, F = μR. It depends on the nature of the surfaces and on R, but not on the area of contact.", "A wide tyre and a narrow tyre give about the same friction for the same load.", null),
+    { gen: function (R, S) { var m = R.pick([10, 20, 30, 50]), mu = R.pick([0.2, 0.25, 0.4]), F = mu * m * 10;
+        return { q: "A box of mass " + m + " kg is pulled at constant speed along a horizontal floor. The coefficient of dynamic friction is " + mu + ". What force is needed to keep it moving? Take g = 10 m/s².", correct: N(F) + " N",
+          wrong: S.distract(N(F) + " N", [N(m * 10) + " N", N(F * 2) + " N", N(m * mu) + " N", "0 N"]),
+          explanation: "At constant speed the pull equals the friction. Friction = μmg = " + mu + " × " + m + " × 10 = " + N(F) + " N.", steps: ["Constant speed means the resultant force is zero.", "Pull = friction = μmg.", mu + " × " + m * 10 + " = " + N(F) + " N."], trap: "A constant speed needs no resultant force, so the pull equals the friction, not zero." }; } }
+  ];
+                
+  Q.gravity = [
+    { gen: function (R, S) { var k = R.pick([2, 3, 4]);
+        return { q: "The gravitational force between two masses is F. If the distance between their centres is multiplied by " + k + ", the force becomes", correct: "F/" + k * k,
+          wrong: S.distract("F/" + k * k, ["F/" + k, k + "F", k * k + "F", "F/" + (k * k * k)]),
+          explanation: "The force is inversely proportional to r². With the distance multiplied by " + k + ", the force is divided by " + k + "² = " + k * k + ".", steps: ["F ∝ 1/r².", "New distance = " + k + "r.", "New force = F ÷ " + k * k + "."], trap: "It is an inverse square law. Do not divide by " + k + " only." }; } },
+    { gen: function (R, S) { var h = R.pick([1, 2, 3]), g = 10 / ((h + 1) * (h + 1));
+        return { q: "Taking g = 10 m/s² at the surface of the Earth, find the acceleration due to gravity at a height equal to " + (h === 1 ? "the radius" : h + " times the radius") + " of the Earth above the surface.", correct: N(g) + " m/s²",
+          wrong: S.distract(N(g) + " m/s²", [N(10 / (h + 1)) + " m/s²", N(10 / (h * h)) + " m/s²", N(10 * (h + 1) * (h + 1)) + " m/s²", N(10 / (h + 2)) + " m/s²"]),
+          explanation: "The distance from the centre is " + (h + 1) + "R, so g falls by a factor of " + (h + 1) + "² = " + (h + 1) * (h + 1) + ". g = 10 ÷ " + (h + 1) * (h + 1) + " = " + N(g) + " m/s².", steps: ["Distance from the centre = R + " + h + "R = " + (h + 1) + "R.", "g is proportional to 1/r², so divide by " + (h + 1) * (h + 1) + ".", "g = " + N(g) + " m/s²."], trap: "Height above the surface is not the distance from the centre. Add the radius of the Earth." }; } },
+    { gen: function (R, S) { var m = R.pick([20, 50, 80]), g = R.pick([1.6, 3.7, 4, 25]), W = m * g;
+        return { q: "On a certain planet g = " + g + " m/s². Find the weight on the planet of an astronaut whose mass is " + m + " kg.", correct: N(W) + " N",
+          wrong: S.distract(N(W) + " N", [m * 10 + " N", N(m / g) + " N", N(g / m) + " N", N(W / 10) + " N"]),
+          explanation: "Weight = mg = " + m + " × " + g + " = " + N(W) + " N. The mass is still " + m + " kg.", steps: ["Use W = mg with the local value of g.", m + " × " + g + " = " + N(W) + " N."], trap: "Use the g of the planet in question, not the Earth value of 10." }; } },
+    { gen: function (R, S) { var t = R.pick([[4.5e5, 3000], [1.25e6, 5000], [5e6, 10000], [2e7, 20000]]), Rr = t[0], v = t[1];
+        return { q: "A planet has a radius of " + sci(S, Rr, "m") + " and an acceleration due to gravity of 10 m/s² at its surface. Find the escape velocity from the planet.", correct: S.comma(v) + " m/s",
+          wrong: S.distract(S.comma(v) + " m/s", [S.comma(v / 1.414) + " m/s", S.comma(v * 1.414) + " m/s", S.comma(v * v / 10000) + " m/s", S.comma(v / 2) + " m/s"]),
+          explanation: "v = √(2gR) = √(2 × 10 × " + sci(S, Rr) + ") = √" + S.comma(2 * 10 * Rr) + " = " + S.comma(v) + " m/s.", steps: ["Use v = √(2gR).", "2gR = 20 × " + S.comma(Rr) + " = " + S.comma(20 * Rr) + ".", "v = √" + S.comma(20 * Rr) + " = " + S.comma(v) + " m/s."], trap: "Do not forget the 2 inside the square root, and take the root at the end." }; } },
+    ps("The escape velocity from the Earth for a body projected from its surface", "does not depend on the mass of the body", "is larger for a heavier body", "is smaller for a heavier body", "depends on the direction only",
+      "v = √(2gR) contains only the properties of the planet, so it is the same for any body of any mass.", "Heavier bodies need more energy but not more speed.", null),
+    ps("A parking orbit is an orbit in which a satellite", "has a period of 24 hours and stays above the same point on the equator", "has a period of 90 minutes", "passes over both poles", "moves in the opposite direction to the Earth’s spin",
+      "A satellite in a parking orbit goes round once in 24 hours in the same direction as the Earth’s spin, so it appears fixed above one point of the equator.", "Communication satellites use this orbit.", null),
+    ps("Astronauts in an orbiting spacecraft feel weightless because", "they and the spacecraft are falling freely together", "there is no gravity at that height", "they are outside the Earth’s atmosphere", "the spacecraft is moving too fast",
+      "Gravity still acts, but the astronaut and the spacecraft fall at the same rate, so no contact force is felt.", "Gravity at the height of a low orbit is still about 90% of its surface value.", null),
+    ps("Which of the following is a non conservative force?", "Friction", "Gravitational force", "Electrostatic force", "The force of a perfect spring",
+      "The work done by friction depends on the path taken, so friction is non conservative. Gravity, electric force and spring force are conservative.", "In a conservative field the work done does not depend on the path.", null),
+    ps("The unit of the universal gravitational constant G is", "N m² kg⁻²", "N kg² m⁻²", "N m kg⁻¹", "kg m s⁻²",
+      "From F = Gm₁m₂/r², G = Fr²/(m₁m₂), so its unit is N m² kg⁻².", "Rearrange the formula and put in the units.", null),
+    ps("The value of g at the equator compared with its value at the poles is", "slightly smaller", "slightly larger", "exactly the same", "zero",
+      "The Earth bulges at the equator, so the surface there is further from the centre, and the Earth’s spin also reduces the apparent g. So g is slightly smaller at the equator.", "g is greatest at the poles.", null),
+    ps("The gravitational potential at a point in the field of the Earth is", "negative, and zero at infinity", "positive, and zero at the surface", "always zero", "positive everywhere",
+      "Gravitational potential is V = −GM/r. It is negative at every finite distance and rises to zero at infinity.", "The minus sign shows that gravity is attractive.", null, "uni")
+  ];
+
+  Q.elasticity = [
+    { gen: function (R, S) { var k = R.pick([100, 200, 400]), F = R.pick([20, 40, 80]), e = F / k;
+        return { q: "A spring has a force constant of " + k + " N/m. Find its extension when a force of " + F + " N is applied, assuming it obeys Hooke’s law.", correct: N(e) + " m",
+          wrong: S.distract(N(e) + " m", [N(k / F) + " m", N(e * 2) + " m", N(e / 2) + " m", N(e * 10) + " m"]),
+          explanation: "F = ke, so e = F ÷ k = " + F + " ÷ " + k + " = " + N(e) + " m.", steps: ["Rearrange F = ke to e = F ÷ k.", "e = " + F + " ÷ " + k + " = " + N(e) + " m."], trap: "A stiffer spring stretches less, so k divides the force." }; } },
+    { gen: function (R, S) { var t = R.pick([[10, 0.05, 200], [20, 0.04, 500], [6, 0.03, 200], [12, 0.06, 200], [8, 0.02, 400]]), F = t[0], e = t[1], k = t[2];
+        return { q: "A force of " + F + " N stretches a spring by " + e + " m. Find the force constant of the spring.", correct: k + " N/m",
+          wrong: S.distract(k + " N/m", [N(F * e) + " N/m", N(k / 2) + " N/m", N(k * 2) + " N/m", N(k * 10) + " N/m"]),
+          explanation: "k = F ÷ e = " + F + " ÷ " + e + " = " + k + " N/m.", steps: ["k = F ÷ e.", F + " ÷ " + e + " = " + k + " N/m."], trap: "Use the extension in metres. If it is given in centimetres, convert first." }; } },
+    { gen: function (R, S) { var F = R.pick([100, 200, 400]), A = R.pick([2, 4, 5]), s = F / (A * 1e-6);
+        return { q: "A force of " + F + " N is applied to a wire of cross sectional area " + A + " mm². Find the stress in the wire.", correct: sci(S, s, "Pa"),
+          wrong: S.distract(sci(S, s, "Pa"), [sci(S, s / 1000, "Pa"), sci(S, s * 1000, "Pa"), sci(S, F * A, "Pa"), sci(S, F / A, "Pa")]),
+          explanation: "A = " + A + " mm² = " + A + " × 10⁻⁶ m². Stress = F ÷ A = " + F + " ÷ (" + A + " × 10⁻⁶) = " + sci(S, s, "Pa") + ".", steps: ["Change the area: 1 mm² = 10⁻⁶ m², so A = " + A + " × 10⁻⁶ m².", "Stress = force ÷ area.", "Stress = " + sci(S, s, "Pa") + "."], trap: "Convert mm² to m² using 10⁻⁶, not 10⁻³." }; } },
+    { gen: function (R, S) { var F = R.pick([50, 100, 200]), L = R.pick([1, 2, 3]), Y = F * L * 5e8;
+        return { q: "A wire of length " + L + " m and cross sectional area 2 × 10⁻⁶ m² is stretched by " + F + " N and extends by 1 × 10⁻³ m. Find Young’s modulus of the wire.", correct: sci(S, Y, "Pa"),
+          wrong: S.distract(sci(S, Y, "Pa"), [sci(S, Y / 1e3, "Pa"), sci(S, Y * 4, "Pa"), sci(S, Y / 4, "Pa"), sci(S, Y * 1e3, "Pa")]),
+          explanation: "Y = FL ÷ (Ae) = (" + F + " × " + L + ") ÷ (2 × 10⁻⁶ × 10⁻³) = " + F * L + " ÷ (2 × 10⁻⁹) = " + sci(S, Y, "Pa") + ".", steps: ["Stress = " + F + " ÷ (2 × 10⁻⁶) = " + sci(S, F / 2e-6) + " Pa.", "Strain = 10⁻³ ÷ " + L + " = " + sci(S, 1e-3 / L) + ".", "Y = stress ÷ strain = " + sci(S, Y, "Pa") + "."], trap: "Strain is the extension divided by the original length. Do not use the extension on its own." }; } },
+    { gen: function (R, S) { var k = R.pick([100, 200, 400]), e = R.pick([0.02, 0.05, 0.1]), W = k * e * e / 2;
+        return { q: "How much energy is stored in a spring of force constant " + k + " N/m when it is stretched by " + e + " m?", correct: N(W) + " J",
+          wrong: S.distract(N(W) + " J", [N(k * e * e) + " J", N(k * e) + " J", N(k * e / 2) + " J", N(W * 2 * e) + " J"]),
+          explanation: "Energy = ½ke² = ½ × " + k + " × " + N(e * e) + " = " + N(W) + " J.", steps: ["Use W = ½ke².", "e² = " + N(e * e) + ".", "W = ½ × " + k + " × " + N(e * e) + " = " + N(W) + " J."], trap: "Do not leave out the half, and square the extension." }; } },
+    { gen: function (R, S) { var F = R.pick([10, 20, 40]), e = R.pick([0.02, 0.05]), W = F * e / 2;
+        return { q: "A spring is stretched by " + e + " m by a force that rises steadily from zero to " + F + " N. Find the work done.", correct: N(W) + " J",
+          wrong: S.distract(N(W) + " J", [N(F * e) + " J", N(F / e) + " J", N(W * 2 * F) + " J", N(W / 2) + " J"]),
+          explanation: "The average force is ½ × " + F + " N, so the work done = ½Fe = ½ × " + F + " × " + e + " = " + N(W) + " J. This is the area of the triangle under the force extension graph.", steps: ["The force grows from 0 to " + F + " N, so the average force is " + F / 2 + " N.", "Work = average force × distance = " + F / 2 + " × " + e + " = " + N(W) + " J."], trap: "The force is not constant. Multiplying the final force by the extension gives double the work." }; } },
+    ps("The elastic limit of a material is the", "greatest stress up to which it returns to its original length when the load is removed", "stress at which it breaks", "stress at which it stretches fastest", "smallest stress that stretches it",
+      "Within the elastic limit a material returns to its original size. Past it, the stretching is permanent.", "Breaking point is a different, larger, stress.", null),
+    ps("On a graph of force against extension for a spring, the area under the graph up to a given extension represents", "the work done in stretching the spring", "the force constant", "Young’s modulus", "the elastic limit",
+      "The area under a force extension graph is the work done. The gradient gives the force constant.", "Remember: gradient is k, area is energy.", 
+      [["The gradient of the straight part of a force extension graph gives", "the force constant", "the work done", "the extension", "Young’s modulus", "Gradient = force ÷ extension, which is the force constant k."]]),
+    { gen: function (R, S) { var k = R.pick([100, 200, 300, 400]);
+        return { q: "Two identical springs, each of force constant " + k + " N/m, are connected side by side (in parallel) to support a load. The force constant of the combination is", correct: 2 * k + " N/m",
+          wrong: S.distract(2 * k + " N/m", [k / 2 + " N/m", k + " N/m", 4 * k + " N/m", k * k + " N/m"]),
+          explanation: "Springs in parallel share the load, so their constants add: k + k = " + 2 * k + " N/m. In series the constant would be " + k / 2 + " N/m.", steps: ["In parallel, k = k₁ + k₂.", k + " + " + k + " = " + 2 * k + " N/m."], trap: "Parallel adds and gives a stiffer combination. Series gives a softer one." }; } },
+    ps("The unit of Young’s modulus is the", "pascal", "newton", "metre", "joule",
+      "Young’s modulus is stress divided by strain. Strain has no unit, so the unit is that of stress, which is N/m² or pascal.", "Strain is a ratio of two lengths and has no unit.", null),
+    ps("Steel has a larger Young’s modulus than rubber. This means that, for the same stress,", "steel stretches less than rubber", "steel stretches more than rubber", "both stretch the same amount", "steel breaks first",
+      "A larger Young’s modulus means a larger stress is needed for the same strain, so steel stretches less.", "Stiff does not mean weak. Rubber is easy to stretch but steel is stiff.", null),
+    ps("A wire is stretched beyond its elastic limit and the load is then removed. The wire will", "remain permanently longer than its original length", "return exactly to its original length", "become shorter than its original length", "break at once",
+      "Beyond the elastic limit the deformation is permanent. The wire stays longer than at first.", "The wire has not necessarily broken. It has just lost its elasticity.", null)
+  ];
+
+  Q.machines = [
+    { gen: function (R, S) { var t = R.pick([[200, 50, 4], [400, 100, 4], [600, 120, 5], [300, 60, 5]]), L = t[0], E = t[1], m = t[2];
+        return { q: "A machine lifts a load of " + L + " N with an effort of " + E + " N. Find its mechanical advantage.", correct: String(m),
+          wrong: S.distract(String(m), [N(E / L), N(L - E), N(m * 2), N(m + 1)]),
+          explanation: "M.A. = load ÷ effort = " + L + " ÷ " + E + " = " + m + ".", steps: ["M.A. = load ÷ effort.", L + " ÷ " + E + " = " + m + "."], trap: "Mechanical advantage is a pure number. Divide the load by the effort, not the other way round." }; } },
+    { gen: function (R, S) { var t = R.pick([[4, 5], [3, 4], [6, 8], [2.5, 4]]), ma = t[0], vr = t[1], eff = ma / vr * 100;
+        return { q: "A machine has a mechanical advantage of " + ma + " and a velocity ratio of " + vr + ". Find its efficiency.", correct: N(eff) + "%",
+          wrong: S.distract(N(eff) + "%", [N(vr / ma * 100) + "%", N(100 - eff) + "%", N(ma * 10) + "%", N(eff / 2) + "%"]),
+          explanation: "Efficiency = (M.A. ÷ V.R.) × 100 = (" + ma + " ÷ " + vr + ") × 100 = " + N(eff) + "%.", steps: ["Divide M.A. by V.R.: " + ma + " ÷ " + vr + " = " + N(ma / vr) + ".", "Multiply by 100 to get " + N(eff) + "%."], trap: "Efficiency cannot exceed 100%. If your answer does, you have divided the wrong way round." }; } },
+    { gen: function (R, S) { var n = R.pick([2, 3, 4, 5, 6]);
+        return { q: "A block and tackle has " + n + " strands of rope supporting the lower pulley block. Its velocity ratio is", correct: String(n),
+          wrong: S.distract(String(n), [String(n - 1), String(n + 1), String(n * 2), String(n * n)]),
+          explanation: "The velocity ratio of a pulley system equals the number of strands of rope that support the load, here " + n + ".", steps: ["Count the supporting strands.", "V.R. = " + n + "."], trap: "Count only the strands that act on the moving block, not every pulley in the system." }; } },
+    { gen: function (R, S) { var t = R.pick([[5, 1], [6, 2], [10, 2], [4, 1], [9, 3]]), l = t[0], h = t[1], v = l / h;
+        return { q: "An inclined plane is " + l + " m long and rises through a height of " + h + " m. What is its velocity ratio?", correct: String(v),
+          wrong: S.distract(String(v), [N(h / l), String(l + h), String(l * h), N(l - h)]),
+          explanation: "V.R. = distance moved by the effort ÷ distance moved by the load = length of slope ÷ height = " + l + " ÷ " + h + " = " + v + ".", steps: ["The effort moves along the slope: " + l + " m.", "The load rises " + h + " m.", "V.R. = " + l + " ÷ " + h + " = " + v + "."], trap: "Put the slope length on top and the height below." }; } },
+    { gen: function (R, S) { var Rw = R.pick([0.2, 0.4, 0.6]), r = R.pick([0.05, 0.1]), v = Rw / r;
+        return { q: "A wheel and axle has a wheel of radius " + Rw + " m and an axle of radius " + r + " m. Find its velocity ratio.", correct: N(v),
+          wrong: S.distract(N(v), [N(r / Rw), N(v / 2), N(v * 2), N(v + 1)]),
+          explanation: "V.R. = radius of wheel ÷ radius of axle = " + Rw + " ÷ " + r + " = " + N(v) + ".", steps: ["V.R. = R ÷ r.", Rw + " ÷ " + r + " = " + N(v) + "."], trap: "The big radius is on top, so the V.R. is greater than 1." }; } },
+    { gen: function (R, S) { var t = R.pick([[5, 80, 600, 150], [4, 75, 600, 200], [8, 50, 400, 100], [5, 60, 300, 100]]), vr = t[0], e = t[1], L = t[2], E = t[3], ma = vr * e / 100;
+        return { q: "A machine has a velocity ratio of " + vr + " and an efficiency of " + e + "%. What effort is needed to lift a load of " + L + " N?", correct: E + " N",
+          wrong: S.distract(E + " N", [N(L / vr) + " N", N(L / 2) + " N", N(E * 2) + " N", N(E / 2) + " N"]),
+          explanation: "M.A. = V.R. × efficiency ÷ 100 = " + vr + " × " + e + " ÷ 100 = " + ma + ". Effort = load ÷ M.A. = " + L + " ÷ " + ma + " = " + E + " N.", steps: ["Find the M.A.: " + vr + " × " + e / 100 + " = " + ma + ".", "Effort = load ÷ M.A.", L + " ÷ " + ma + " = " + E + " N."], trap: "The real effort is larger than load divided by V.R., because the machine is not perfectly efficient." }; } },
+    { gen: function (R, S) { var t = R.pick([[100, 4, 320, 1, 80], [50, 6, 180, 1, 60], [200, 3, 480, 1, 80], [40, 5, 120, 1, 60]]), E = t[0], de = t[1], L = t[2], dl = t[3], eff = t[4];
+        return { q: "An effort of " + E + " N moves through " + de + " m and raises a load of " + L + " N through " + dl + " m. Find the efficiency of the machine.", correct: eff + "%",
+          wrong: S.distract(eff + "%", [N(E * de / (L * dl) * 100) + "%", N(L / E * 100) + "%", N(eff / 2) + "%", N(100 - eff) + "%"]),
+          explanation: "Work output = " + L + " × " + dl + " = " + L * dl + " J. Work input = " + E + " × " + de + " = " + E * de + " J. Efficiency = " + L * dl + " ÷ " + E * de + " × 100 = " + eff + "%.", steps: ["Work output = load × distance = " + L * dl + " J.", "Work input = effort × distance = " + E * de + " J.", "Efficiency = output ÷ input × 100 = " + eff + "%."], trap: "Put the output on top. Putting the input on top gives a value above 100%." }; } },
+    ps("The efficiency of a real machine is always less than 100% mainly because", "some work is done against friction and in moving parts of the machine", "the load is too heavy", "the effort is too small", "the velocity ratio is too large",
+      "Part of the work input is wasted as heat against friction and in lifting the moving parts, so the work output is always less than the work input.", "Energy is not destroyed. It is converted to heat and is no longer useful.",
+      [["A machine has an efficiency of 100% only if", "there is no friction and the moving parts have no weight", "the load is zero", "the effort is large", "it has a pulley", "That would be an ideal machine, where M.A. = V.R."]]),
+    ps("A wheelbarrow is an example of a lever of the", "second class", "first class", "third class", "fourth class",
+      "In a wheelbarrow the load is between the pivot (the wheel) and the effort (the handles), which is a second class lever.", "First class: pivot in the middle. Second: load in the middle. Third: effort in the middle.",
+      [["A pair of scissors is an example of a lever of the", "first class", "second class", "third class", "fourth class", "The pivot lies between the effort and the load, which is a first class lever."]]),
+    ps("The human forearm lifting a weight in the hand is an example of a lever of the", "third class", "first class", "second class", "none of these classes",
+      "The muscle (the effort) acts between the elbow (the pivot) and the weight (the load). That is a third class lever, with an M.A. less than 1.", "A third class lever gives up force to gain speed and range.", null),
+    ps("A screw jack with a smaller pitch has", "a larger velocity ratio", "a smaller velocity ratio", "the same velocity ratio", "no velocity ratio",
+      "For a screw jack V.R. = 2πR ÷ p, so a smaller pitch p gives a larger V.R. It lifts bigger loads with a smaller effort, but needs more turns.", "Pitch is on the bottom of the fraction.", null),
+    ps("A simple machine can", "change the size or direction of a force, but cannot give out more work than it takes in", "give out more work than it takes in", "create energy", "have an efficiency above 100%",
+      "A machine makes work easier, but the work output can never exceed the work input, because energy is conserved.", "A machine trades force for distance. It does not give extra work.", null)
+  ];
 
   window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
   window.JAMB_QUESTIONS["physics"] = Q;
 })();
+     
+                                                                                                                                                 
+  
+
+  
+  
+  
+ 
