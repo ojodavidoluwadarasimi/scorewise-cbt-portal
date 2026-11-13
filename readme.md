@@ -23,7 +23,7 @@
 
 ## About ScoreWise
 
-**ScoreWise** is an interactive Computer-Based Test (CBT) practice platform designed to help students prepare effectively for JAMB UTME and Post UTME examinations.
+**ScoreWise** is an interactive Computer-Based Test (CBT) practice platform designed to help students prepare effectively for JAMB UTME and POST UTME examinations.
 
 It combines structured lessons, challenging examination-style questions, detailed answer explanations, generated question variations and realistic mock examinations in one learning environment.
 
