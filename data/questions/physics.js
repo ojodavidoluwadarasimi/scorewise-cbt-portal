@@ -737,14 +737,257 @@ Q.projectiles = [
       "A machine makes work easier, but the work output can never exceed the work input, because energy is conserved.", "A machine trades force for distance. It does not give extra work.", null)
   ];
 
+  // ======================= BATCH C: PRESSURE, MATTER, TEMPERATURE, LATENT HEAT, VAPOURS, GAS LAWS, HEAT TRANSFER =======================
+  Q.pressure = [
+    { gen: function (R, S) { var F = R.pick([100, 300, 600]), A = R.pick([0.2, 0.5, 2]), P = F / A;
+        return { q: "A force of " + F + " N acts normally on an area of " + A + " m². Find the pressure on the surface.", correct: S.comma(P) + " Pa",
+          wrong: S.distract(S.comma(P) + " Pa", [S.comma(F * A) + " Pa", S.comma(F + A) + " Pa", S.comma(A / F * 1000) + " Pa", S.comma(P * 10) + " Pa"]),
+          explanation: "P = F ÷ A = " + F + " ÷ " + A + " = " + S.comma(P) + " Pa.", steps: ["Use P = F ÷ A.", F + " ÷ " + A + " = " + S.comma(P) + " Pa."], trap: "Pressure is force divided by area. A smaller area gives a larger pressure." }; } },
+    { gen: function (R, S) { var h = R.pick([2, 5, 10, 20]), P = 1000 * 10 * h;
+        return { q: "Find the pressure due to the water at the bottom of a tank " + h + " m deep. (Density of water = 1000 kg/m³, g = 10 m/s²)", correct: S.comma(P) + " Pa",
+          wrong: S.distract(S.comma(P) + " Pa", [S.comma(P / 10) + " Pa", S.comma(P * 10) + " Pa", S.comma(1000 * h) + " Pa", S.comma(P + 100000) + " Pa"]),
+          explanation: "P = ρgh = 1000 × 10 × " + h + " = " + S.comma(P) + " Pa.", steps: ["Use P = ρgh.", "1000 × 10 = 10 000, then × " + h + " = " + S.comma(P) + " Pa."], trap: "This is the pressure of the water only. Atmospheric pressure is not included unless the question asks for the total." }; } },
+    { gen: function (R, S) { var h = R.pick([5, 10, 20]), P = 100000 + 10000 * h;
+        return { q: "A diver is at a depth of " + h + " m in a lake. Find the total pressure on him. (Atmospheric pressure = 1.0 × 10⁵ Pa, density of water = 1000 kg/m³, g = 10 m/s².)", correct: S.comma(P) + " Pa",
+          wrong: S.distract(S.comma(P) + " Pa", [S.comma(10000 * h) + " Pa", S.comma(100000 * h) + " Pa", S.comma(P - 20000) + " Pa", S.comma(P + 100000) + " Pa"]),
+          explanation: "Pressure due to water = ρgh = 1000 × 10 × " + h + " = " + S.comma(10000 * h) + " Pa. Total = atmospheric + water = 100 000 + " + S.comma(10000 * h) + " = " + S.comma(P) + " Pa.", steps: ["Water pressure = ρgh = " + S.comma(10000 * h) + " Pa.", "Add atmospheric pressure of 100 000 Pa.", "Total = " + S.comma(P) + " Pa."], trap: "A diver feels the air above the lake as well as the water." }; } },
+    { gen: function (R, S) { var a = R.pick([2, 5, 10]), k = R.pick([10, 20, 40]), F = R.pick([20, 50, 100]), L = F * k;
+        return { q: "In a hydraulic press the small piston has an area of " + a + " cm² and the large piston has an area of " + a * k + " cm². A force of " + F + " N is applied to the small piston. Find the force exerted by the large piston.", correct: S.comma(L) + " N",
+          wrong: S.distract(S.comma(L) + " N", [S.comma(F / k) + " N", S.comma(F + k) + " N", S.comma(F * a) + " N", S.comma(L * 10) + " N"]),
+          explanation: "The pressure is the same: F₂ = F₁ × A₂ ÷ A₁ = " + F + " × " + a * k + " ÷ " + a + " = " + F + " × " + k + " = " + S.comma(L) + " N.", steps: ["The pressure is transmitted equally.", "Area ratio = " + a * k + " ÷ " + a + " = " + k + ".", "F₂ = " + F + " × " + k + " = " + S.comma(L) + " N."], trap: "The larger piston gets the larger force, in proportion to its area." }; } },
+    { gen: function (R, S) { var V = R.pick([0.001, 0.002, 0.005]), U = 1000 * V * 10;
+        return { q: "A block of volume " + V + " m³ is completely submerged in water. Find the upthrust on it. (Density of water = 1000 kg/m³, g = 10 m/s².)", correct: N(U) + " N",
+          wrong: S.distract(N(U) + " N", [N(U * 10) + " N", N(U / 10) + " N", N(1000 * V) + " N", N(U * 2) + " N"]),
+          explanation: "The upthrust equals the weight of water displaced: ρVg = 1000 × " + V + " × 10 = " + N(U) + " N.", steps: ["The volume of water displaced = " + V + " m³.", "Its mass = 1000 × " + V + " = " + N(1000 * V) + " kg.", "Weight = " + N(1000 * V) + " × 10 = " + N(U) + " N."], trap: "Convert the mass to weight by multiplying by g." }; } },
+    { gen: function (R, S) { var t = R.pick([[20, 5], [30, 8], [50, 12], [40, 10]]), W = t[0], U = t[1], A = W - U;
+        return { q: "A stone weighs " + W + " N in air and is then lowered into water, where the upthrust on it is " + U + " N. Find its apparent weight in the water.", correct: A + " N",
+          wrong: S.distract(A + " N", [(W + U) + " N", U + " N", W + " N", N(W * U) + " N"]),
+          explanation: "Apparent weight = true weight − upthrust = " + W + " − " + U + " = " + A + " N.", steps: ["The upthrust acts upward and reduces the pull on the string.", W + " − " + U + " = " + A + " N."], trap: "The apparent weight is smaller in the liquid, not larger." }; } },
+    { gen: function (R, S) { var t = R.pick([[60, 40, 3], [90, 60, 3], [100, 75, 4], [48, 32, 3]]), m = t[0], w = t[1], d = t[2];
+        return { q: "A solid has a mass of " + m + " g in air and an apparent mass of " + w + " g when fully immersed in water. Find its relative density.", correct: String(d),
+          wrong: S.distract(String(d), [N(m / w), N(w / m), N(m - w), N(m * w / 100)]),
+          explanation: "Relative density = mass in air ÷ loss in mass in water = " + m + " ÷ (" + m + " − " + w + ") = " + m + " ÷ " + (m - w) + " = " + d + ".", steps: ["Loss in mass in water = " + m + " − " + w + " = " + (m - w) + " g.", "R.D. = " + m + " ÷ " + (m - w) + " = " + d + "."], trap: "Divide by the loss in mass, not by the mass in water." }; } },
+    { gen: function (R, S) { var d = R.pick([500, 600, 800, 900]), p = d / 10;
+        return { q: "A block of wood of density " + d + " kg/m³ floats in water of density 1000 kg/m³. What percentage of its volume is below the surface?", correct: p + "%",
+          wrong: S.distract(p + "%", [(100 - p) + "%", N(1000 / d) + "%", d + "%", N(p / 2) + "%"]),
+          explanation: "Fraction submerged = density of block ÷ density of water = " + d + " ÷ 1000 = " + d / 1000 + ", which is " + p + "%.", steps: ["The block displaces its own weight of water.", "Fraction submerged = " + d + " ÷ 1000 = " + d / 1000 + ".", "As a percentage: " + p + "%."], trap: "A denser block sinks deeper. The fraction above the surface is the remainder." }; } },
+    ps("A floating body displaces a weight of liquid that is", "equal to its own weight", "greater than its own weight", "less than its own weight", "equal to its volume",
+      "By the law of flotation, a floating body displaces a weight of fluid equal to its own weight, so the upthrust balances the weight.", "A body that sinks displaces only its own volume, and the weight of that fluid is less than its own weight.", null),
+    ps("The height of mercury in a simple barometer is 760 mm. If the tube is tilted, the vertical height of the mercury column", "remains 760 mm", "increases above 760 mm", "decreases below 760 mm", "becomes zero",
+      "The vertical height depends on atmospheric pressure only. Tilting the tube makes the column longer along the tube but the vertical height stays the same.", "Neither the width of the tube nor its tilt changes the vertical height.",
+      [["Which of these does NOT change the vertical height of mercury in a barometer?", "Using a tube of larger width", "Taking the barometer up a mountain", "A change in atmospheric pressure", "Using water instead of mercury", "The vertical height depends on pressure and liquid density, not on the width of the tube."]]),
+    ps("Pascal’s principle states that pressure applied to an enclosed liquid is", "transmitted equally to every part of the liquid", "transmitted only in the direction of the force", "reduced as it spreads", "greatest at the surface",
+      "Pressure applied to an enclosed fluid is passed on equally and without loss to every part of the fluid and the walls of the container.", "This is the basis of the hydraulic jack and car brakes.", null),
+    ps("The atmospheric pressure at the top of a mountain is lower than at its foot because", "there is less air above the mountain top", "the air is hotter on the mountain top", "the mountain attracts the air", "gravity is greater at the foot",
+      "Pressure is due to the weight of the air above. Higher up there is less air above, so the pressure is lower. This is why a barometer can be used as an altimeter.", "Pressure falls with height.", null)
+  ];
+
+    Q.matter = [
+    ps("The random zigzag movement of smoke particles in air, seen under a microscope, is evidence that", "air molecules are in constant random motion", "smoke particles have a large charge", "the air is a solid", "smoke particles attract each other",
+      "Brownian motion is caused by uneven bombardment of the smoke particles by fast moving air molecules, which shows the molecules are in constant random motion.", "Brownian motion is not caused by air currents or by the smoke particles themselves moving on their own.",
+      [["Brownian motion provides evidence for", "the continuous random movement of molecules", "the existence of atoms with charge", "the expansion of gases", "the elasticity of solids", "The visible particles are knocked about by invisible molecules that move randomly."]]),
+    ps("Diffusion occurs most rapidly in", "gases", "liquids", "solids", "all states equally",
+      "The molecules of a gas are far apart and move fastest, so gases mix quickest. Liquids are slower and solids slowest.", "Think of how quickly the smell of cooking spreads compared with a dye spreading in water.", null),
+    ps("Surface tension in a liquid is caused by", "cohesive forces between the molecules", "adhesive forces between the liquid and air", "gravity acting on the surface", "the pressure of the atmosphere",
+      "A molecule at the surface is pulled inward by the molecules below it. The cohesive forces make the surface behave like a stretched skin.", "Cohesion is between molecules of the same kind. Adhesion is between different substances.", null),
+    ps("Adding detergent to water", "reduces its surface tension", "increases its surface tension", "has no effect on surface tension", "makes water denser",
+      "Detergents lower the surface tension of water, which helps it to spread and wet fabrics. Heating a liquid also lowers its surface tension.", "A needle that floats on clean water sinks when a drop of soap is added.", null),
+    ps("In a narrow glass tube, water rises while mercury is depressed. This is because", "water wets glass, adhesion exceeding cohesion, while mercury does not", "mercury is denser than water", "water has a higher boiling point", "mercury has a lower surface tension",
+      "For water the adhesion to glass is greater than the cohesion in water. For mercury the cohesion is greater than the adhesion to glass.", "Capillary rise depends on adhesion, cohesion and the angle of contact.",
+      [["Capillary rise of a liquid in a narrow tube is greatest when the", "tube is narrow and the liquid wets the tube", "tube is wide and the liquid wets the tube", "liquid does not wet the tube", "liquid is very dense and the tube is wide", "The rise is greater for a narrower tube, and only liquids that wet the tube rise."]]),
+    ps("The angle of contact between pure water and clean glass is", "less than 90°", "greater than 90°", "exactly 90°", "exactly 180°",
+      "Water wets glass, so its surface curves up the wall at an acute angle. For mercury and glass the angle is greater than 90°.", "A small angle of contact means the liquid spreads easily and wets the surface.", null),
+    ps("Rain drops and dew drops are nearly spherical because", "surface tension makes the surface area as small as possible", "gravity pulls them into spheres", "air pressure squeezes them", "their density is uniform",
+      "A sphere has the smallest surface area for a given volume. Surface tension pulls the surface into the smallest area, which is a sphere.", "The tension in the surface is the cause. Gravity makes large drops flatten.", null),
+    ps("Which of the following is NOT an assumption of the kinetic theory of gases?", "The molecules attract one another strongly at all times", "The molecules are in constant random motion", "The collisions between the molecules are perfectly elastic", "The size of a molecule is very small compared with the distance between molecules",
+      "In an ideal gas the molecules exert no forces on each other except when they collide. A strong attraction at all times is not an assumption.", "Look for the option that contradicts the model of an ideal gas.", null),
+    ps("According to kinetic theory, the pressure of a gas on the walls of its container is due to", "the continual collisions of the molecules with the walls", "the weight of the gas", "the attraction between the molecules", "the heat of the gas",
+      "Each collision gives the wall a small push. Billions of collisions per second together give a steady force per unit area, which is the pressure.", "More collisions or harder collisions mean a higher pressure.", null),
+    ps("When a liquid is heated, its surface tension", "decreases", "increases", "stays the same", "doubles for each 10 °C rise",
+      "The cohesive forces weaken as the molecules move faster, so the surface tension falls as temperature rises.", "Hot water spreads and cleans better than cold water for this reason.", null),
+    { gen: function (R, S) { var g = R.pick([0.025, 0.07, 0.072]), L = R.pick([0.02, 0.05, 0.1]), F = g * L;
+        return { q: "A liquid has a surface tension of " + g + " N/m. Find the force acting along a line " + L + " m long on its surface.", correct: N(F, 4) + " N",
+          wrong: S.distract(N(F, 4) + " N", [N(g / L, 4) + " N", N(F * 10, 4) + " N", N(F / 10, 4) + " N", N(g + L, 4) + " N"]),
+          explanation: "F = γL = " + g + " × " + L + " = " + N(F, 4) + " N.", steps: ["Surface tension is force per unit length, so F = γL.", g + " × " + L + " = " + N(F, 4) + " N."], trap: "Multiply the surface tension by the length. Do not divide." }; } }
+  ];
+  
+
+  Q.temperature = [
+    { gen: function (R, S) { var c = R.pick([27, 127, 227, 0]), K = c + 273;
+        return { q: "Express a temperature of " + c + " °C on the Kelvin scale.", correct: K + " K",
+          wrong: S.distract(K + " K", [N(c - 273) + " K", (c + 100) + " K", N(c * 9 / 5 + 32) + " K", (K + 100) + " K"]),
+          explanation: "T = θ + 273 = " + c + " + 273 = " + K + " K.", steps: ["Add 273 to the Celsius temperature.", c + " + 273 = " + K + " K."], trap: "Add 273 to go from Celsius to Kelvin. Subtract to go back." }; } },
+    { gen: function (R, S) { var c = R.pick([0, 20, 25, 40, 100]), F = c * 9 / 5 + 32;
+        return { q: "Convert " + c + " °C to degrees Fahrenheit.", correct: F + " °F",
+          wrong: S.distract(F + " °F", [N(c * 9 / 5) + " °F", N(c + 32) + " °F", N((c - 32) * 5 / 9) + " °F", N(c * 5 / 9 + 32) + " °F"]),
+          explanation: "F = (9/5) × C + 32 = (9/5) × " + c + " + 32 = " + F + " °F.", steps: ["Multiply by 9/5: " + c * 9 / 5 + ".", "Add 32: " + F + " °F."], trap: "Multiply first, then add 32. Do not add 32 before multiplying." }; } },
+    { gen: function (R, S) { var t = R.pick([[2, 22, 12], [4, 24, 10], [5, 25, 15], [3, 23, 7]]), l0 = t[0], l1 = t[1], l = t[2], th = (l - l0) / (l1 - l0) * 100;
+        return { q: "The length of the mercury thread in a thermometer is " + l0 + " cm at the ice point and " + l1 + " cm at the steam point. Find the temperature when the length is " + l + " cm.", correct: N(th) + " °C",
+          wrong: S.distract(N(th) + " °C", [N(l / l1 * 100) + " °C", N((l - l0) / l1 * 100) + " °C", N(l * 5) + " °C", N(100 - th) + " °C"]),
+          explanation: "θ = (l − l₀) ÷ (l₁₀₀ − l₀) × 100 = (" + l + " − " + l0 + ") ÷ (" + l1 + " − " + l0 + ") × 100 = " + (l - l0) + " ÷ " + (l1 - l0) + " × 100 = " + N(th) + " °C.", steps: ["Rise above the ice point = " + l + " − " + l0 + " = " + (l - l0) + " cm.", "Fundamental interval = " + l1 + " − " + l0 + " = " + (l1 - l0) + " cm.", "θ = " + (l - l0) + " ÷ " + (l1 - l0) + " × 100 = " + N(th) + " °C."], trap: "Measure the length from the ice point, not from zero." }; } },
+    { gen: function (R, S) { var a = R.pick([1.0e-5, 1.2e-5, 2.0e-5]), L = R.pick([10, 20, 50]), d = R.pick([20, 40, 50]), dL = a * L * d;
+        return { q: "A metal rod of length " + L + " m has a linear expansivity of " + sci(S, a) + " per kelvin. Find its increase in length when its temperature rises by " + d + " K.", correct: N(Math.round(dL * 1e5) / 1e5, 4) + " m",
+          wrong: S.distract(N(Math.round(dL * 1e5) / 1e5, 4) + " m", [N(dL * 10, 4) + " m", N(dL / 10, 4) + " m", N(dL * 2, 4) + " m", N(dL * 100, 4) + " m"]),
+          explanation: "ΔL = αLΔθ = " + sci(S, a) + " × " + L + " × " + d + " = " + N(Math.round(dL * 1e5) / 1e5, 4) + " m.", steps: ["Use ΔL = αLΔθ.", sci(S, a) + " × " + L + " = " + sci(S, a * L) + ".", "Multiply by " + d + ": " + N(Math.round(dL * 1e5) / 1e5, 4) + " m."], trap: "Watch the power of ten when multiplying." }; } },
+    { gen: function (R, S) { var a = R.pick([1.0e-5, 1.2e-5, 1.5e-5, 2.0e-5]), V = 3 * a;
+        return { q: "The linear expansivity of a metal is " + sci(S, a) + " per kelvin. What is its approximate volume expansivity?", correct: sci(S, V, "per kelvin"),
+          wrong: S.distract(sci(S, V, "per kelvin"), [sci(S, 2 * a, "per kelvin"), sci(S, a, "per kelvin"), sci(S, a / 3, "per kelvin"), sci(S, 9 * a, "per kelvin")]),
+          explanation: "Volume expansivity ≈ 3 × linear expansivity = 3 × " + sci(S, a) + " = " + sci(S, V) + " per kelvin.", steps: ["Volume expansivity = 3α.", "3 × " + sci(S, a) + " = " + sci(S, V) + "."], trap: "Area expansivity is about 2α and volume expansivity is about 3α." }; } },
+    ps("Water has its greatest density at", "4 °C", "0 °C", "100 °C", "−4 °C",
+      "Water contracts when cooled to 4 °C and expands when cooled further, so its density is greatest at 4 °C.", "This anomalous behaviour keeps the bottom of a frozen lake at 4 °C.",
+      [["The anomalous expansion of water means that between 0 °C and 4 °C, water", "contracts when heated", "expands when heated", "does not change in volume", "turns to steam", "In this range the volume decreases as the temperature rises."]]),
+    ps("A bimetallic strip bends when heated because", "the two metals expand by different amounts", "the two metals have the same expansivity", "the strip loses heat", "one metal melts",
+      "The metal with the larger expansivity lengthens more, so the strip curves with that metal on the outside of the bend.", "The strip bends towards the metal with the smaller expansivity.", null),
+    ps("Gaps are left between the sections of a railway line in order to", "allow for expansion in hot weather", "allow for contraction in cold weather only", "reduce friction", "reduce noise",
+      "The rails expand when hot. Without gaps they would buckle.", "Expansion in the hot season is the problem that gaps are designed for.", null),
+    ps("A liquid is heated in a glass vessel. The real expansivity of the liquid is", "the apparent expansivity plus the expansivity of the vessel", "the apparent expansivity minus the expansivity of the vessel", "equal to the apparent expansivity", "twice the expansivity of the vessel",
+      "The vessel expands too, so the observed rise only shows the apparent expansion. The real expansion is the sum of the two.", "Real is always larger than apparent.", null),
+    ps("The property of a thermometer that is used to measure temperature, such as the length of a mercury thread, is called its", "thermometric property", "calibration", "fundamental interval", "sensitivity",
+      "A thermometric property is a physical property that changes steadily with temperature.", "Calibration is the marking of the scale, not the property itself.", null),
+    ps("A clinical thermometer has a narrow constriction in its tube so that", "the mercury stays in place after the thermometer is removed from the body", "the mercury expands faster", "it can read very high temperatures", "the glass does not break",
+      "The constriction breaks the mercury thread when it cools, so the reading stays until the thermometer is shaken.", "A laboratory thermometer has no constriction.", null),
+    ps("The lowest temperature possible, absolute zero, is", "−273 °C", "0 °C", "−100 °C", "273 °C",
+      "Absolute zero is 0 K, which is −273 °C. It is the point where gas pressure and volume would fall to zero if the gas stayed ideal.", "No real body can be cooled to exactly absolute zero.", null)
+  ];
+                
+ Q.latent = [
+    { gen: function (R, S) { var mat = R.pick([["copper", 400], ["aluminium", 900], ["water", 4200], ["iron", 450]]), m = R.pick([0.5, 2, 5]), t1 = R.pick([20, 30]), d = R.pick([30, 50]), c = mat[1], Qh = m * c * d;
+        return { q: "A " + m + " kg block of " + mat[0] + " is heated from " + t1 + " °C to " + (t1 + d) + " °C. The specific heat capacity of " + mat[0] + " is " + c + " J/(kg K). How much heat does it absorb?", correct: S.comma(Qh) + " J",
+          wrong: S.distract(S.comma(Qh) + " J", [S.comma(m * c) + " J", S.comma(c * (t1 + d)) + " J", S.comma(Qh / 10) + " J", S.comma(Qh * 10) + " J", S.comma(m * (t1 + d)) + " J"]),
+          explanation: "Q = mcΔθ = " + m + " × " + c + " × " + d + " = " + S.comma(Qh) + " J.", steps: ["The rise in temperature is " + (t1 + d) + " − " + t1 + " = " + d + " K.", "Q = mcΔθ = " + m + " × " + c + " × " + d + " = " + S.comma(Qh) + " J."], trap: "Use the temperature change, not the final temperature." }; } },
+    { gen: function (R, S) { var t = R.pick([[200, 80, 300, 20], [100, 90, 400, 10], [300, 60, 200, 10], [500, 70, 500, 30]]), m1 = t[0], a = t[1], m2 = t[2], b = t[3], th = (m1 * a + m2 * b) / (m1 + m2);
+        return { q: "A mass of " + m1 + " g of water at " + a + " °C is mixed with " + m2 + " g of water at " + b + " °C. Ignoring heat losses, find the final temperature of the mixture.", correct: N(th) + " °C",
+          wrong: S.distract(N(th) + " °C", [N((a + b) / 2) + " °C", N(a - b) + " °C", N(a + b) + " °C", N(th + 10) + " °C"]),
+          explanation: "Heat lost = heat gained: " + m1 + "(" + a + " − θ) = " + m2 + "(θ − " + b + "). So θ = (" + m1 + " × " + a + " + " + m2 + " × " + b + ") ÷ " + (m1 + m2) + " = " + N(th) + " °C.", steps: ["Heat lost by the hot water = heat gained by the cold water.", "Specific heat capacity cancels because both are water.", "θ = " + (m1 * a + m2 * b) + " ÷ " + (m1 + m2) + " = " + N(th) + " °C."], trap: "The mixture temperature lies nearer the one with more water, not exactly halfway unless the masses are equal." }; } },
+    { gen: function (R, S) { var t = R.pick([[1000, 210, 1], [2000, 210, 2], [500, 420, 1], [1000, 84, 0.5]]), P = t[0], tt = t[1], m = t[2], d = P * tt / (m * 4200);
+        return { q: "An electric heater of power " + S.comma(P) + " W is used for " + tt + " s to heat " + m + " kg of water. Ignoring losses, find the rise in temperature. (c = 4200 J/(kg K))", correct: N(d) + " K",
+          wrong: S.distract(N(d) + " K", [N(d * 10) + " K", N(d / 10) + " K", N(d * 2) + " K", N(P * tt / 4200) + " K"]),
+          explanation: "Heat supplied = Pt = " + S.comma(P) + " × " + tt + " = " + S.comma(P * tt) + " J. This equals mcΔθ, so Δθ = " + S.comma(P * tt) + " ÷ (" + m + " × 4200) = " + N(d) + " K.", steps: ["Energy from heater = P × t = " + S.comma(P * tt) + " J.", "mc = " + m + " × 4200 = " + S.comma(m * 4200) + " J/K.", "Δθ = " + S.comma(P * tt) + " ÷ " + S.comma(m * 4200) + " = " + N(d) + " K."], trap: "Do not forget to divide by the mass as well as by c." }; } },
+    { gen: function (R, S) { var m = R.pick([0.2, 0.5, 2]), L = 336000, Qh = m * L;
+        return { q: "Find the heat needed to melt " + m + " kg of ice at 0 °C. (Specific latent heat of fusion of ice = 3.36 × 10⁵ J/kg)", correct: S.comma(Qh) + " J",
+          wrong: S.distract(S.comma(Qh) + " J", [S.comma(Qh / 10) + " J", S.comma(Qh * 10) + " J", S.comma(L / m) + " J", S.comma(m * 4200 * 80) + " J"]),
+          explanation: "Q = mL = " + m + " × 336 000 = " + S.comma(Qh) + " J. The temperature stays at 0 °C while it melts.", steps: ["There is no change of temperature, so use Q = mL.", m + " × 336 000 = " + S.comma(Qh) + " J."], trap: "Do not use mcΔθ when the temperature does not change." }; } },
+    { gen: function (R, S) { var m = R.pick([0.05, 0.1, 0.5]), L = 2260000, Qh = m * L;
+        return { q: "How much heat is needed to change " + m + " kg of water at 100 °C into steam at 100 °C? (Specific latent heat of vaporisation = 2.26 × 10⁶ J/kg)", correct: S.comma(Qh) + " J",
+          wrong: S.distract(S.comma(Qh) + " J", [S.comma(Qh / 10) + " J", S.comma(Qh * 10) + " J", S.comma(m * 4200 * 100) + " J", S.comma(L / m) + " J"]),
+          explanation: "Q = mL = " + m + " × 2 260 000 = " + S.comma(Qh) + " J.", steps: ["The state changes at constant temperature, so Q = mL.", m + " × 2 260 000 = " + S.comma(Qh) + " J."], trap: "The latent heat of vaporisation is much larger than that of fusion." }; } },
+    { gen: function (R, S) { var m = R.pick([0.1, 0.2, 0.5]), d = R.pick([10, 20]), Qh = m * (336000 + 4200 * d);
+        return { q: "Ice at 0 °C of mass " + m + " kg is changed to water at " + d + " °C. Find the total heat needed. (Latent heat of fusion = 3.36 × 10⁵ J/kg, c of water = 4200 J/(kg K))", correct: S.comma(Qh) + " J",
+          wrong: S.distract(S.comma(Qh) + " J", [S.comma(m * 336000) + " J", S.comma(m * 4200 * d) + " J", S.comma(Qh * 2) + " J", S.comma(m * 336000 * d) + " J"]),
+          explanation: "First melt the ice: mL = " + m + " × 336 000 = " + S.comma(m * 336000) + " J. Then warm the water: mcΔθ = " + m + " × 4200 × " + d + " = " + S.comma(m * 4200 * d) + " J. The total is " + S.comma(Qh) + " J.", steps: ["Melting: mL = " + S.comma(m * 336000) + " J.", "Warming: mcΔθ = " + S.comma(m * 4200 * d) + " J.", "Add them: " + S.comma(Qh) + " J."], trap: "There are two stages, so both amounts of heat must be added." }; } },
+    { gen: function (R, S) { var m = R.pick([0.5, 2, 3]), c = R.pick([400, 900, 450]), C = m * c;
+        return { q: "A body has a mass of " + m + " kg and a specific heat capacity of " + c + " J/(kg K). What is its heat capacity?", correct: S.comma(C) + " J/K",
+          wrong: S.distract(S.comma(C) + " J/K", [S.comma(c / m) + " J/K", S.comma(m + c) + " J/K", S.comma(C * 10) + " J/K", S.comma(c) + " J/K"]),
+          explanation: "Heat capacity C = mc = " + m + " × " + c + " = " + S.comma(C) + " J/K.", steps: ["C = m × c.", m + " × " + c + " = " + S.comma(C) + " J/K."], trap: "Heat capacity is for the whole body. Specific heat capacity is per kilogram." }; } },
+    ps("A pressure cooker cooks food faster because", "the higher pressure raises the boiling point of the water", "the higher pressure lowers the boiling point of water", "it uses less water", "the steam is cooler",
+      "At a higher pressure the water boils at a temperature above 100 °C, so the food is cooked at a higher temperature.", "Boiling point rises with the external pressure.",
+      [["Water boils at a lower temperature at the top of a mountain because", "the atmospheric pressure is lower", "the atmospheric pressure is higher", "the water is cooler", "the air is thinner and so colder", "Boiling occurs when the vapour pressure equals the external pressure, which is lower on the mountain."]]),
+    ps("When salt is dissolved in water, the boiling point of the water", "is raised", "is lowered", "stays the same", "becomes 0 °C",
+      "Dissolved substances raise the boiling point and lower the freezing point of a liquid.", "Salt is spread on icy roads because it lowers the freezing point of water.", null),
+    ps("Increasing the pressure on ice", "lowers its melting point", "raises its melting point", "does not change its melting point", "turns it into steam",
+      "Ice is unusual because it expands on freezing, so more pressure favours the liquid state and the melting point falls. This allows ice skates to glide.", "For most substances, higher pressure raises the melting point.", null),
+    ps("The cooling curve of liquid wax shows a horizontal section while the wax solidifies. This is because", "latent heat is given out as the wax changes state", "the wax stops losing heat", "the temperature of the room rises", "the wax has a very high specific heat capacity",
+      "During solidifying the wax still loses heat, but this heat is the latent heat, so the temperature remains constant until the change of state is complete.", "A flat part on a heating or cooling curve is a change of state.", null),
+    ps("Evaporation differs from boiling in that evaporation", "takes place at any temperature and only at the surface", "takes place only at the boiling point", "takes place throughout the liquid", "does not cause any cooling",
+      "Evaporation happens at all temperatures at the surface and cools the liquid. Boiling occurs at the boiling point and throughout the liquid.", "Evaporation causes cooling because the fastest molecules escape.", null)
+  ];
+
+  Q.vapours = [
+    ps("A liquid boils when its saturated vapour pressure", "equals the external pressure", "is zero", "is half the external pressure", "is greater than the temperature",
+      "Bubbles of vapour can form and grow inside a liquid only when their pressure equals the pressure outside, so boiling happens when S.V.P. equals the external pressure.", "That is why the boiling point changes with altitude.",
+      [["At the boiling point of a liquid, its saturated vapour pressure is", "equal to the atmospheric pressure", "zero", "double the atmospheric pressure", "always 760 mm of mercury", "The S.V.P. equals the external pressure, which is the atmospheric pressure for an open container."]]),
+    ps("A saturated vapour is one that", "is in dynamic balance with its own liquid at that temperature", "has no molecules left", "cannot be compressed", "obeys Boyle’s law",
+      "In a saturated vapour as many molecules return to the liquid as leave it. It cannot hold any more vapour at that temperature.", "An unsaturated vapour can still take in more molecules.", null),
+    { gen: function (R, S) { var t = R.pick([[1.2, 2.4, 50], [1.5, 3, 50], [1.8, 2.4, 75], [0.9, 3.6, 25], [2, 2.5, 80]]), a = t[0], b = t[1], rh = t[2];
+        return { q: "The saturated vapour pressure at the dew point of the air is " + a + " kPa, and the saturated vapour pressure at the temperature of the air is " + b + " kPa. Find the relative humidity.", correct: rh + "%",
+          wrong: S.distract(rh + "%", [N(b / a * 100) + "%", N(a * b) + "%", N(100 - rh) + "%", N(a + b) + "%"]),
+          explanation: "Relative humidity = (S.V.P. at dew point ÷ S.V.P. at air temperature) × 100 = (" + a + " ÷ " + b + ") × 100 = " + rh + "%.", steps: ["Divide the S.V.P. at the dew point by the S.V.P. at the air temperature.", a + " ÷ " + b + " = " + N(a / b) + ".", "As a percentage: " + rh + "%."], trap: "Relative humidity cannot exceed 100%. Put the smaller pressure on top." }; } },
+    ps("The dew point of air is the temperature at which", "the air becomes saturated with water vapour when cooled", "water boils", "water freezes", "the air is driest",
+      "If air is cooled until the water vapour in it is just enough to saturate it, dew begins to form. That temperature is the dew point.", "Dew forms on cool surfaces when the surface temperature falls to the dew point.", null),
+    ps("In a wet and dry bulb hygrometer, the difference between the two readings is large when the air is", "dry", "saturated with water vapour", "very humid", "at 0 °C",
+      "In dry air evaporation from the wet bulb is rapid, so it cools more and the difference is large. In saturated air the readings are equal.", "Zero difference means 100% relative humidity.", null),
+    ps("A sealed vessel contains a liquid and its saturated vapour at constant temperature. If the volume is reduced, the pressure of the vapour", "stays constant, and some vapour condenses", "increases, as in Boyle’s law", "decreases", "becomes zero",
+      "The S.V.P. depends only on temperature. When the volume is reduced, some vapour condenses to keep the pressure at the saturated value.", "Boyle’s law does not apply to a saturated vapour.", null),
+    ps("The saturated vapour pressure of a liquid", "increases rapidly as the temperature rises", "decreases as the temperature rises", "is independent of temperature", "depends on the volume of the container",
+      "More molecules have enough energy to escape as the temperature rises, so the S.V.P. rises quickly.", "It does not depend on the volume available or the amount of liquid.", null),
+    ps("Wet clothes dry faster on a windy day because the wind", "carries away the water vapour near the clothes, so evaporation continues", "heats the clothes", "adds water vapour to the air", "reduces the temperature of the water",
+      "Moving air removes the vapour above the cloth, which keeps the air there unsaturated and allows evaporation to continue quickly.", "Heat, a large surface area and dry air also speed up evaporation.", null),
+    ps("Fog forms when", "moist air near the ground is cooled below its dew point", "dry air is heated", "water boils on the ground", "the pressure of the air is high",
+      "Cooling below the dew point makes the water vapour condense into tiny droplets that hang in the air near the ground.", "A cloud forms in the same way but high above the ground.", null),
+    ps("To measure the saturated vapour pressure of a liquid with a barometer tube, a little of the liquid is introduced into the vacuum above the mercury. The S.V.P. is found from", "the fall in the height of the mercury column", "the rise in the height of the mercury column", "the temperature of the mercury", "the volume of the liquid",
+      "The vapour pushes the mercury down. The fall in the height of the mercury column, in mm of mercury, equals the S.V.P.", "The vapour must be in contact with excess liquid so that it is saturated.", null, "uni")
+  ];
+
+  Q.gaslaws = [
+    { gen: function (R, S) { var V1 = R.pick([200, 400, 600]), P1 = R.pick([100, 150, 200]), k = R.pick([2, 4, 5]), V2 = V1 / k, P2 = P1 * k;
+        return { q: "A fixed mass of gas has a volume of " + V1 + " cm³ at a pressure of " + P1 + " kPa. The temperature stays constant while the volume is reduced to " + V2 + " cm³. Find the new pressure.", correct: P2 + " kPa",
+          wrong: S.distract(P2 + " kPa", [N(P1 / k) + " kPa", (P1 + V1 - V2) + " kPa", N(P1 * V2 / 100) + " kPa", (P2 + 100) + " kPa"]),
+          explanation: "Boyle’s law: P₁V₁ = P₂V₂. P₂ = " + P1 + " × " + V1 + " ÷ " + V2 + " = " + P2 + " kPa.", steps: ["Pressure and volume are inversely proportional.", "The volume is divided by " + k + ", so the pressure is multiplied by " + k + ".", "P₂ = " + P2 + " kPa."], trap: "A smaller volume means a larger pressure at constant temperature." }; } },
+    { gen: function (R, S) { var t = R.pick([[27, 127, 300, 400], [27, 327, 300, 600], [127, 327, 400, 600], [-73, 27, 200, 300]]), V1 = R.pick([300, 600]), T1 = t[2], T2 = t[3], V2 = V1 * T2 / T1;
+        return { q: "A gas has a volume of " + V1 + " cm³ at " + (t[0] < 0 ? M + (-t[0]) : t[0]) + " °C. It is heated at constant pressure to " + t[1] + " °C. Find its new volume.", correct: V2 + " cm³",
+          wrong: S.distract(V2 + " cm³", [N(V1 * t[1] / (t[0] < 0 ? -t[0] : t[0])) + " cm³", N(V1 * T1 / T2) + " cm³", N(V1 + t[1] - t[0]) + " cm³", N(V2 * 2) + " cm³"]),
+          explanation: "Change to kelvin: T₁ = " + T1 + " K and T₂ = " + T2 + " K. Charles’ law: V₂ = V₁T₂ ÷ T₁ = " + V1 + " × " + T2 + " ÷ " + T1 + " = " + V2 + " cm³.", steps: ["T₁ = " + (t[0] < 0 ? M + (-t[0]) : t[0]) + " + 273 = " + T1 + " K.", "T₂ = " + t[1] + " + 273 = " + T2 + " K.", "V₂ = " + V1 + " × " + T2 + " ÷ " + T1 + " = " + V2 + " cm³."], trap: "The temperatures must be in kelvin. Using Celsius values gives a wrong answer." }; } },
+    { gen: function (R, S) { var T1 = R.pick([300, 400]), k = R.pick([1.5, 2]), P1 = R.pick([1, 1.5, 2]), T2 = T1 * k, P2 = P1 * k;
+        return { q: "A gas in a sealed rigid container has a pressure of " + P1 + " × 10⁵ Pa at " + T1 + " K. It is heated to " + T2 + " K. Find the new pressure.", correct: N(P2) + " × 10⁵ Pa",
+          wrong: S.distract(N(P2) + " × 10⁵ Pa", [N(P1 / k) + " × 10⁵ Pa", N(P1 + k) + " × 10⁵ Pa", N(P1 * k * k) + " × 10⁵ Pa", N(P1 * T2 / 100) + " × 10⁵ Pa"]),
+          explanation: "The volume is constant, so the pressure law applies: P₁ ÷ T₁ = P₂ ÷ T₂. P₂ = " + P1 + " × " + T2 + " ÷ " + T1 + " = " + N(P2) + " × 10⁵ Pa.", steps: ["Volume is fixed, so P ∝ T.", "The temperature is multiplied by " + k + ".", "So the pressure becomes " + P1 + " × " + k + " = " + N(P2) + " × 10⁵ Pa."], trap: "Pressure rises when temperature rises at constant volume." }; } },
+    { gen: function (R, S) { var P1 = R.pick([1, 2, 3]), V1 = R.pick([6, 12]), P2 = R.pick([2, 3]), T2 = R.pick([450, 600]), V2 = P1 * V1 * T2 / (P2 * 300);
+        return { q: "A gas has a volume of " + V1 + " litres at a pressure of " + P1 + " atm and a temperature of 300 K. Find its volume at " + P2 + " atm and " + T2 + " K.", correct: N(V2) + " litres",
+          wrong: S.distract(N(V2) + " litres", [N(P1 * V1 * 300 / (P2 * T2)) + " litres", N(V1 * P2 / P1) + " litres", N(V1 * T2 / 300) + " litres", N(V2 * 2) + " litres"]),
+          explanation: "P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂, so V₂ = P₁V₁T₂ ÷ (P₂T₁) = " + P1 + " × " + V1 + " × " + T2 + " ÷ (" + P2 + " × 300) = " + N(V2) + " litres.", steps: ["Write P₁V₁/T₁ = P₂V₂/T₂.", "Rearrange for V₂.", "V₂ = " + N(V2) + " litres."], trap: "Keep the temperatures in kelvin and put each in the correct place in the fraction." }; } },
+    { gen: function (R, S) { var n = R.pick([1, 2, 3]), P = n * 100000;
+        return { q: "Find the pressure of " + n + " mole" + (n > 1 ? "s" : "") + " of an ideal gas at 300 K occupying 0.0249 m³. Take R = 8.3 J/(mol K).", correct: S.comma(P) + " Pa",
+          wrong: S.distract(S.comma(P) + " Pa", [S.comma(P / 10) + " Pa", S.comma(P * 10) + " Pa", S.comma(P / n * (n + 1)) + " Pa", S.comma(P * 0.0249) + " Pa"]),
+          explanation: "PV = nRT, so P = nRT ÷ V = " + n + " × 8.3 × 300 ÷ 0.0249 = " + S.comma(n * 2490) + " ÷ 0.0249 = " + S.comma(P) + " Pa.", steps: ["P = nRT ÷ V.", "nRT = " + n + " × 8.3 × 300 = " + S.comma(n * 2490) + ".", "Divide by 0.0249: " + S.comma(P) + " Pa."], trap: "The volume must be in m³ and the temperature in kelvin." }; } },
+    ps("At absolute zero, the temperature in kelvin is", "0 K", "273 K", "100 K", "−273 K",
+      "Absolute zero is the lowest possible temperature, 0 K or −273 °C. The Kelvin scale has no negative values.", "Do not confuse −273 °C with −273 K.", null),
+    ps("In the gas laws, temperatures must be in kelvin because", "the volume and pressure of a gas are proportional to the kelvin temperature", "the Celsius scale is not accurate", "kelvin is a smaller unit", "gases cannot have a Celsius temperature",
+      "On the Kelvin scale, zero corresponds to zero pressure and volume for an ideal gas. A ratio of Celsius temperatures does not give the right ratio of volumes or pressures.", "Always add 273 to a Celsius temperature before using Charles’ law or the pressure law.", null),
+    ps("A real gas most nearly behaves like an ideal gas at", "low pressure and high temperature", "high pressure and low temperature", "high pressure and high temperature", "low pressure and low temperature",
+      "At low pressure the molecules are far apart and take up little of the space, and at high temperature they move so fast that attractions are unimportant.", "Real gases deviate from the ideal behaviour near their liquefying point.", null),
+    ps("According to the kinetic theory, when a gas at constant volume is heated, its pressure rises because the molecules", "strike the walls harder and more often", "become larger", "attract each other more", "move more slowly",
+      "A higher temperature means a higher average speed, so the molecules hit the walls with more force and more often.", "The volume has not changed, so there is no extra room to spread into.", null),
+    ps("A graph of the pressure P of a fixed mass of gas against 1/V at constant temperature is", "a straight line through the origin", "a curve that bends upward", "a horizontal line", "a straight line that does not pass through the origin",
+      "Boyle’s law gives PV = constant, so P = constant × (1/V). A graph of P against 1/V is a straight line through the origin.", "A graph of P against V is a curve called a hyperbola.", null),
+    ps("In the Van der Waals equation (P + a/V²)(V − b) = RT, the term b corrects for", "the volume occupied by the molecules themselves", "the attraction between the molecules", "the temperature of the gas", "the speed of the molecules",
+      "Real molecules take up some space, so the free volume is V − b. The term a/V² corrects for the attractive forces.", "Remember a for attraction and b for the body volume.", null, "uni")
+  ]; 
+
+  Q.transfer = [
+    { gen: function (R, S) { var t = R.pick([[400, 0.01, 2, 100], [400, 0.02, 4, 100], [50, 0.01, 0.5, 50], [200, 0.05, 1, 80]]), k = t[0], A = t[1], L = t[2], d = t[3], P = k * A * d / L;
+        return { q: "A metal bar of cross sectional area " + A + " m² and length " + L + " m has its ends kept " + d + " K apart. The thermal conductivity of the metal is " + k + " W/(m K). Find the rate of heat flow along the bar.", correct: N(P) + " W",
+          wrong: S.distract(N(P) + " W", [N(k * A * L / d) + " W", N(k * d / L) + " W", N(P * L) + " W", N(P / A) + " W"]),
+          explanation: "Q/t = kAΔθ ÷ L = " + k + " × " + A + " × " + d + " ÷ " + L + " = " + N(P) + " W.", steps: ["Use Q/t = kAΔθ ÷ L.", "k × A × Δθ = " + N(k * A * d) + ".", "Divide by L = " + L + ": " + N(P) + " W."], trap: "The length is in the denominator. A longer bar conducts less heat." }; } },
+    { gen: function (R, S) { var d = R.pick([40, 60, 100]), L = R.pick([0.2, 0.5, 2]), g = d / L;
+        return { q: "The two ends of a rod " + L + " m long are at temperatures that differ by " + d + " K. Find the temperature gradient along the rod.", correct: N(g) + " K/m",
+          wrong: S.distract(N(g) + " K/m", [N(d * L) + " K/m", N(L / d) + " K/m", N(d + L) + " K/m", N(g * L) + " K/m"]),
+          explanation: "Temperature gradient = temperature difference ÷ length = " + d + " ÷ " + L + " = " + N(g) + " K/m.", steps: ["Gradient = Δθ ÷ L.", d + " ÷ " + L + " = " + N(g) + " K/m."], trap: "A gradient is a change per unit length, so divide." }; } },
+    { gen: function (R, S) { var t = R.pick([[100, 0.5, 0.01, 50, 100], [200, 1, 0.02, 50, 200], [60, 0.3, 0.01, 30, 60]]), P = t[0], L = t[1], A = t[2], d = t[3], k = P * L / (A * d);
+        return { q: "A rod of cross sectional area " + A + " m² and length " + L + " m conducts heat at a rate of " + P + " W when the temperature difference between its ends is " + d + " K. Find the thermal conductivity of the material.", correct: N(k) + " W/(m K)",
+          wrong: S.distract(N(k) + " W/(m K)", [N(P * A * d / L) + " W/(m K)", N(P * A / (L * d)) + " W/(m K)", N(k * L) + " W/(m K)", N(k / 10) + " W/(m K)"]),
+          explanation: "k = (Q/t) × L ÷ (A × Δθ) = " + P + " × " + L + " ÷ (" + A + " × " + d + ") = " + N(k) + " W/(m K).", steps: ["Rearrange Q/t = kAΔθ/L for k.", "k = P L ÷ (A Δθ).", "k = " + N(P * L) + " ÷ " + N(A * d) + " = " + N(k) + "."], trap: "Make sure the length is on the top line and the area on the bottom line." }; } },
+    ps("The vacuum between the double walls of a thermos flask mainly prevents heat transfer by", "conduction and convection", "radiation only", "evaporation", "diffusion",
+      "A vacuum has no particles, so no heat can be carried by conduction or convection across it. Silvering deals with radiation.", "Radiation is the only way of heat transfer that can cross a vacuum.",
+      [["The inside walls of a thermos flask are silvered in order to reduce heat loss by", "radiation", "conduction", "convection", "evaporation", "A shiny surface is a poor emitter and a good reflector of radiation."]]),
+    ps("During the day, a sea breeze blows from the sea towards the land because", "the land heats up faster than the sea, so the air above it rises", "the sea is hotter than the land", "the land is cooler than the sea", "the wind comes from the moon",
+      "Warm air rises over the land and cooler air from the sea moves in to replace it. At night the direction reverses to give the land breeze.", "Name winds by where they come from: a sea breeze comes from the sea.", null),
+    ps("Which of the following surfaces is the best emitter of radiation?", "A dull black surface", "A shiny silver surface", "A white polished surface", "A smooth mirror",
+      "Dull black surfaces are both the best absorbers and the best emitters of radiation. Shiny surfaces are the worst.", "Good absorbers are also good emitters.", null),
+    ps("Metals are good conductors of heat mainly because they contain", "free electrons that carry energy quickly", "closely packed atoms only", "a high density", "large molecules",
+      "Free electrons move through the metal and pass on energy rapidly, in addition to vibrations of the atoms.", "Poor conductors such as wood have no free electrons.", null),
+    ps("Heat transfer by convection cannot take place in", "a solid", "a liquid", "a gas", "water",
+      "Convection needs a fluid that can flow. Solids cannot flow, so heat travels through them only by conduction.", "Fluids means liquids and gases.", null),
+    ps("Heat from the Sun reaches the Earth by", "radiation", "conduction", "convection", "evaporation",
+      "Space is a vacuum. Only radiation can travel across it, as electromagnetic waves.", "Conduction and convection need matter.", null),
+    ps("A test tube of water with ice at the bottom is heated at the top and the ice does not melt for a long time. This shows that water is", "a poor conductor of heat", "a good conductor of heat", "a good radiator", "a good convector",
+      "The heat does not travel down through the water quickly, so water is a poor conductor. Convection cannot carry the heat downward because hot water rises.", "Heating at the top prevents convection currents.", null),
+    ps("A rocket can work in space but a jet engine cannot because", "the rocket carries its own oxygen", "the rocket is lighter", "the jet engine is too hot", "the rocket does not burn fuel",
+      "A jet engine takes in oxygen from the air to burn its fuel. A rocket carries both fuel and oxidiser, so it works where there is no air.", "Both give a backward jet of gas that pushes the engine forward.", null),
+    ps("One advantage of an electric engine over a combustion engine is that it", "produces no exhaust fumes where it is used", "can travel farther without recharging", "uses petrol", "is cheaper to refuel anywhere",
+      "An electric engine gives no exhaust gases at the point of use, so it does not pollute the air around it.", "A combustion engine releases carbon dioxide and other gases into the air.", null)
+  ];
+
   window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
   window.JAMB_QUESTIONS["physics"] = Q;
 })();
-     
-                                                                                                                                                 
   
-
-  
-  
-  
- 
