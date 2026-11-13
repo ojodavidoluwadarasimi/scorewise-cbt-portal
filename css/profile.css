@@ -51,3 +51,6 @@
 .sw-detail dd { margin: 2px 0 0; font-weight: 600; }
 
 @media (max-width: 480px) { .sw-find { flex-direction: column; } .sw-find input { flex: none; width: 100%; } .sw-find .btn { width: 100%; } }
+
+.sw-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink, #fff); background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.sw-badge[hidden] { display: none; }
