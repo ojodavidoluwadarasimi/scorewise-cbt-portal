@@ -1345,11 +1345,1422 @@ window.JAMB_CONTENT["physics"] = {
         "Conduction needs matter, convection needs a fluid, radiation needs no medium.",
         "Rate of heat flow is kAΔθ divided by L.",
         "In a thermos flask the vacuum stops conduction and convection, and the silvering reduces radiation."
+        ],
+      "questions": []
+    },
+    {
+      "id": "waves",
+      "title": "Waves and wave motion",
+      "summary": "Progressive waves, wavelength, frequency and speed, transverse and longitudinal waves, reflection, refraction, diffraction, interference and polarisation.",
+      "lesson": [
+        {
+          "h": "What is a wave?"
+        },
+        {
+          "p": "A wave is a disturbance that carries energy from one place to another without carrying matter with it. A progressive wave moves through a medium, and the particles of the medium only vibrate about their rest positions. In a transverse wave the particles vibrate at right angles to the direction in which the wave travels, as in water waves, waves on a string and all electromagnetic waves. In a longitudinal wave the particles vibrate along the direction of travel, forming compressions and rarefactions, as in sound."
+        },
+        {
+          "formula": [
+            "v = f λ",
+            "T = 1 ÷ f",
+            "phase difference = 2π × (path difference ÷ λ)",
+            "fringe separation x = λD ÷ a"
+          ]
+        },
+        {
+          "table": {
+            "head": [
+              "Term",
+              "Meaning",
+              "Unit"
+            ],
+            "rows": [
+              [
+                "Amplitude A",
+                "greatest displacement from the rest position",
+                "m"
+              ],
+              [
+                "Wavelength λ",
+                "distance between two successive points in phase",
+                "m"
+              ],
+              [
+                "Frequency f",
+                "number of complete waves per second",
+                "Hz"
+              ],
+              [
+                "Period T",
+                "time for one complete wave",
+                "s"
+              ],
+              [
+                "Wave speed v",
+                "distance moved by the wave per second",
+                "m/s"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "q": "A wave has a frequency of 50 Hz and a wavelength of 4 m. Find its speed.",
+            "steps": "v = fλ = 50 × 4 = 200 m/s.",
+            "a": "200 m/s"
+          }
+        },
+        {
+          "h": "Properties of waves"
+        },
+        {
+          "p": "All waves can be reflected, refracted, diffracted and made to interfere. In reflection the angle of incidence equals the angle of reflection. In refraction a wave changes speed and direction as it passes from one medium to another, but its frequency does not change. Diffraction is the spreading of a wave as it passes through a gap or round an obstacle. It is greatest when the gap is about the same size as the wavelength. Polarisation can happen only with transverse waves, so it is used to prove that light is transverse."
+        },
+        {
+          "h": "Superposition and interference"
+        },
+        {
+          "p": "When two waves meet, the resultant displacement is the sum of the two displacements. This is the principle of superposition. When the crests of one wave meet the crests of the other, they reinforce each other. This is constructive interference, and it happens when the path difference is a whole number of wavelengths, nλ. When a crest meets a trough, they cancel. This is destructive interference, and it happens when the path difference is an odd number of half wavelengths, (n + ½)λ. Sources that keep a constant phase difference are called coherent."
+        },
+        {
+          "p": "In Young's double slit experiment, light from two coherent slits a distance a apart falls on a screen a distance D away. Bright and dark fringes appear. The distance between neighbouring bright fringes is x = λD/a. A larger wavelength or a smaller slit separation gives wider fringes."
+        },
+        {
+          "example": {
+            "q": "Light of wavelength 6 × 10⁻⁷ m falls on two slits 1 × 10⁻³ m apart. The screen is 2 m away. Find the fringe separation.",
+            "steps": "x = λD ÷ a = (6 × 10⁻⁷ × 2) ÷ (1 × 10⁻³) = 1.2 × 10⁻³ m.",
+            "a": "1.2 × 10⁻³ m"
+          }
+        },
+        {
+          "tip": "When a wave passes from one medium to another, the frequency stays fixed. The speed and the wavelength change in the same proportion, because v = fλ."
+        }
+      ],
+      "fastTips": [
+        "Waves carry energy, not matter. v = fλ.",
+        "Only transverse waves can be polarised.",
+        "Constructive interference needs a path difference of nλ. Destructive interference needs (n + ½)λ."
+      ],
+      "questions": []
+    },
+    {
+      "id": "sound",
+      "title": "Sound waves",
+      "summary": "Production and speed of sound, echoes, pitch, loudness and quality, stationary waves in strings and pipes, resonance, beats and ultrasound.",
+      "lesson": [
+        {
+          "h": "Sound as a wave"
+        },
+        {
+          "p": "Sound is produced by vibrating objects. It travels as a longitudinal wave of compressions and rarefactions, so it needs a material medium and cannot travel through a vacuum. The speed of sound is greatest in solids, less in liquids and least in gases, because the particles are closest together in solids. In air at ordinary temperatures it is about 340 m/s. It rises with temperature and does not depend on pressure at a fixed temperature. The audible range for a human is about 20 Hz to 20 000 Hz. Sound of higher frequency is ultrasound. It is used in sonar, in medical scanning and in cleaning delicate parts."
+        },
+        {
+          "h": "Echoes and characteristics of sound"
+        },
+        {
+          "p": "An echo is the reflection of sound from a distant surface. If the sound goes to the surface and back in time t, the distance to the surface is d = vt/2. To hear a separate echo, the surface must be about 17 m away or more. Pitch depends on the frequency, and a higher frequency gives a higher pitch. Loudness depends on the amplitude of the wave. Quality, or timbre, depends on the mixture of overtones present and lets us tell a piano from a flute playing the same note."
+        },
+        {
+          "example": {
+            "q": "A man hears the echo of his shout 1 s later. Find the distance to the cliff. Take the speed of sound as 340 m/s.",
+            "steps": "The sound travels to the cliff and back, so 2d = vt = 340 × 1 = 340 m. Then d = 170 m.",
+            "a": "170 m"
+          }
+        },
+        {
+          "h": "Stationary waves, strings and pipes"
+        },
+        {
+          "p": "A stationary wave forms when two waves of the same frequency travel in opposite directions and superpose. It has nodes, where the displacement is always zero, and antinodes, where it is greatest. The distance between two neighbouring nodes is half a wavelength. A string of length L fixed at both ends vibrates with the fundamental frequency f₀ = (1/2L)√(T/μ), where T is the tension and μ is the mass per unit length. An open pipe has antinodes at both ends and its fundamental frequency is f₀ = v/2L. A closed pipe has a node at the closed end and an antinode at the open end, so f₀ = v/4L, and it gives only odd harmonics."
+        },
+        {
+          "formula": [
+            "echo distance d = v t ÷ 2",
+            "open pipe f₀ = v ÷ 2L",
+            "closed pipe f₀ = v ÷ 4L",
+            "string f₀ = (1 ÷ 2L) √(T ÷ μ)",
+            "beat frequency = f₁ − f₂"
+          ]
+        },
+        {
+          "example": {
+            "q": "Find the fundamental frequency of a closed pipe of length 0.17 m. Take v = 340 m/s.",
+            "steps": "f₀ = v ÷ 4L = 340 ÷ (4 × 0.17) = 340 ÷ 0.68 = 500 Hz.",
+            "a": "500 Hz"
+          }
+        },
+        {
+          "h": "Resonance and beats"
+        },
+        {
+          "p": "Resonance happens when an object is made to vibrate at its natural frequency by another vibration of the same frequency. In the resonance tube experiment, a tuning fork is held over a tube with a water level that can be changed. The loudest sound, the resonance, is heard when the air column is a quarter of a wavelength long. When two notes of slightly different frequencies f₁ and f₂ are sounded together, the loudness rises and falls regularly. These are beats, and the number of beats per second is the difference f₁ − f₂."
+        },
+        {
+          "tip": "For pipes, count the ends. An open end gives an antinode and a closed end gives a node. A closed pipe has half the fundamental frequency of an open pipe of the same length."
+        }
+      ],
+      "fastTips": [
+        "Sound is a longitudinal wave that needs a medium. It travels fastest in solids.",
+        "Echo distance is half of the speed times the total time.",
+        "Closed pipe: f₀ = v ÷ 4L. Open pipe: f₀ = v ÷ 2L."
+      ],
+      "questions": []
+    },
+    {
+         "id": "reflection",
+      "title": "Reflection of light and mirrors",
+      "summary": "Laws of reflection, plane mirrors, images in inclined mirrors, curved mirrors, focal length, the mirror formula and magnification.",
+      "lesson": [
+        {
+          "h": "Laws of reflection and plane mirrors"
+        },
+        {
+          "p": "The laws of reflection are two. First, the angle of incidence equals the angle of reflection. Second, the incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane. The image in a plane mirror is virtual, upright, the same size as the object, as far behind the mirror as the object is in front, and laterally inverted. A virtual image cannot be caught on a screen. If a plane mirror turns through an angle θ while the incident ray stays fixed, the reflected ray turns through 2θ. Two plane mirrors inclined at an angle θ form n = (360 ÷ θ) − 1 images when 360 ÷ θ is a whole number. Mirrors parallel to each other form a very large number of images."
+        },
+        {
+          "example": {
+            "q": "Two plane mirrors are inclined at 60° to each other. How many images of an object between them are seen?",
+            "steps": "n = (360 ÷ 60) − 1 = 6 − 1 = 5.",
+            "a": "5 images"
+          }
+        },
+        {
+          "h": "Curved mirrors"
+        },
+        {
+          "p": "A concave mirror curves inward and is converging. A convex mirror curves outward and is diverging. The pole P is the centre of the mirror surface and the centre of curvature C is the centre of the sphere of which the mirror is part. The radius of curvature is R = PC. The principal focus F of a concave mirror is the point where rays parallel to the axis meet after reflection. For a convex mirror, the rays appear to diverge from F behind the mirror. The focal length is half the radius of curvature: f = R/2."
+        },
+        {
+          "h": "The mirror formula"
+        },
+        {
+          "p": "We use the real is positive sign convention. Distances of real objects and real images from the mirror are positive. For a concave mirror f is positive. The formula is 1/f = 1/u + 1/v, where u is the object distance and v is the image distance. The linear magnification is m = v/u = image height ÷ object height. A positive v means a real inverted image. A negative v means a virtual upright image behind the mirror."
+        },
+        {
+          "formula": [
+            "f = R ÷ 2",
+            "1 ÷ f = 1 ÷ u + 1 ÷ v",
+            "m = v ÷ u = image height ÷ object height"
+          ]
+        },
+        {
+          "example": {
+            "q": "An object is 30 cm from a concave mirror of focal length 10 cm. Find the position and magnification of the image.",
+            "steps": "1/v = 1/f − 1/u = 1/10 − 1/30 = 3/30 − 1/30 = 2/30, so v = 15 cm. The magnification m = v ÷ u = 15 ÷ 30 = 0.5.",
+            "a": "15 cm in front of the mirror, m = 0.5"
+          }
+        },
+        {
+          "h": "Images and uses"
+        },
+        {
+          "table": {
+            "head": [
+              "Object position (concave mirror)",
+              "Image"
+            ],
+            "rows": [
+              [
+                "beyond C",
+                "real, inverted, smaller, between F and C"
+              ],
+              [
+                "at C",
+                "real, inverted, same size, at C"
+              ],
+              [
+                "between C and F",
+                "real, inverted, magnified, beyond C"
+              ],
+              [
+                "at F",
+                "at infinity"
+              ],
+              [
+                "between F and the pole",
+                "virtual, upright, magnified"
+              ]
+            ]
+          }
+        },
+        {
+           "p": "A convex mirror always gives a virtual, upright, diminished image and has a wide field of view, so it is used as a driving mirror. A concave mirror held close to the face gives a magnified upright image, so it is used for shaving and make up. It is also used as the reflector in torches and car headlamps, where a lamp at the focus gives a parallel beam."
+        },
+        {
+          "tip": "In every curved mirror problem, write down f, u and v with their signs before you substitute. A virtual image has a negative v."
+        }
+      ],
+      "fastTips": [
+        "The angle of incidence equals the angle of reflection.",
+        "f = R ÷ 2. The mirror formula is 1/f = 1/u + 1/v.",
+        "A convex mirror always gives a virtual, upright, diminished image."
+      ],
+      "questions": []
+    },
+    {
+      "id": "refraction",
+      "title": "Refraction of light",
+      "summary": "Snell's law, refractive index, real and apparent depth, critical angle and total internal reflection, and the prism.",
+      "lesson": [
+        {
+          "h": "Refraction and Snell's law"
+        },
+        {
+          "p": "Refraction is the change in direction of light when it passes from one medium to another, caused by a change in its speed. Light bends towards the normal when it enters a denser medium, such as glass, and away from the normal when it enters a less dense medium. The frequency of the light does not change. Snell's law says that for two given media, sin i ÷ sin r is constant. This constant is the refractive index n of the second medium relative to the first. For air to glass, n = sin i ÷ sin r. The refractive index is also the ratio of the speeds, n = c ÷ v, and the ratio of the wavelengths, n = λ(air) ÷ λ(medium)."
+        },
+        {
+          "formula": [
+            "n = sin i ÷ sin r",
+            "n = speed in air ÷ speed in medium = c ÷ v",
+            "n = real depth ÷ apparent depth",
+            "sin C = 1 ÷ n",
+            "n = sin ((A + D) ÷ 2) ÷ sin (A ÷ 2)"
+          ]
+        },
+        {
+          "example": {
+            "q": "Light enters glass with sin i = 0.6 and sin r = 0.4. Find the refractive index of the glass, and the speed of light in it. Take c = 3 × 10⁸ m/s.",
+            "steps": "n = 0.6 ÷ 0.4 = 1.5. Then v = c ÷ n = 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ m/s.",
+            "a": "n = 1.5, v = 2 × 10⁸ m/s"
+          }
+        },
+        {
+          "h": "Real and apparent depth"
+        },
+        {
+          "p": "A pool of water or a block of glass looks shallower than it really is, because light from the bottom bends away from the normal as it leaves. The refractive index is n = real depth ÷ apparent depth, so the apparent depth is the real depth divided by n."
+        },
+        {
+          "example": {
+            "q": "A pool is 12 m deep and the refractive index of water is 4/3. Find its apparent depth.",
+            "steps": "Apparent depth = real depth ÷ n = 12 ÷ (4/3) = 12 × 3/4 = 9 m.",
+            "a": "9 m"
+          }
+        },
+        {
+          "h": "Total internal reflection"
+        },
+        {
+          "p": "When light travels from a denser medium to a less dense one, the refracted ray bends away from the normal. At a certain angle of incidence, the critical angle C, the refracted ray travels along the surface. For any larger angle all the light is reflected back into the denser medium. This is total internal reflection. Two conditions are needed. The light must travel from a denser to a less dense medium, and the angle of incidence must be greater than the critical angle. The critical angle is found from sin C = 1 ÷ n. For glass of refractive index 1.5, C is about 42°. For n = 2, sin C = 0.5 and C = 30°."
+        },
+        {
+          "p": "Total internal reflection is used in prism periscopes and binoculars, in optical fibres and in bicycle reflectors. It also causes the mirage, when light from the sky is bent upward by the hot air layers near a road."
+        },
+        {
+          "h": "The prism"
+        },
+        {
+          "p": "A triangular glass prism with refracting angle A bends light towards its base. At minimum deviation D, the ray passes symmetrically through the prism and n = sin((A + D)/2) ÷ sin(A/2)."
+        },
+        {
+          "tip": "Always draw the normal first. Light bends towards the normal in the denser medium. The angles i and r are measured from the normal, not from the surface."
+        }
+      ],
+      "fastTips": [
+        "n = sin i ÷ sin r = c ÷ v. The frequency does not change.",
+        "Apparent depth = real depth ÷ n.",
+        "Total internal reflection needs light going from a denser to a less dense medium at an angle above the critical angle."
+      ],
+      "questions": []
+    },
+          {
+            "id": "lenses",
+      "title": "Lenses",
+      "summary": "Converging and diverging lenses, the lens formula, magnification, power of a lens, combinations, the lens maker's formula and defects of vision.",
+      "lesson": [
+        {
+          "h": "Types of lens"
+        },
+        {
+          "p": "A converging (convex) lens is thicker at the centre and brings parallel rays together at the principal focus. A diverging (concave) lens is thinner at the centre and spreads parallel rays out so that they seem to come from a focus on the same side as the light. The focal length f is the distance from the centre of the lens to the principal focus. Every lens has two foci, one on each side, at the same distance from the lens."
+        },
+        {
+          "h": "The lens formula"
+        },
+        {
+          "p": "We use the real is positive convention. For a converging lens f is positive, and for a diverging lens f is negative. Real objects and real images have positive distances, and virtual images have negative distances. The lens formula is 1/f = 1/u + 1/v, and the magnification is m = v/u. The power of a lens is P = 1/f when f is in metres. It is measured in dioptres (D). A converging lens has positive power and a diverging lens has negative power. Thin lenses placed close together have a combined power equal to the sum of the powers."
+        },
+        {
+          "formula": [
+            "1 ÷ f = 1 ÷ u + 1 ÷ v",
+            "m = v ÷ u",
+            "P = 1 ÷ f (f in metres, P in dioptres)",
+            "P = P₁ + P₂",
+            "1 ÷ f = (n − 1)(1 ÷ R₁ + 1 ÷ R₂)"
+          ]
+        },
+        {
+          "example": {
+            "q": "An object is placed 30 cm from a converging lens of focal length 10 cm. Find the image distance and the magnification.",
+            "steps": "1/v = 1/10 − 1/30 = 2/30, so v = 15 cm. Magnification m = 15 ÷ 30 = 0.5. The image is real, inverted and smaller.",
+            "a": "v = 15 cm, m = 0.5"
+          }
+        },
+        {
+          "example": {
+            "q": "Two thin lenses of powers +2 D and +3 D are placed in contact. Find the focal length of the combination.",
+            "steps": "P = 2 + 3 = 5 D, so f = 1 ÷ 5 = 0.2 m = 20 cm.",
+            "a": "20 cm"
+          }
+        },
+        {
+          "h": "Images formed by a converging lens"
+        },
+        {
+          "table": {
+            "head": [
+              "Object position",
+              "Image"
+            ],
+            "rows": [
+              [
+                "beyond 2F",
+                "real, inverted, smaller, between F and 2F"
+              ],
+              [
+                "at 2F",
+                "real, inverted, same size, at 2F"
+              ],
+              [
+                "between F and 2F",
+                "real, inverted, magnified, beyond 2F"
+              ],
+              [
+                "at F",
+                "at infinity"
+              ],
+              [
+                "inside F",
+                "virtual, upright, magnified (magnifying glass)"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "A diverging lens always gives a virtual, upright, diminished image between the lens and its focus. The lens maker's formula links the focal length with the refractive index n of the glass and the radii of curvature: 1/f = (n − 1)(1/R₁ + 1/R₂). For a double convex lens with n = 1.5 and equal radii R, this gives f = R."
+        },
+        {
+          "h": "Defects of vision"
+        },
+        {
+          "p": "A short sighted eye (myopia) focuses the image of distant objects in front of the retina, because the eyeball is too long or the lens is too strong. It is corrected with a diverging lens. A long sighted eye (hypermetropia) focuses the image of near objects behind the retina and is corrected with a converging lens. In astigmatism the cornea is not spherical and a cylindrical lens is used. The normal near point is 25 cm."
+        },
+        {
+          "tip": "Real objects have u positive. If your v is negative, the image is virtual. Check that the sign of your answer fits the type of image."
+        }
+      ],
+      "fastTips": [
+        "Lens formula: 1/f = 1/u + 1/v, with the real is positive convention.",
+        "Power in dioptres is 1 divided by f in metres. Powers add for lenses in contact.",
+        "Short sight is corrected by a diverging lens, long sight by a converging lens."
+      ],
+      "questions": []
+    },
+    {
+      "id": "instruments",
+      "title": "Optical instruments and the eye",
+      "summary": "The eye, the camera, the projector, the simple and compound microscopes and the astronomical telescope.",
+      "lesson": [
+        {
+          "h": "The human eye and the camera"
+        },
+        {
+          "p": "In the eye, light enters through the cornea, passes through the pupil, whose size is controlled by the iris, and is focused by the lens onto the retina. The retina has light sensitive cells that send signals to the brain along the optic nerve. The image on the retina is real, inverted and diminished. The ciliary muscles change the thickness of the lens to focus on objects at different distances. This is accommodation. The near point of a normal eye is about 25 cm and its far point is at infinity. A camera works in the same way. Its converging lens forms a real, inverted, diminished image on a light sensitive film or sensor. The aperture, like the iris, controls how much light enters, and the shutter controls how long the light acts. A larger aperture gives a brighter image but a smaller depth of field."
+        },
+        {
+          "h": "The projector"
+        },
+        {
+          "p": "A projector has a converging lens that forms a real, inverted and much magnified image of a slide on a distant screen. The slide is placed just outside the principal focus of the lens, and is put in upside down so that the image looks upright."
+        },
+        {
+          "h": "The simple microscope"
+        },
+        {
+          "p": "A single converging lens used as a magnifying glass holds the object inside its focal length, so the image is virtual, upright and magnified. The angular magnification is M = D ÷ f when the image is at infinity, and M = 1 + D ÷ f when the image is at the near point. Here D = 25 cm is the least distance of distinct vision."
+        },
+        {
+          "formula": [
+            "simple microscope M = D ÷ f (image at infinity)",
+            "compound microscope M = M(objective) × M(eyepiece)",
+            "telescope M = f(objective) ÷ f(eyepiece)",
+            "telescope length = f(objective) + f(eyepiece)"
+          ]
+        },
+        {
+          "example": {
+            "q": "A magnifying glass has a focal length of 5 cm. Find its magnification when the image is formed at infinity. Take D = 25 cm.",
+            "steps": "M = D ÷ f = 25 ÷ 5 = 5.",
+            "a": "5"
+          }
+        },
+        {
+          "h": "The compound microscope"
+        },
+        {
+          "p": "A compound microscope has two converging lenses of short focal length. The objective forms a real, inverted, magnified image of the object. The eyepiece acts as a magnifying glass on that image and gives the final image that is virtual and magnified. The total magnification is the product of the magnifications of the two lenses."
+        },
+        {
+          "example": {
+            "q": "A compound microscope has an objective of magnification 20 and an eyepiece of magnification 10. Find the total magnification.",
+            "steps": "M = 20 × 10 = 200.",
+            "a": "200"
+          }
+        },
+        {
+          "h": "The astronomical telescope"
+        },
+        {
+          "p": "An astronomical telescope views distant objects. Its objective has a long focal length and a large diameter, so that it collects as much light as possible. The eyepiece has a short focal length. In normal adjustment the final image is at infinity, the lenses are separated by f₀ + fₑ, and the angular magnification is M = f₀ ÷ fₑ."
+        },
+        {
+          "example": {
+            "q": "An astronomical telescope has an objective of focal length 100 cm and an eyepiece of focal length 4 cm. Find the magnification and the length of the tube in normal adjustment.",
+            "steps": "M = 100 ÷ 4 = 25. Length = 100 + 4 = 104 cm.",
+            "a": "25 and 104 cm"
+          }
+        },
+        {
+          "tip": "In a telescope the objective has the longer focal length. In a microscope both lenses have short focal lengths, and the objective has the shorter one."
+        }
+      ],
+      "fastTips": [
+        "The image on the retina is real, inverted and diminished.",
+        "Telescope magnification = f₀ ÷ fₑ. Compound microscope magnification = M₀ × Mₑ.",
+        "A telescope objective is long and wide. A microscope objective is short."
+      ],
+      "questions": []
+    },
+    {
+      "id": "spectrum",
+      "title": "Dispersion, colour and the electromagnetic spectrum",
+      "summary": "Dispersion of white light, colours of objects, the electromagnetic spectrum and its uses, optical fibres and lasers.",
+      "lesson": [
+        {
+          "h": "Dispersion and colour"
+        },
+        {
+          "p": "White light is a mixture of colours. When it passes through a prism, it spreads into a band of colours called a spectrum. This is dispersion. It happens because each colour has a different speed in glass, so each has a different refractive index. Red light is slowed least and is bent least. Violet light is slowed most and is bent most. The order is red, orange, yellow, green, blue, indigo and violet. A rainbow is formed by refraction, internal reflection and dispersion of sunlight in raindrops."
+        },
+        {
+          "p": "The primary colours of light are red, green and blue. Mixing red and green gives yellow, green and blue gives cyan, and red and blue gives magenta. All three together give white. An object has the colour of the light it reflects. A red object looks red in white light because it reflects red and absorbs the others. In blue light it appears black, because there is no red light for it to reflect. A coloured filter lets through light of its own colour and absorbs the rest."
+        },
+        {
+          "h": "The electromagnetic spectrum"
+        },
+        {
+          "p": "Electromagnetic waves are transverse waves made of vibrating electric and magnetic fields. They all travel at the same speed in a vacuum, c = 3 × 10⁸ m/s, they need no medium, and they obey c = fλ. They differ in wavelength and frequency. In order of increasing frequency they are radio waves, microwaves, infrared, visible light, ultraviolet, X rays and gamma rays. Waves of higher frequency carry more energy."
+        },
+        {
+          "table": {
+            "head": [
+              "Wave",
+              "Use",
+              "Danger"
+            ],
+            "rows": [
+              [
+                "Radio waves",
+                "broadcasting and communication",
+                "none at low power"
+              ],
+              [
+                "Microwaves",
+                "cooking, radar, satellite links",
+                "heating of body tissue"
+              ],
+              [
+                "Infrared",
+                "remote controls, heaters, night vision",
+                "burns"
+              ],
+              [
+                "Visible light",
+                "seeing, photography",
+                "none, except from lasers"
+              ],
+              [
+                "Ultraviolet",
+                "sterilising, detecting forged notes",
+                "skin cancer, eye damage"
+              ],
+              [
+                "X rays",
+                "medical images, checking welds",
+                "cell damage"
+              ],
+              [
+                "Gamma rays",
+                "treating cancer, sterilising equipment",
+                "cell damage and cancer"
+              ]
+            ]
+          }
+        },
+        {
+           "example": {
+            "q": "Find the wavelength of a radio wave of frequency 100 MHz. Take c = 3 × 10⁸ m/s.",
+            "steps": "λ = c ÷ f = 3 × 10⁸ ÷ (100 × 10⁶) = 3 m.",
+            "a": "3 m"
+          }
+        },
+        {
+          "example": {
+            "q": "Find the frequency of yellow light of wavelength 6 × 10⁻⁷ m.",
+            "steps": "f = c ÷ λ = 3 × 10⁸ ÷ (6 × 10⁻⁷) = 5 × 10¹⁴ Hz.",
+            "a": "5 × 10¹⁴ Hz"
+          }
+        },
+        {
+          "h": "Optical fibres and lasers"
+        },
+        {
+          "p": "An optical fibre is a thin strand of glass with a core of high refractive index inside a covering, the cladding, of lower refractive index. Light entering the core is totally internally reflected again and again and so follows the fibre, even round bends. Fibres carry telephone and internet signals and are used in endoscopes to look inside the body. A laser gives light that is monochromatic (one wavelength), coherent (waves in step) and a narrow, intense beam. Lasers are used in surgery, in cutting metal, in barcode readers and in compact disc players."
+        },
+        {
+          "tip": "To order the electromagnetic waves, remember that wavelength is the reverse of frequency. Radio waves have the longest wavelength and the lowest frequency, and gamma rays the opposite."
+        }
+      ],
+      "fastTips": [
+        "Violet is bent most and red least. In a vacuum all electromagnetic waves travel at 3 × 10⁸ m/s.",
+        "Order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X ray, gamma.",
+        "Optical fibres work by total internal reflection. A laser beam is coherent and monochromatic."
+      ],
+      "questions": []
+    },
+    {
+      "id": "electrostatics",
+      "title": "Electrostatics, electric fields and potential",
+      "summary": "Charging, Coulomb's law, electric field and potential, field between plates, conductors and points.",
+      "lesson": [
+        {
+          "h": "Electric charge"
+        },
+        {
+          "p": "There are two kinds of charge, positive and negative. Like charges repel and unlike charges attract. When a glass rod is rubbed with silk, electrons pass from the rod to the silk, so the rod becomes positive and the silk negative. Only electrons move. Charge is conserved, and its unit is the coulomb (C). The charge of one electron is 1.6 × 10⁻¹⁹ C. A gold leaf electroscope detects charge. Charging by induction gives the body a charge of the opposite sign to the charged rod that is brought near it. Charge on a conductor stays on its outer surface and is greatest where the surface is most sharply curved, at points. A pointed lightning conductor therefore discharges the air round it and protects a building."
+        },
+        {
+          "h": "Coulomb's law and electric field"
+        },
+        {
+          "p": "Coulomb's law says that the force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them: F = kQ₁Q₂/r², where k = 9 × 10⁹ N m² C⁻² in air. An electric field is a region in which a charge feels a force. The field strength E is the force per unit positive charge, E = F/q, in N/C or V/m. For a point charge Q, E = kQ/r². Field lines leave positive charges and end on negative charges, never cross, and are closer together where the field is stronger."
+        },
+        {
+          "formula": [
+            "F = k Q₁ Q₂ ÷ r²",
+            "E = F ÷ q",
+            "E = k Q ÷ r²",
+            "V = k Q ÷ r",
+            "E = V ÷ d (between parallel plates)",
+            "work done = q V"
+          ]
+        },
+        {
+          "example": {
+            "q": "Two charges of 2 μC and 3 μC are 0.3 m apart in air. Find the force between them. Take k = 9 × 10⁹ N m² C⁻².",
+            "steps": "F = kQ₁Q₂ ÷ r² = 9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶ ÷ 0.3² = 0.054 ÷ 0.09 = 0.6 N.",
+            "a": "0.6 N"
+          }
+        },
+        {
+            "h": "Electric potential"
+        },
+        {
+          "p": "The potential at a point is the work done in bringing a unit positive charge from infinity to that point. Its unit is the volt, one joule per coulomb. For a point charge, V = kQ/r. The potential difference between two points is the work done per unit charge in moving between them, so the work done on a charge q is W = qV. An electron accelerated through a potential difference of V volts gains kinetic energy of eV joules, which is V electron volts. A surface on which the potential is the same everywhere is an equipotential surface. No work is done in moving a charge along it. Between two parallel plates with potential difference V and separation d, the field is uniform and E = V/d."
+        },
+        {
+          "example": {
+            "q": "Find the potential at a distance of 0.15 m from a point charge of 5 nC. Take k = 9 × 10⁹ N m² C⁻².",
+            "steps": "V = kQ ÷ r = 9 × 10⁹ × 5 × 10⁻⁹ ÷ 0.15 = 45 ÷ 0.15 = 300 V.",
+            "a": "300 V"
+          }
+        },
+        {
+          "tip": "Convert microcoulombs (10⁻⁶ C) and nanocoulombs (10⁻⁹ C) to coulombs before you substitute. Use the sizes of the charges only in the force formula and take the direction from the signs."
+        }
+      ],
+      "fastTips": [
+        "Force between charges falls with the square of the distance. Doubling the distance gives one quarter of the force.",
+        "Charge lives on the outer surface of a conductor, and is concentrated at points.",
+        "Field strength is force per unit charge. Potential is work per unit charge. E = V ÷ d between plates."
+      ],
+      "questions": []
+    },
+    {
+      "id": "capacitors",
+      "title": "Capacitors",
+      "summary": "Capacitance, charging and discharging, combinations, energy stored, parallel plate capacitors and dielectrics.",
+      "lesson": [
+        {
+          "h": "Capacitance"
+        },
+        {
+          "p": "A capacitor is a device that stores charge. It has two conductors separated by an insulator, called the dielectric. The capacitance C of a capacitor is the charge stored per unit potential difference: C = Q/V. The unit is the farad (F), which is one coulomb per volt. A farad is very large, so we use the microfarad (μF, 10⁻⁶ F), nanofarad and picofarad. For a parallel plate capacitor, C = ε₀A/d for air or vacuum, where A is the area of one plate and d is the separation. Capacitance rises when the plate area is larger, when the plates are closer, and when a dielectric material such as paper or mica replaces air."
+        },
+        {
+          "formula": [
+            "C = Q ÷ V",
+            "energy W = ½ C V² = ½ Q V",
+            "parallel: C = C₁ + C₂",
+            "series: 1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂",
+            "time constant = R C"
+          ]
+        },
+        {
+          "example": {
+            "q": "A capacitor stores 100 μC of charge when the potential difference across it is 20 V. Find its capacitance.",
+            "steps": "C = Q ÷ V = 100 × 10⁻⁶ ÷ 20 = 5 × 10⁻⁶ F = 5 μF.",
+            "a": "5 μF"
+          }
+        },
+        {
+          "h": "Energy stored"
+        },
+        {
+          "p": "Work is done in charging a capacitor, and it is stored in the electric field between the plates. The energy stored is W = ½CV², which also equals ½QV and Q²/2C. Doubling the voltage on a capacitor multiplies the stored energy by four."
+        },
+        {
+          "example": {
+            "q": "Find the energy stored in a 2 μF capacitor charged to 100 V.",
+            "steps": "W = ½CV² = ½ × 2 × 10⁻⁶ × 100² = 10⁻⁶ × 10⁴ = 0.01 J.",
+            "a": "0.01 J"
+          }
+        },
+        {
+          "h": "Combinations"
+        },
+        {
+          "p": "Capacitors in parallel have the same potential difference, and their capacitances add: C = C₁ + C₂. Capacitors in series carry the same charge, and the reciprocal of the total capacitance is the sum of the reciprocals. The total capacitance of capacitors in series is smaller than the smallest one. The voltage is shared between series capacitors in inverse proportion to their capacitances."
+        },
+        {
+          "example": {
+            "q": "Two capacitors of 3 μF and 6 μF are connected in series across a 9 V supply. Find the charge on each.",
+            "steps": "1/C = 1/3 + 1/6 = 1/2, so C = 2 μF. Q = CV = 2 × 9 = 18 μC. The same charge flows onto each capacitor.",
+            "a": "18 μC"
+          }
+        },
+        {
+          "h": "Charging, discharging and uses"
+        },
+        {
+          "p": "When a capacitor charges through a resistor R, the current falls as the voltage across the capacitor rises. The time constant is RC, the time taken for the capacitor to lose about 63% of its way to its final value. A larger R or C makes charging slower. Capacitors are used in smoothing circuits, in tuning radios, in camera flash units and for blocking direct current while passing alternating current."
+        },
+        {
+          "example": {
+            "q": "A 100 μF capacitor discharges through a 2 kΩ resistor. Find the time constant.",
+            "steps": "τ = RC = 2000 × 100 × 10⁻⁶ = 0.2 s.",
+            "a": "0.2 s"
+          }
+        },
+        {
+          "tip": "In series, the charge is the same. In parallel, the voltage is the same. That is the first thing to write down in any combination problem."
+        }
+      ],
+      "fastTips": [
+        "C = Q ÷ V. Energy stored = ½CV².",
+        "Parallel capacitors add. Series capacitors add as reciprocals.",
+        "A dielectric increases the capacitance."
+      ],
+      "questions": []
+    },
+    {
+      "id": "cells",
+      "title": "Cells, e.m.f. and internal resistance",
+      "summary": "E.m.f. and terminal voltage, internal resistance, combination of cells, primary and secondary cells.",
+      "lesson": [
+        {
+          "h": "E.m.f. and internal resistance"
+        },
+        {
+          "p": "The electromotive force (e.m.f.) E of a cell is the energy the cell gives to each coulomb of charge that passes through it. It equals the potential difference across the cell when no current flows, so it is the reading of a high resistance voltmeter connected across an open circuit. A real cell has internal resistance r, which causes a loss of voltage inside the cell when current I flows. This loss, Ir, is called the lost volts. The terminal voltage is V = E − Ir. It is less than E when the cell is delivering current. In a complete circuit with an external resistance R, E = I(R + r), so I = E ÷ (R + r)."
+        },
+        {
+          "formula": [
+            "V = E − I r",
+            "E = I (R + r)",
+            "I = E ÷ (R + r)",
+            "power delivered to R = I² R"
+          ]
+        },
+        {
+          "example": {
+            "q": "A cell of e.m.f. 12 V and internal resistance 1 Ω is connected to a 5 Ω resistor. Find the current and the terminal voltage.",
+            "steps": "I = E ÷ (R + r) = 12 ÷ 6 = 2 A. V = E − Ir = 12 − 2 × 1 = 10 V.",
+            "a": "2 A and 10 V"
+          }
+        },
+        {
+          "h": "Finding the internal resistance"
+        },
+        {
+          "p": "In an experiment, a voltmeter is connected across a cell while a variable resistor changes the current. A graph of terminal voltage V against current I is a straight line with equation V = E − Ir. The intercept on the voltage axis is the e.m.f., and the gradient is −r."
+        },
+        {
+          "example": {
+            "q": "A cell has an e.m.f. of 1.5 V. When it delivers a current of 0.5 A, the terminal voltage is 1.4 V. Find its internal resistance.",
+            "steps": "Lost volts = 1.5 − 1.4 = 0.1 V. r = 0.1 ÷ 0.5 = 0.2 Ω.",
+            "a": "0.2 Ω"
+          }
+        },
+        {
+          "h": "Combination of cells"
+        },
+        {
+          "p": "When n identical cells, each of e.m.f. E and internal resistance r, are joined in series, the total e.m.f. is nE and the total internal resistance is nr. When they are joined in parallel, the e.m.f. is still E, and the internal resistance falls to r ÷ n. Series is used to get a larger voltage. Parallel is used to supply larger current for a longer time. Maximum power is delivered to the external resistance when it equals the internal resistance, R = r."
+        },
+        {
+          "example": {
+            "q": "Three identical cells of e.m.f. 1.5 V and internal resistance 0.2 Ω each are joined in series. Find the total e.m.f. and internal resistance.",
+            "steps": "E = 3 × 1.5 = 4.5 V. r = 3 × 0.2 = 0.6 Ω.",
+            "a": "4.5 V and 0.6 Ω"
+          }
+        },
+        {
+          "h": "Primary and secondary cells"
+        },
+        {
+          "p": "A primary cell, such as the Leclanché cell, cannot be recharged easily. It has a zinc case, a carbon rod, and manganese dioxide that removes the hydrogen bubbles which collect on the carbon and raise the internal resistance. This problem is polarisation, and manganese dioxide is the depolariser. Impure zinc suffers local action, which is prevented by amalgamating the zinc with mercury. A secondary cell can be recharged by passing a current backward through it. The lead acid accumulator has lead plates in dilute sulphuric acid, an e.m.f. of about 2 V and a very low internal resistance, so it can supply a large current to start a car. Nickel cadmium cells are another type of secondary cell."
+        },
+        {
+          "tip": "The terminal voltage of a cell is always smaller than its e.m.f. when it delivers current, and equal to its e.m.f. when no current flows."
+        }
+      ],
+      "fastTips": [
+        "V = E − Ir. The terminal voltage is less than the e.m.f. when a current flows.",
+        "Cells in series add e.m.f. and internal resistances. Cells in parallel keep e.m.f. and divide r.",
+        "Polarisation is cured by a depolariser. Local action is cured by amalgamating the zinc."
+      ],
+      "questions": []
+    },
+    {
+      "id": "resistivity",
+      "title": "Resistivity, potential dividers and meters",
+      "summary": "Resistivity, factors affecting resistance, potential divider, meter bridge, shunts and multipliers, thermistors.",
+      "lesson": [
+        {
+          "h": "Resistivity"
+        },
+        {
+          "p": "The resistance of a wire depends on its length L, its cross sectional area A and the material. R = ρL/A, where ρ is the resistivity of the material, measured in ohm metres (Ω m). A longer wire has more resistance and a thicker wire has less. Doubling the diameter multiplies the area by four, so the resistance falls to one quarter. The resistance of a metal rises with temperature. The resistance of a semiconductor such as a thermistor falls as the temperature rises. A conductor that obeys Ohm's law gives a straight line through the origin on a graph of current against voltage."
+        },
+        {
+          "formula": [
+            "R = ρ L ÷ A",
+            "ρ = R A ÷ L",
+            "potential divider V₂ = V × R₂ ÷ (R₁ + R₂)",
+            "shunt S = I_g G ÷ (I − I_g)",
+            "multiplier R = V ÷ I_g − G"
+          ]
+        },
+        {
+          "example": {
+            "q": "Find the resistance of a copper wire 10 m long with a cross sectional area of 1 × 10⁻⁶ m². The resistivity of copper is 1.7 × 10⁻⁸ Ω m.",
+            "steps": "R = ρL ÷ A = 1.7 × 10⁻⁸ × 10 ÷ 1 × 10⁻⁶ = 0.17 Ω.",
+            "a": "0.17 Ω"
+          }
+        },
+        {
+                    "h": "Potential divider"
+        },
+        {
+          "p": "Two resistors in series across a supply V share the voltage in the ratio of their resistances. The voltage across R₂ is V₂ = V × R₂ ÷ (R₁ + R₂). A variable resistor used like this can give any voltage from zero to V."
+        },
+        {
+          "example": {
+            "q": "A 12 V supply is connected across two resistors of 2 kΩ and 4 kΩ in series. Find the voltage across the 4 kΩ resistor.",
+            "steps": "V₂ = 12 × 4 ÷ (2 + 4) = 12 × 4/6 = 8 V.",
+            "a": "8 V"
+          }
+        },
+        {
+          "h": "Meters"
+        },
+        {
+          "p": "An ammeter is connected in series and has a very low resistance. A voltmeter is connected in parallel and has a very high resistance. A moving coil galvanometer has a resistance G and gives full scale deflection for a current I_g. To make it an ammeter reading up to I, a low resistance called a shunt is connected in parallel with it, with S = I_g G ÷ (I − I_g). To make it a voltmeter reading up to V, a high resistance called a multiplier is connected in series with it, with R = V ÷ I_g − G."
+        },
+        {
+          "example": {
+            "q": "A galvanometer of resistance 50 Ω gives full scale deflection for 10 mA. Find the multiplier needed to make it read up to 10 V.",
+            "steps": "Total resistance = V ÷ I_g = 10 ÷ 0.01 = 1000 Ω. The multiplier is 1000 − 50 = 950 Ω in series.",
+            "a": "950 Ω"
+          }
+        },
+        {
+          "h": "The meter bridge"
+        },
+        {
+          "p": "A meter bridge is a 100 cm wire used to compare resistances. A known resistance R and an unknown X are placed in the two gaps. The jockey is moved to the point where the galvanometer reads zero. At balance, X ÷ R = l ÷ (100 − l), where l is the length from the end near X. A bridge in which the galvanometer reads zero is balanced and the voltage across the galvanometer is zero."
+        },
+        {
+          "example": {
+            "q": "In a meter bridge, a 6 Ω resistor is placed in the right gap and the balance point is 40 cm from the left end where the unknown X is. Find X.",
+            "steps": "X ÷ 6 = 40 ÷ 60, so X = 6 × 2/3 = 4 Ω.",
+            "a": "4 Ω"
+          }
+        },
+        {
+          "tip": "Convert milliamperes to amperes and kilohms to ohms before substituting. Remember that a shunt is small and a multiplier is large."
+        }
+      ],
+      "fastTips": [
+        "R = ρL ÷ A. Doubling the diameter divides the resistance by 4.",
+        "A shunt (parallel, small) makes an ammeter. A multiplier (series, large) makes a voltmeter.",
+        "The resistance of a metal rises with temperature and that of a thermistor falls."
+      ],
+      "questions": []
+    },
+    {
+      "id": "magnetism",
+      "title": "Magnets and magnetic fields",
+      "summary": "Magnetic poles, domain theory, magnetising and demagnetising, magnetic materials, the Earth's field, electromagnets and keepers.",
+      "lesson": [
+        {
+          "h": "Magnets and poles"
+        },
+        {
+          "p": "A magnet attracts iron, steel, nickel and cobalt, which are called magnetic or ferromagnetic materials. A freely suspended magnet settles with one end pointing to the north. That end is the north seeking pole. Like poles repel and unlike poles attract. Repulsion is the only sure test for a magnet, because a magnet attracts an unmagnetised piece of iron too. A magnet cut in two gives two complete magnets, each with a north and a south pole, so isolated poles do not exist."
+        },
+        {
+          "h": "Domain theory"
+        },
+        {
+          "p": "A magnetic material is made of tiny regions called domains. Each domain is a small magnet. In an unmagnetised piece the domains point in all directions and cancel. In a magnet most of the domains point the same way. Magnetising turns the domains into line. A magnet can be demagnetised by heating it strongly, by hammering it, or by placing it in a solenoid that carries a slowly reducing alternating current. A magnet can be made by stroking a steel bar in one direction with the pole of a magnet. It can also be made by placing the bar in a solenoid carrying a direct current. The pole formed at the end of the bar follows the rule for the solenoid: when you look at an end and the current goes clockwise, that end is a south pole."
+        },
+        {
+          "h": "Soft and hard magnetic materials"
+        },
+        {
+          "p": "Soft iron is easily magnetised and loses its magnetism easily. It is used for the cores of electromagnets, relays, electric bells and transformers. Steel is hard to magnetise but it keeps its magnetism, so it is used for permanent magnets. To protect a magnet from losing its strength, bar magnets are stored in pairs with unlike poles together and with soft iron keepers across the ends."
+        },
+        {
+          "h": "Magnetic fields"
+        },
+        {
+          "p": "A magnetic field is a region in which a magnetic force acts. Its direction is the direction that a free north pole would move. Field lines leave the north pole and enter the south pole. They never cross, and they are closest where the field is strongest. A point where the field of a magnet is exactly cancelled by the horizontal field of the Earth is a neutral point."
+        },
+        {
+          "h": "The Earth's magnetic field"
+        },
+        {
+          "p": "The Earth acts like a huge bar magnet. Its magnetic south pole is near the geographic north. The angle between the geographic meridian and the magnetic meridian is the angle of declination, or magnetic variation. The angle between the Earth's field and the horizontal at a place is the angle of dip. It is 90° at the magnetic poles and 0° at the magnetic equator."
+        },
+        {
+          "example": {
+            "q": "At a certain place a dip needle rests exactly vertical. What can you say about the place?",
+            "steps": "The angle of dip is the angle between the Earth's field and the horizontal. A vertical needle means the angle of dip is 90°, and that happens only at a magnetic pole.",
+            "a": "The place is at a magnetic pole of the Earth"
+          }
+        },
+        {
+                    "h": "Electromagnets"
+        },
+        {
+          "p": "A coil of wire with a soft iron core carrying a current becomes an electromagnet. Its strength increases with the number of turns, the size of the current and the presence of the iron core. Its magnetism can be switched off by stopping the current. Electromagnets are used in electric bells, relays, cranes that lift scrap metal and in loudspeakers. A soft iron ring placed round a delicate instrument shields it from a magnetic field, because the field lines pass through the iron instead."
+        },
+        {
+          "tip": "Remember the order. Electromagnets need soft iron. Permanent magnets need steel."
+        }
+      ],
+      "fastTips": [
+        "Repulsion is the only sure test for a magnet.",
+        "Domain theory: magnetising lines up the domains. Heating, hammering and alternating current demagnetise.",
+        "Soft iron is used for electromagnets and steel for permanent magnets."
+      ],
+      "questions": []
+    },
+    {
+      "id": "motors",
+      "title": "Magnetic effect of a current, motors and moving coil meters",
+      "summary": "Fields of wires and solenoids, force on a conductor, Fleming's left hand rule, forces between wires, motors and moving coil instruments.",
+      "lesson": [
+        {
+          "h": "Magnetic fields of currents"
+        },
+        {
+          "p": "A current in a wire produces a magnetic field round it. For a long straight wire, the field lines are circles round the wire, and their direction is given by the right hand grip rule: when the thumb points along the current, the fingers curl in the direction of the field. The magnitude is B = μ₀I ÷ 2πr, where μ₀ = 4π × 10⁻⁷ T m/A. Inside a long solenoid the field is uniform and B = μ₀nI, where n is the number of turns per metre. The unit of magnetic flux density B is the tesla (T)."
+        },
+        {
+          "formula": [
+            "B = μ₀ I ÷ (2π r)",
+            "B = μ₀ n I",
+            "F = B I L sin θ",
+            "torque on a coil = n B I A",
+            "F = B q v"
+          ]
+        },
+        {
+          "example": {
+            "q": "Find the magnetic field 0.1 m from a long straight wire carrying 10 A. Take μ₀ = 4π × 10⁻⁷ T m/A.",
+            "steps": "B = μ₀I ÷ 2πr = (4π × 10⁻⁷ × 10) ÷ (2π × 0.1) = 2 × 10⁻⁵ T.",
+            "a": "2 × 10⁻⁵ T"
+          }
+        },
+        {
+          "h": "Force on a current carrying conductor"
+        },
+        {
+          "p": "A conductor carrying a current in a magnetic field feels a force. When the conductor is at right angles to the field, the force is F = BIL, where L is the length in the field. The direction of the force is given by Fleming's left hand rule: let the thumb, the first finger and the second finger of the left hand be at right angles. The First finger points along the Field, the seCond finger along the Current, and the Thumb shows the direction of the Thrust or force. A charge q moving at speed v at right angles to a field B feels a force F = Bqv. This force is always at right angles to the velocity, so the charge moves in a circle."
+        },
+        {
+          "example": {
+            "q": "A wire of length 0.2 m carrying a current of 4 A is at right angles to a field of 0.5 T. Find the force on the wire.",
+            "steps": "F = BIL = 0.5 × 4 × 0.2 = 0.4 N.",
+            "a": "0.4 N"
+          }
+        },
+        {
+          "h": "Forces between parallel currents"
+        },
+        {
+          "p": "Two long parallel wires with currents in the same direction attract each other. Wires with currents in opposite directions repel each other. This effect is used to define the ampere."
+        },
+        {
+          "h": "The d.c. motor and the moving coil meter"
+        },
+        {
+          "p": "A d.c. motor has a coil that turns in a magnetic field when a current flows. A split ring called the commutator reverses the current in the coil every half turn so that it keeps on turning in the same direction. The torque on a coil of n turns, area A and current I in a field B is nBIA. The speed can be raised by increasing the current, the field or the number of turns. In a moving coil galvanometer, the coil turns in a radial field, so that the scale is uniform. Hair springs oppose the turning, so the deflection is proportional to the current. Its sensitivity is raised by having more turns, a stronger magnet or weaker hair springs. The same principle is used in the loudspeaker."
+        },
+        {
+          "example": {
+            "q": "A coil has 100 turns and an area of 0.01 m². It carries 2 A in a field of 0.2 T, with its plane parallel to the field. Find the torque.",
+            "steps": "τ = nBIA = 100 × 0.2 × 2 × 0.01 = 0.4 N m.",
+            "a": "0.4 N m"
+          }
+        },
+      {
+         "tip": "Use Fleming's left hand rule for motors. The right hand rule is for generators, which belong to electromagnetic induction."
+        }
+      ],
+      "fastTips": [
+        "F = BIL for a wire at right angles to the field.",
+        "Same direction currents in parallel wires attract. Opposite directions repel.",
+        "The commutator reverses the current each half turn. A radial field gives a uniform scale."
+      ],
+      "questions": []
+    },
+    {
+      "id": "induction",
+      "title": "Electromagnetic induction and the transformer",
+      "summary": "Faraday's and Lenz's laws, induced e.m.f., the a.c. generator, the transformer, eddy currents and the induction coil.",
+      "lesson": [
+        {
+          "h": "Faraday's and Lenz's laws"
+        },
+        {
+          "p": "When the magnetic flux linking a circuit changes, an e.m.f. is induced in it. Faraday's law says that the induced e.m.f. is directly proportional to the rate of change of the flux linkage: E = N ΔΦ ÷ Δt, where N is the number of turns. Lenz's law says that the induced current flows in the direction that opposes the change that produces it. This is why the e.m.f. formula carries a minus sign, and it expresses the conservation of energy. The e.m.f. can be increased by moving the magnet faster, using a stronger magnet or using more turns on the coil. The direction of the current in a moving straight conductor is given by Fleming's right hand rule: the First finger points along the Field, the thumb along the Motion, and the seCond finger shows the induced Current."
+        },
+        {
+          "formula": [
+            "E = N ΔΦ ÷ Δt",
+            "Φ = B A",
+            "E = B L v (straight conductor)",
+            "Vs ÷ Vp = Ns ÷ Np",
+            "Vs Is = Vp Ip (ideal transformer)",
+            "efficiency = (output power ÷ input power) × 100"
+          ]
+        },
+        {
+          "example": {
+            "q": "A coil of 200 turns has the flux through it changed from 0.05 Wb to 0.01 Wb in 0.2 s. Find the average induced e.m.f.",
+            "steps": "E = N ΔΦ ÷ Δt = 200 × (0.05 − 0.01) ÷ 0.2 = 200 × 0.04 ÷ 0.2 = 40 V.",
+            "a": "40 V"
+          }
+        },
+        {
+          "h": "The a.c. generator"
+        },
+        {
+          "p": "A coil rotating in a magnetic field cuts the field lines and has an e.m.f. induced in it. The ends of the coil are joined to slip rings, so the output is alternating current. The e.m.f. is greatest when the plane of the coil is parallel to the field, because the sides cut the lines fastest. It is zero when the plane of the coil is perpendicular to the field. The output can be increased by turning the coil faster, using more turns, a larger area or a stronger field. A d.c. generator uses a split ring commutator instead of slip rings."
+        },
+        {
+          "h": "The transformer"
+        },
+        {
+          "p": "A transformer changes the size of an alternating voltage. It has a primary coil and a secondary coil wound on a laminated soft iron core. The alternating current in the primary sets up a changing flux in the core and induces an e.m.f. in the secondary. For an ideal transformer Vs ÷ Vp = Ns ÷ Np. A step up transformer has more turns on the secondary and a step down transformer has fewer. Since the power in an ideal transformer is the same on both sides, a higher voltage means a lower current. A transformer does not work on direct current, because the flux does not change."
+        },
+        {
+          "example": {
+            "q": "A transformer has 500 turns on the primary and 50 turns on the secondary. The primary is connected to 240 V. Find the secondary voltage.",
+            "steps": "Vs = Vp × Ns ÷ Np = 240 × 50 ÷ 500 = 24 V.",
+            "a": "24 V"
+          }
+        },
+        {
+          "h": "Energy losses and uses"
+        },
+        {
+          "p": "In a real transformer, energy is lost as heat in the copper wires, because of the resistance, and as eddy currents in the core. Eddy currents are circulating currents that are induced in the iron. They are reduced by laminating the core, which means using thin sheets of iron insulated from each other. Energy is also lost through hysteresis and flux leakage. Electricity is transmitted at a very high voltage so that the current is small and the heat loss I²R in the cables is small. Eddy currents are put to use in induction furnaces and in electromagnetic braking. An induction coil produces a high voltage from a low direct voltage by interrupting the current in the primary. It is used in the ignition system of a petrol engine."
+        },
+        {
+          "tip": "The induced e.m.f. depends on how fast the flux changes, not on how large the flux is. A strong magnet at rest inside a coil induces nothing."
+        }
+      ],
+      "fastTips": [
+        "Faraday: induced e.m.f. is proportional to the rate of change of flux. Lenz: the induced current opposes the change.",
+        "Transformer: Vs ÷ Vp = Ns ÷ Np. Step up has more turns on the secondary and a smaller current.",
+        "Laminated cores reduce eddy currents. High voltage transmission reduces I²R loss."
+      ],
+      "questions": []
+    },
+    {
+      "id": "ac",
+      "title": "Alternating current and a.c. circuits",
+      "summary": "Peak and r.m.s. values, reactance, impedance, series RLC circuits, resonance and power.",
+      "lesson": [
+        {
+          "h": "Alternating current"
+        },
+        {
+          "p": "An alternating current changes its direction regularly. A sinusoidal voltage can be written V = V₀ sin 2πft, where V₀ is the peak value and f is the frequency. The r.m.s. value is the value of the steady direct current that would produce heat at the same rate in a resistor. For a sine wave, Vrms = V₀ ÷ √2 = 0.707 V₀, and Irms = I₀ ÷ √2. The mains voltage of 240 V is an r.m.s. value, so its peak value is about 339 V. Ammeters and voltmeters for a.c. read the r.m.s. values. The average power in a resistor is Irms² R."
+        },
+        {
+          "formula": [
+            "Vrms = V₀ ÷ √2",
+            "Irms = I₀ ÷ √2",
+            "XL = 2π f L",
+            "XC = 1 ÷ (2π f C)",
+            "Z = √(R² + (XL − XC)²)",
+            "f₀ = 1 ÷ (2π √(L C))",
+            "power = Irms Vrms cos φ"
+          ]
+        },
+      {
+         "example": {
+            "q": "The peak value of an alternating voltage is 311 V. Find the r.m.s. value. Take √2 = 1.41.",
+            "steps": "Vrms = V₀ ÷ √2 = 311 ÷ 1.41 = 220 V.",
+            "a": "about 220 V"
+          }
+        },
+        {
+          "h": "Inductors and capacitors in a.c."
+        },
+        {
+          "p": "An inductor opposes a change of current. Its reactance XL = 2πfL rises with the frequency, so it passes d.c. easily and blocks high frequencies. A capacitor blocks d.c. and its reactance XC = 1 ÷ 2πfC falls as the frequency rises. Both reactances are measured in ohms. In an inductor the current lags the voltage by 90°. In a capacitor the current leads the voltage by 90°. In a resistor the current and voltage are in phase. The memory aid is CIVIL: in a capacitor (C) the current (I) leads the voltage (V), and in an inductor (L) the voltage leads the current."
+        },
+        {
+          "example": {
+            "q": "Find the reactance of a 0.2 H inductor at a frequency of 50 Hz. Take π = 3.14.",
+            "steps": "XL = 2πfL = 2 × 3.14 × 50 × 0.2 = 62.8 Ω.",
+            "a": "62.8 Ω"
+          }
+        },
+        {
+          "h": "Series RLC circuits and resonance"
+        },
+        {
+          "p": "In a series circuit with a resistor, an inductor and a capacitor, the total opposition is the impedance Z = √(R² + (XL − XC)²). The current is Irms = Vrms ÷ Z. When XL = XC the impedance has its smallest value, equal to R, and the current is greatest. This is resonance. It occurs at the frequency f₀ = 1 ÷ (2π√LC). Resonance is used for tuning a radio receiver to one station. At resonance the voltage and current are in phase."
+        },
+        {
+          "example": {
+            "q": "A 30 Ω resistor and a coil of reactance 40 Ω are in series on an a.c. supply. Find the impedance.",
+            "steps": "Z = √(R² + XL²) = √(900 + 1600) = √2500 = 50 Ω.",
+            "a": "50 Ω"
+          }
+        },
+        {
+          "h": "Power in a.c. circuits"
+        },
+        {
+          "p": "The average power is P = Irms Vrms cos φ, where φ is the phase angle between the voltage and the current, and cos φ is the power factor. A pure inductor or a pure capacitor uses no average power because φ = 90°. Only the resistance dissipates energy. Rectifying and smoothing change a.c. into d.c."
+        },
+        {
+          "tip": "An a.c. meter reads r.m.s. values. Do not use the peak value unless the question says so."
+        }
+      ],
+      "fastTips": [
+        "Vrms = V₀ ÷ √2. The mains value is r.m.s.",
+        "XL = 2πfL rises with f. XC = 1 ÷ 2πfC falls with f.",
+        "Resonance: XL = XC, the impedance is the smallest and the current is the greatest."
+      ],
+      "questions": []
+    },
+    {
+      "id": "conduction",
+      "title": "Conduction through liquids, gases and electron beams",
+      "summary": "Electrolysis, Faraday's laws, electrochemical equivalent, discharge tubes, cathode rays and thermionic emission.",
+      "lesson": [
+        {
+          "h": "Conduction in liquids"
+        },
+        {
+          "p": "A substance that conducts when molten or dissolved in water and is decomposed by the current is an electrolyte. The plates that carry the current into and out of the liquid are the electrodes. The positive electrode is the anode and the negative electrode is the cathode. Positive ions move to the cathode and negative ions move to the anode. Sugar solution does not conduct, but copper sulphate solution does. During the electrolysis of copper sulphate solution with copper electrodes, copper is deposited on the cathode and the anode loses copper. This is used in electroplating and in the purification of copper."
+        },
+        {
+          "h": "Faraday's laws of electrolysis"
+        },
+        {
+          "p": "The first law states that the mass of a substance liberated at an electrode is directly proportional to the quantity of charge that passes. So m = zQ = zIt, where z is the electrochemical equivalent of the substance in kg per coulomb. The second law states that, for the same charge, the masses liberated are proportional to the chemical equivalents of the substances. The Faraday constant is about 96 500 C per mole of electrons. The mass deposited is m = (M ÷ nF) × It, where M is the molar mass and n is the charge number of the ion."
+        },
+        {
+          "formula": [
+            "m = z I t",
+            "m = (M ÷ (n F)) × I t",
+            "F ≈ 96 500 C/mol"
+          ]
+        },
+      {
+         "example": {
+            "q": "A current of 2 A passes through a solution for 30 minutes and deposits 1.2 g of metal. Find the electrochemical equivalent of the metal.",
+            "steps": "t = 30 × 60 = 1800 s. Q = It = 2 × 1800 = 3600 C. z = m ÷ Q = 1.2 ÷ 3600 = 3.3 × 10⁻⁴ g/C.",
+            "a": "3.3 × 10⁻⁴ g/C"
+          }
+        },
+        {
+          "h": "Conduction through gases"
+        },
+        {
+          "p": "A gas conducts only if it is ionised. At normal pressure a very high voltage is needed, and a spark passes. When the pressure in a discharge tube is lowered to about 1 mm of mercury, the gas glows. At a still lower pressure a dark space appears near the cathode, and at about 0.01 mm of mercury the glass glows with a green fluorescence. At that stage, rays called cathode rays are travelling from the cathode. Neon signs and fluorescent tubes are discharge tubes."
+        },
+        {
+          "h": "Cathode rays and thermionic emission"
+        },
+        {
+          "p": "Cathode rays are streams of fast moving electrons. They travel in straight lines, are deflected by electric and magnetic fields toward the positive side, cause fluorescence, produce heat, and when they strike a metal target they produce X rays. Thermionic emission is the release of electrons from a metal surface that has been heated. It is the source of electrons in a cathode ray tube, where the cathode is heated, the grid controls the brightness, the anodes accelerate and focus the beam, and the deflecting plates move the spot over the screen."
+        },
+        {
+          "tip": "The mass deposited depends on the charge, which is the current multiplied by the time. Always change minutes to seconds."
+        }
+      ],
+      "fastTips": [
+        "Faraday's first law: m = zIt. Change the time to seconds.",
+        "Positive ions go to the cathode. Negative ions go to the anode.",
+        "Cathode rays are electrons. They are deflected by both electric and magnetic fields."
+      ],
+      "questions": []
+    },
+    {
+      "id": "electronics",
+      "title": "Semiconductors, diodes, transistors and logic gates",
+      "summary": "Conductors, insulators and semiconductors, doping, the p n junction, rectification, the transistor and logic gates.",
+      "lesson": [
+        {
+          "h": "Semiconductors"
+        },
+        {
+          "p": "Silicon and germanium are semiconductors. At very low temperatures they are insulators, and their conductivity rises as the temperature rises. A pure semiconductor is intrinsic. Its conductivity is raised by doping, which means adding a very small amount of impurity. Doping with a pentavalent atom, such as phosphorus or arsenic, gives an n type semiconductor, in which the majority carriers are electrons. Doping with a trivalent atom, such as boron or aluminium, gives a p type semiconductor, in which the majority carriers are positive holes. Both types are electrically neutral."
+        },
+        {
+          "h": "The p n junction diode"
+        },
+        {
+          "p": "A p n junction is formed when p type and n type material are joined. It conducts when it is forward biased, which means that the p side is connected to the positive terminal of the supply. When reverse biased, only a tiny leakage current flows. A diode therefore passes current in one direction only, and this makes it useful for rectification, the change of a.c. to d.c. A half wave rectifier uses one diode and passes only one half of each cycle. A full wave rectifier uses four diodes in a bridge and passes both halves. A capacitor connected across the load smooths the output."
+        },
+        {
+          "example": {
+            "q": "A half wave rectifier is supplied with a.c. of frequency 50 Hz. What is the frequency of the ripple in the output?",
+            "steps": "A half wave rectifier gives one pulse for every cycle, so the ripple frequency equals the supply frequency, which is 50 Hz. A full wave rectifier would give 100 Hz.",
+            "a": "50 Hz"
+          }
+        },
+        {
+          "h": "The transistor"
+        },
+        {
+          "p": "A transistor has three regions, the emitter, the base and the collector. It is either n p n or p n p. It can act as an amplifier, because a small change in the base current produces a large change in the collector current, and as a switch. The current gain is the ratio of the collector current to the base current. For an n p n transistor, Ie = Ib + Ic, so the emitter current is the sum of the other two."
+        },
+        {
+          "example": {
+            "q": "In a transistor, the base current is 40 μA and the collector current is 2 mA. Find the current gain.",
+            "steps": "Ib = 40 μA = 0.04 mA. Gain = Ic ÷ Ib = 2 ÷ 0.04 = 50.",
+            "a": "50"
+          }
+        },
+        {
+          "h": "Logic gates"
+        },
+        {
+          "p": "A logic gate has outputs that are either 1 (high) or 0 (low). An AND gate gives 1 only when both inputs are 1. An OR gate gives 1 when either or both inputs are 1. A NOT gate inverts its input. A NAND gate is an AND gate followed by a NOT gate, so it gives 0 only when both inputs are 1. A NOR gate is an OR gate followed by a NOT gate, so it gives 1 only when both inputs are 0."
+        },
+        {
+          "table": {
+            "head": [
+              "Inputs A B",
+              "AND",
+              "OR",
+              "NAND",
+              "NOR"
+            ],
+            "rows": [
+              [
+                "0 0",
+                "0",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0 1",
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1 0",
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1 1",
+                "1",
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+            "tip": "Remember: a forward biased diode has the p side on the positive terminal. A NAND gate is the opposite of an AND gate."
+        }
+      ],
+      "fastTips": [
+        "n type has electrons as majority carriers. p type has holes.",
+        "A diode conducts only when forward biased. It is used for rectification.",
+        "NAND and NOR are the opposites of AND and OR."
+      ],
+      "questions": []
+    },
+    {
+      "id": "atomic",
+      "title": "Atomic structure, photons and X rays",
+      "summary": "Atomic models, energy levels, the photoelectric effect, the photon, X rays and wave particle duality.",
+      "lesson": [
+        {
+          "h": "Models of the atom"
+        },
+        {
+          "p": "Thomson's model pictured the atom as a sphere of positive charge with electrons embedded in it. Rutherford fired alpha particles at a thin gold foil. Most went straight through, a few were deflected through large angles and a very few came straight back. He concluded that the atom has a tiny, dense, positively charged nucleus holding almost all of its mass, with electrons moving round it in the empty space. Bohr proposed that electrons move only in certain allowed orbits without radiating energy, and that an atom radiates when an electron falls from one energy level to a lower one. The energy of the photon emitted is hf = E₂ − E₁. The line spectrum of an element is the evidence for energy levels."
+        },
+        {
+          "formula": [
+            "E = h f",
+            "c = f λ",
+            "hf = Φ + ½ m v²",
+            "hf₀ = Φ",
+            "λ = h ÷ (m v)",
+            "eV = hf (X rays)"
+          ]
+        },
+        {
+          "example": {
+            "q": "Find the energy of a photon of frequency 5 × 10¹⁴ Hz. Take h = 6.6 × 10⁻³⁴ J s.",
+            "steps": "E = hf = 6.6 × 10⁻³⁴ × 5 × 10¹⁴ = 3.3 × 10⁻¹⁹ J.",
+            "a": "3.3 × 10⁻¹⁹ J"
+          }
+        },
+        {
+          "h": "The photoelectric effect"
+        },
+        {
+          "p": "The photoelectric effect is the release of electrons from a metal surface when light of high enough frequency falls on it. Classical wave theory fails to explain it, but Einstein explained it with photons. The light is made of packets of energy, each of energy hf. One photon gives all its energy to one electron. Some energy, the work function Φ, frees the electron, and the rest becomes kinetic energy: hf = Φ + ½mv². For each metal there is a threshold frequency f₀ below which no electrons are emitted, however bright the light is. Below f₀, hf < Φ. A brighter light of the same frequency releases more electrons per second, so the photoelectric current rises, but the maximum kinetic energy stays the same. A higher frequency raises the maximum kinetic energy."
+        },
+        {
+          "example": {
+            "q": "The work function of a metal is 3.3 × 10⁻¹⁹ J. Find its threshold frequency. Take h = 6.6 × 10⁻³⁴ J s.",
+            "steps": "f₀ = Φ ÷ h = 3.3 × 10⁻¹⁹ ÷ 6.6 × 10⁻³⁴ = 5 × 10¹⁴ Hz.",
+            "a": "5 × 10¹⁴ Hz"
+          }
+        },
+        {
+          "h": "X rays"
+        },
+        {
+          "p": "X rays are produced when fast electrons strike a heavy metal target such as tungsten. Most of the energy becomes heat, so the target is cooled. A higher accelerating voltage gives X rays of greater penetration, called hard X rays. A higher filament current gives more electrons and so a greater intensity of X rays. X rays are electromagnetic waves, unaffected by electric and magnetic fields, and they affect photographic film and ionise gases. They are used in medicine to photograph bones, in industry to detect cracks, and in the study of crystal structure. The highest photon energy equals the energy of the electron, so eV = hf."
+        },
+        {
+          "h": "Wave particle duality"
+        },
+        {
+          "p": "Light behaves as a wave in interference and diffraction, and as a particle in the photoelectric effect. De Broglie suggested that matter also has wave properties, with wavelength λ = h ÷ mv. Electron diffraction confirmed this and the electron microscope uses it."
+        },
+        {
+          "tip": "Brightness changes the number of electrons emitted. Frequency changes their energy. Do not mix these up."
+        }
+      ],
+      "fastTips": [
+        "E = hf and hf = Φ + ½mv². Below the threshold frequency no electron is emitted.",
+        "Rutherford: a small, dense, positive nucleus. Most of the atom is empty space.",
+        "Higher voltage gives harder X rays. A higher filament current gives more intense X rays."
+      ],
+      "questions": []
+    },
+          {
+                  "id": "nuclear",
+      "title": "Radioactivity and nuclear energy",
+      "summary": "The nucleus, radiations, decay equations, half life, detectors, fission and fusion and mass energy.",
+      "lesson": [
+        {
+          "h": "The nucleus and radioactivity"
+        },
+        {
+          "p": "The nucleus contains protons and neutrons. The proton number Z is the number of protons and the nucleon number A is the number of protons plus neutrons. Isotopes have the same Z but different A. Radioactivity is the spontaneous disintegration of an unstable nucleus, with the emission of radiation. It is random and is not changed by temperature or pressure. There are three kinds of radiation. An alpha particle is a helium nucleus, ⁴₂He, with a charge of +2, and it is stopped by paper. A beta particle is a fast electron, and it is stopped by a few millimetres of aluminium. Gamma rays are electromagnetic waves of very short wavelength, and they are stopped only by thick lead. Alpha is the most strongly ionising and gamma is the least. In an electric or a magnetic field alpha and beta bend in opposite directions, while gamma is not deflected."
+        },
+        {
+          "formula": [
+            "N = N₀ (½)^(t ÷ T½)",
+            "activity A = λ N",
+            "λ = 0.693 ÷ T½",
+            "E = Δm c²"
+          ]
+        },
+        {
+          "h": "Decay equations"
+        },
+        {
+          "p": "In nuclear equations, the nucleon number and the proton number are both conserved. In alpha decay the nucleon number falls by 4 and the proton number by 2. In beta decay the nucleon number is unchanged and the proton number rises by 1. Gamma emission changes neither number."
+        },
+        {
+          "example": {
+            "q": "Uranium 238 (Z = 92) emits one alpha particle. Give the nucleon number and the proton number of the new nucleus.",
+            "steps": "A = 238 − 4 = 234 and Z = 92 − 2 = 90. The new nucleus is thorium 234.",
+            "a": "A = 234, Z = 90"
+          }
+        },
+        {
+          "h": "Half life"
+        },
+        {
+          "p": "The half life is the time taken for half of the radioactive nuclei in a sample to decay. After one half life half is left, after two a quarter is left and after three one eighth is left. The count rate must be corrected for the background radiation."
+        },
+        {
+          "example": {
+            "q": "A sample has a half life of 4 days. What fraction remains after 12 days?",
+            "steps": "12 days is 12 ÷ 4 = 3 half lives. The fraction left is (½)³ = 1/8.",
+            "a": "1/8"
+          }
+        },
+        {
+          "h": "Detectors, fission and fusion"
+        },
+        {
+          "p": "A Geiger Müller tube, a cloud chamber and a scintillation counter detect radiation by the ionisation it causes. In nuclear fission a heavy nucleus such as uranium 235, struck by a neutron, splits into two lighter nuclei and releases neutrons and energy. A chain reaction results, and it is controlled in a reactor by rods of cadmium or boron that absorb neutrons, and slowed by a moderator such as graphite or heavy water. In nuclear fusion two light nuclei join, as in the Sun. Fusion needs a very high temperature. The energy released comes from a loss of mass, according to E = Δm c². In a radioactive source, the radiations are used as tracers, in treating cancer, in sterilising and in dating old objects."
+        },
+        {
+          "example": {
+            "q": "In a nuclear reaction, the mass lost is 2 × 10⁻²⁹ kg. Find the energy released. Take c = 3 × 10⁸ m/s.",
+            "steps": "E = Δm c² = 2 × 10⁻²⁹ × 9 × 10¹⁶ = 1.8 × 10⁻¹² J.",
+            "a": "1.8 × 10⁻¹² J"
+          }
+        },
+        {
+          "tip": "Add up the top numbers and the bottom numbers on each side of the equation. Both must balance."
+        }
+      ],
+      "fastTips": [
+        "Alpha takes 4 from A and 2 from Z. Beta raises Z by 1 and leaves A the same.",
+        "After n half lives the fraction left is (½)ⁿ.",
+        "Fission splits a heavy nucleus. Fusion joins light nuclei. Energy comes from E = Δm c²."
       ],
       "questions": []
     }
   ]
 };
-
+            
           
           
+          
+   
+    
