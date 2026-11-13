@@ -987,7 +987,709 @@ Q.projectiles = [
       "An electric engine gives no exhaust gases at the point of use, so it does not pollute the air around it.", "A combustion engine releases carbon dioxide and other gases into the air.", null)
   ];
 
+  
+  // ======================= BATCH D: WAVES, SOUND, MIRRORS, REFRACTION, LENSES, INSTRUMENTS, SPECTRUM =======================
+  Q.waves = [
+    { gen: function (R, S) { var f = R.pick([50, 100, 200, 500]), l = R.pick([0.5, 2, 4]), v = f * l;
+        return { q: "A wave has a frequency of " + f + " Hz and a wavelength of " + l + " m. Find its speed.", correct: S.comma(v) + " m/s",
+          wrong: S.distract(S.comma(v) + " m/s", [N(f / l) + " m/s", N(l / f) + " m/s", S.comma(f + l) + " m/s", S.comma(v * 2) + " m/s"]),
+          explanation: "v = fλ = " + f + " × " + l + " = " + S.comma(v) + " m/s.", steps: ["Use v = fλ.", f + " × " + l + " = " + S.comma(v) + " m/s."], trap: "Speed is frequency multiplied by wavelength, not divided." }; } },
+    { gen: function (R, S) { var v = R.pick([300, 340, 1500]), f = R.pick([100, 200, 500, 1000]), l = v / f;
+        return { q: "A wave of frequency " + f + " Hz travels at " + S.comma(v) + " m/s. Find its wavelength.", correct: N(l) + " m",
+          wrong: S.distract(N(l) + " m", [N(v * f) + " m", N(f / v) + " m", N(l * 2) + " m", N(l / 2) + " m"]),
+          explanation: "λ = v ÷ f = " + S.comma(v) + " ÷ " + f + " = " + N(l) + " m.", steps: ["Rearrange v = fλ to λ = v ÷ f.", S.comma(v) + " ÷ " + f + " = " + N(l) + " m."], trap: "Wavelength is speed divided by frequency." }; } },
+    { gen: function (R, S) { var T = R.pick([0.02, 0.05, 0.01, 0.004]), f = 1 / T;
+        return { q: "A source produces waves with a period of " + T + " s. What is the frequency of the waves?", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(T) + " Hz", N(f * 2) + " Hz", N(f / 2) + " Hz", N(2 * Math.PI * f) + " Hz"]),
+          explanation: "f = 1 ÷ T = 1 ÷ " + T + " = " + N(f) + " Hz.", steps: ["Frequency and period are inverses.", "1 ÷ " + T + " = " + N(f) + " Hz."], trap: "A short period means a high frequency." }; } },
+    { gen: function (R, S) { var l = R.pick([5e-7, 6e-7, 4e-7]), D = R.pick([1, 2, 3]), a = R.pick([1e-3, 2e-3]), x = l * D / a;
+        return { q: "In a Young’s double slit experiment, light of wavelength " + sci(S, l, "m") + " falls on two slits " + sci(S, a, "m") + " apart. The screen is " + D + " m from the slits. Find the separation of adjacent bright fringes.", correct: sci(S, x, "m"),
+          wrong: S.distract(sci(S, x, "m"), [sci(S, l * a / D, "m"), sci(S, x * 1000, "m"), sci(S, x / 1000, "m"), sci(S, l * D * a, "m")]),
+          explanation: "x = λD ÷ a = (" + sci(S, l) + " × " + D + ") ÷ " + sci(S, a) + " = " + sci(S, x, "m") + ".", steps: ["Use x = λD ÷ a.", "λD = " + sci(S, l * D) + ".", "Divide by a: " + sci(S, x, "m") + "."], trap: "Slit separation is on the bottom, so wider slits give closer fringes." }; } },
+    ps("Which of the following can be polarised?", "Light waves", "Sound waves", "Longitudinal waves on a spring", "None of these",
+      "Only transverse waves can be polarised, because their vibrations are at right angles to the direction of travel and can be restricted to one plane. Light is transverse, while sound is longitudinal.", "Polarisation is the evidence that light is a transverse wave.",
+      [["The fact that light can be polarised shows that light is", "a transverse wave", "a longitudinal wave", "a stream of heavy particles", "a sound wave", "Only transverse waves can be polarised."]]),
+    ps("In a transverse wave, the particles of the medium vibrate", "at right angles to the direction of travel of the wave", "along the direction of travel of the wave", "in circles only", "with no motion at all",
+      "In a transverse wave, the displacement is perpendicular to the direction in which the wave moves. In a longitudinal wave it is parallel.", "Water waves and light are transverse. Sound is longitudinal.", null),
+    ps("Diffraction of a wave through a gap is greatest when the width of the gap is", "about the same as the wavelength", "much larger than the wavelength", "equal to ten times the wavelength", "zero",
+      "The spreading is noticeable only when the gap is of the order of the wavelength. This is why we hear round corners but do not see round them.", "Sound has a long wavelength and so diffracts easily. Light has a very short wavelength.", null),
+    ps("Two waves arrive at a point with a path difference of 2λ. At that point there is", "constructive interference", "destructive interference", "no wave at all", "total reflection",
+      "A path difference of a whole number of wavelengths means the waves arrive in phase and reinforce each other.", "Destructive interference needs an odd number of half wavelengths.",
+      [["Destructive interference of two coherent waves occurs when the path difference is", "an odd number of half wavelengths", "a whole number of wavelengths", "zero", "equal to the wavelength squared", "A path difference of (n + ½)λ puts the waves in antiphase, so they cancel."]]),
+    ps("A wave passes from deep water into shallow water. Which of these quantities does NOT change?", "The frequency", "The wavelength", "The speed", "The direction in general",
+      "The frequency is fixed by the source. The speed and the wavelength both decrease in shallow water.", "When a wave is refracted, f stays the same, and v and λ change together.", null),
+    ps("A progressive wave transfers", "energy but not matter", "matter but not energy", "both matter and energy", "neither energy nor matter",
+      "The particles of the medium only vibrate about their mean positions. The wave carries energy from one place to another.", "Think of a cork on water. It bobs up and down and does not travel with the wave.", null),
+    ps("Two points on a wave are a distance of half a wavelength apart. Their vibrations are", "in antiphase", "in phase", "a quarter of a cycle apart", "unrelated",
+      "Points one wavelength apart are in phase. Points half a wavelength apart have a phase difference of π and are in antiphase.", "Phase difference = 2π × (distance ÷ λ).", null, "uni")
+  ];
+
+Q.sound = [
+    { gen: function (R, S) { var t = R.pick([0.2, 0.5, 1, 2]), d = 340 * t / 2;
+        return { q: "A boy claps his hands and hears an echo from a wall after " + t + " s. Find the distance of the wall. (Speed of sound = 340 m/s)", correct: N(d) + " m",
+          wrong: S.distract(N(d) + " m", [N(d * 2) + " m", N(d / 2) + " m", N(340 / t) + " m", N(d + 340) + " m"]),
+          explanation: "The sound travels to the wall and back, so 2d = vt = 340 × " + t + " = " + N(340 * t) + " m. Then d = " + N(d) + " m.", steps: ["Total distance travelled = 340 × " + t + " = " + N(340 * t) + " m.", "This is twice the distance to the wall.", "d = " + N(d) + " m."], trap: "The echo covers the journey to the wall and back, so halve the total distance." }; } },
+    { gen: function (R, S) { var l = R.pick([0.34, 0.68, 1.7, 3.4]), f = 340 / l;
+        return { q: "A sound wave in air has a wavelength of " + l + " m. Find its frequency. (Speed of sound = 340 m/s)", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(340 * l) + " Hz", N(f * 2) + " Hz", N(f / 2) + " Hz", N(l / 340) + " Hz"]),
+          explanation: "f = v ÷ λ = 340 ÷ " + l + " = " + N(f) + " Hz.", steps: ["Use f = v ÷ λ.", "340 ÷ " + l + " = " + N(f) + " Hz."], trap: "A shorter wavelength means a higher frequency." }; } },
+    { gen: function (R, S) { var f1 = R.pick([256, 440, 512]), d = R.pick([2, 3, 4, 5]);
+        return { q: "Two tuning forks of frequencies " + f1 + " Hz and " + (f1 + d) + " Hz are sounded together. How many beats are heard per second?", correct: String(d),
+          wrong: S.distract(String(d), [String(2 * f1 + d), String(f1 + d), String(N(d / 2)), String(f1)]),
+          explanation: "The beat frequency is the difference of the two frequencies: " + (f1 + d) + " − " + f1 + " = " + d + " beats per second.", steps: ["Beat frequency = f₂ − f₁.", (f1 + d) + " − " + f1 + " = " + d + "."], trap: "Beats depend on the difference of frequencies, not on their sum." }; } },
+    { gen: function (R, S) { var L = R.pick([0.17, 0.34, 0.85, 0.425]), f = 340 / (4 * L);
+        return { q: "Find the fundamental frequency of a pipe of length " + L + " m that is closed at one end. (Speed of sound = 340 m/s)", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(f * 2) + " Hz", N(f / 2) + " Hz", N(340 / L) + " Hz", N(f * 4) + " Hz"]),
+          explanation: "For a closed pipe f₀ = v ÷ 4L = 340 ÷ (4 × " + L + ") = 340 ÷ " + N(4 * L) + " = " + N(f) + " Hz.", steps: ["The air column is a quarter of a wavelength long.", "f₀ = v ÷ 4L.", "= " + N(f) + " Hz."], trap: "A closed pipe uses 4L. An open pipe uses 2L." }; } },
+    { gen: function (R, S) { var L = R.pick([0.17, 0.34, 0.5, 0.85]), f = 340 / (2 * L);
+        return { q: "Find the fundamental frequency of a pipe of length " + L + " m that is open at both ends. (Speed of sound = 340 m/s)", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(f * 2) + " Hz", N(f / 2) + " Hz", N(340 / L) + " Hz", N(f * 4) + " Hz"]),
+          explanation: "For an open pipe f₀ = v ÷ 2L = 340 ÷ (2 × " + L + ") = 340 ÷ " + N(2 * L) + " = " + N(f) + " Hz.", steps: ["The pipe holds half a wavelength.", "f₀ = v ÷ 2L.", "= " + N(f) + " Hz."], trap: "An open pipe has twice the fundamental frequency of a closed pipe of the same length." }; } },
+    { gen: function (R, S) { var t = R.pick([[0.5, 100, 0.01], [1, 100, 0.01], [0.5, 400, 0.01], [0.25, 25, 0.01]]), L = t[0], T = t[1], mu = t[2], v = Math.sqrt(T / mu), f = v / (2 * L);
+        return { q: "A stretched string of length " + L + " m has a tension of " + T + " N and a mass per unit length of " + mu + " kg/m. Find its fundamental frequency.", correct: N(f) + " Hz",
+          wrong: S.distract(N(f) + " Hz", [N(f * 2) + " Hz", N(f / 2) + " Hz", N(v) + " Hz", N(T / mu / (2 * L)) + " Hz"]),
+          explanation: "The wave speed is v = √(T/μ) = √(" + T + " ÷ " + mu + ") = " + N(v) + " m/s. Then f₀ = v ÷ 2L = " + N(v) + " ÷ " + N(2 * L) + " = " + N(f) + " Hz.", steps: ["v = √(T ÷ μ) = " + N(v) + " m/s.", "The string holds half a wavelength, so λ = 2L = " + N(2 * L) + " m.", "f₀ = v ÷ λ = " + N(f) + " Hz."], trap: "Take the square root of T/μ before dividing by 2L." }; } },
+    ps("The pitch of a sound depends on its", "frequency", "amplitude", "speed", "wave form only",
+      "A higher frequency gives a higher pitch. The amplitude decides the loudness, and the mixture of overtones decides the quality.", "Pitch, loudness and quality depend on frequency, amplitude and waveform respectively.",
+      [["The loudness of a sound depends mainly on its", "amplitude", "frequency", "wavelength", "speed", "A larger amplitude carries more energy, so the sound is louder."]]),
+    ps("Sound cannot travel through", "a vacuum", "a solid", "a liquid", "a gas",
+      "Sound is a mechanical wave that needs particles to pass on the vibrations. A vacuum has none.", "Light and other electromagnetic waves can cross a vacuum, but sound cannot.", null),
+    ps("The speed of sound is greatest in", "steel", "water", "air", "a vacuum",
+      "The particles of a solid are closest together and are strongly linked, so vibrations are passed on fastest. The speed is lower in liquids and lowest in gases.", "Steel is roughly 15 times faster than air for sound.", null),
+    ps("To hear an echo clearly, separated from the original sound, the reflecting surface should be at least about", "17 m away", "1 m away", "5 m away", "100 mm away",
+      "The ear keeps a sound for about 0.1 s. To separate the echo, the sound must take at least 0.1 s for the round trip, so the surface must be about 340 × 0.1 ÷ 2 = 17 m away.", "Shorter distances give reverberation, where the echo blends with the original sound.", null),
+    ps("Two musical instruments play the same note at the same loudness, but they sound different. The difference is in their", "quality, caused by different overtones", "pitch", "loudness", "speed",
+      "Quality (timbre) depends on the number and strength of the overtones that accompany the fundamental.", "Same pitch and loudness but different sound means different quality.", null),
+    ps("A closed pipe of length L has a fundamental frequency f. A pipe of the same length but open at both ends has a fundamental frequency of", "2f", "f", "f/2", "4f",
+      "A closed pipe has f = v ÷ 4L and an open pipe has v ÷ 2L, which is twice as large.", "An open pipe supports all harmonics. A closed pipe only odd ones.", null, "uni"),
+    ps("Which of these is a use of ultrasound?", "Scanning an unborn baby", "Heating food quickly", "Sending radio programmes", "Cooking",
+      "Ultrasound reflects at boundaries between tissues, so it can build an image of an unborn baby without the harm of X rays. It is also used in sonar and for cleaning.", "Ultrasound is sound above 20 000 Hz. It is not an electromagnetic wave.", null)
+  ];
+
+ 
+  Q.reflection = [
+    { gen: function (R, S) { var d = R.pick([1, 2, 3, 5]);
+        return { q: "A boy stands " + d + " m in front of a plane mirror. How far is he from his image?", correct: 2 * d + " m",
+          wrong: S.distract(2 * d + " m", [d + " m", N(d / 2) + " m", 4 * d + " m", (d + 1) + " m"]),
+          explanation: "The image is as far behind the mirror as the object is in front. The distance from the boy to his image is " + d + " + " + d + " = " + 2 * d + " m.", steps: ["Image distance behind the mirror = " + d + " m.", "Distance to the image = " + d + " + " + d + " = " + 2 * d + " m."], trap: "The question asks about the image, not about the mirror. Double the distance." }; } },
+    { gen: function (R, S) { var th = R.pick([30, 45, 60, 90]), n = 360 / th - 1;
+        return { q: "How many images are formed by two plane mirrors inclined at an angle of " + th + " degrees?", correct: String(n),
+          wrong: S.distract(String(n), [String(n + 1), String(n - 1), String(2 * n), String(360 / th + 1)]),
+          explanation: "n = (360 ÷ θ) − 1 = (360 ÷ " + th + ") − 1 = " + 360 / th + " − 1 = " + n + ".", steps: ["360 ÷ " + th + " = " + 360 / th + ".", "Subtract one: " + n + "."], trap: "Do not forget to subtract 1 from 360 ÷ θ." }; } },
+    { gen: function (R, S) { var th = R.pick([10, 15, 20, 25]);
+        return { q: "A ray of light falls on a plane mirror. The mirror is turned through " + th + " degrees while the incident ray stays in the same direction. Through what angle does the reflected ray turn?", correct: 2 * th + " degrees",
+          wrong: S.distract(2 * th + " degrees", [th + " degrees", th / 2 + " degrees", 4 * th + " degrees", (90 - th) + " degrees"]),
+          explanation: "When a mirror turns through θ the reflected ray turns through 2θ, which is " + 2 * th + " degrees.", steps: ["The angle between the mirror and the normal changes by θ.", "Both the angle of incidence and the angle of reflection change by θ, so the ray turns through 2θ."], trap: "The reflected ray turns through twice the angle of the mirror." }; } },
+    { gen: function (R, S) { var Rr = R.pick([20, 30, 40, 60]), f = Rr / 2;
+        return { q: "A concave mirror has a radius of curvature of " + Rr + " cm. What is its focal length?", correct: f + " cm",
+          wrong: S.distract(f + " cm", [Rr + " cm", Rr * 2 + " cm", N(Rr / 4) + " cm", (Rr + 10) + " cm"]),
+          explanation: "f = R ÷ 2 = " + Rr + " ÷ 2 = " + f + " cm.", steps: ["The focus lies halfway between the pole and the centre of curvature.", "f = " + Rr + " ÷ 2 = " + f + " cm."], trap: "The focal length is half of the radius of curvature." }; } },
+    { gen: function (R, S) { var t = R.pick([[10, 30, 15], [10, 15, 30], [15, 30, 30], [12, 24, 24], [20, 60, 30]]), f = t[0], u = t[1], v = t[2];
+        return { q: "An object is placed " + u + " cm from a concave mirror of focal length " + f + " cm. Find the position of the image.", correct: v + " cm from the mirror",
+          wrong: S.distract(v + " cm from the mirror", [N(u + f) + " cm from the mirror", N(u - f) + " cm from the mirror", N(f * u / (u + f)) + " cm from the mirror", N(f * 2) + " cm from the mirror"]),
+          explanation: "1/v = 1/f − 1/u = 1/" + f + " − 1/" + u + " = " + (u - f) + "/" + (f * u) + ", so v = " + f * u + " ÷ " + (u - f) + " = " + v + " cm.", steps: ["Use 1/f = 1/u + 1/v.", "1/v = 1/" + f + " − 1/" + u + ".", "v = " + v + " cm."], trap: "Subtract the reciprocals and then invert at the end. Do not subtract the distances." }; } },
+    { gen: function (R, S) { var t = R.pick([[10, 30, 15, "0.5"], [10, 15, 30, "2"], [15, 30, 30, "1"], [20, 60, 30, "0.5"]]), f = t[0], u = t[1], v = t[2], m = t[3];
+        return { q: "A concave mirror of focal length " + f + " cm forms a real image of an object placed " + u + " cm in front of it. Find the magnification.", correct: m,
+          wrong: S.distract(m, [N(u / v), N(v - u), N(v + u), N(f / u)]),
+          explanation: "First 1/v = 1/" + f + " − 1/" + u + ", which gives v = " + v + " cm. Then m = v ÷ u = " + v + " ÷ " + u + " = " + m + ".", steps: ["Find v: " + v + " cm.", "m = v ÷ u = " + v + " ÷ " + u + " = " + m + "."], trap: "Magnification is image distance divided by object distance." }; } },
+    ps("Which of these statements about the image in a plane mirror is NOT correct?", "It is real and can be caught on a screen", "It is the same size as the object", "It is laterally inverted", "It is as far behind the mirror as the object is in front",
+      "The image in a plane mirror is virtual. Light only appears to come from behind the mirror, so it cannot be caught on a screen.", "A virtual image cannot be projected onto a screen.", null),
+    ps("A convex mirror is used as a driving mirror because it", "gives a wide field of view", "gives a magnified image", "gives a real image", "gives an inverted image",
+      "A convex mirror always gives an upright, diminished virtual image, and it covers a much wider area than a plane mirror.", "Wider view is bought at the cost of smaller images.", null),
+    ps("When an object is placed between the pole and the focus of a concave mirror, the image formed is", "virtual, upright and magnified", "real, inverted and magnified", "real, inverted and diminished", "at infinity",
+      "A concave mirror used as a shaving mirror gives a magnified, upright, virtual image behind the mirror when the object is closer than the focus.", "This is the only position of the object that gives a virtual image in a concave mirror.", null),
+    ps("An object is placed at the centre of curvature of a concave mirror. The image formed is", "real, inverted and the same size as the object", "virtual and upright", "real and magnified", "real and diminished",
+      "For an object at C, the image is also at C, and is real, inverted and the same size as the object.", "u = v = 2f gives magnification 1.", null),
+    ps("The first law of reflection says that", "the incident ray, the reflected ray and the normal lie in the same plane", "the angle of incidence is greater than the angle of reflection", "the reflected ray is always perpendicular to the mirror", "light reflects only from shiny surfaces",
+      "The incident ray, the normal at the point of incidence and the reflected ray all lie in one plane. The second law says that the angle of incidence equals the angle of reflection.", "Angles are measured from the normal, not from the mirror.", null),
+    ps("A torch has a concave mirror behind its bulb. To get a parallel beam of light the bulb is placed", "at the principal focus of the mirror", "at the centre of curvature", "at the pole", "far away from the mirror",
+      "Rays from a source at the focus become parallel after reflection from a concave mirror.", "This is the reverse of rays parallel to the axis meeting at the focus.", null)
+  ];
+
+    Q.refraction = [
+    { gen: function (R, S) { var t = R.pick([[0.6, 0.4, 1.5], [0.9, 0.6, 1.5], [0.6, 0.5, 1.2], [0.75, 0.5, 1.5], [0.8, 0.5, 1.6]]), a = t[0], b = t[1], n = t[2];
+        return { q: "Light passes from air into a glass block. The sine of the angle of incidence is " + a + " and the sine of the angle of refraction is " + b + ". Find the refractive index of the glass.", correct: N(n),
+          wrong: S.distract(N(n), [N(b / a), N(a * b), N(a + b), N(n + 0.5)]),
+          explanation: "n = sin i ÷ sin r = " + a + " ÷ " + b + " = " + N(n) + ".", steps: ["Use Snell’s law, n = sin i ÷ sin r.", a + " ÷ " + b + " = " + N(n) + "."], trap: "n is greater than 1 for glass. If you get a value below 1, you have the ratio upside down." }; } },
+    { gen: function (R, S) { var n = R.pick([1.5, 2, 1.25]), v = 3e8 / n;
+        return { q: "The refractive index of a medium is " + n + ". What is the speed of light in it? (Speed of light in air = 3 × 10⁸ m/s)", correct: sci(S, v, "m/s"),
+          wrong: S.distract(sci(S, v, "m/s"), [sci(S, 3e8 * n, "m/s"), sci(S, 3e8 - n, "m/s"), sci(S, 3e8 / (n * n), "m/s"), sci(S, 3e8, "m/s")]),
+          explanation: "v = c ÷ n = 3 × 10⁸ ÷ " + n + " = " + sci(S, v, "m/s") + ".", steps: ["Use n = c ÷ v, so v = c ÷ n.", "3 × 10⁸ ÷ " + n + " = " + sci(S, v, "m/s") + "."], trap: "Light is slower in a denser medium, so the answer is less than 3 × 10⁸ m/s." }; } },
+    { gen: function (R, S) { var t = R.pick([[3, 1.5, "1.5", 2], [6, 1.5, "1.5", 4], [12, 4 / 3, "4/3", 9], [8, 4 / 3, "4/3", 6]]), d = t[0], n = t[1], ns = t[2], a = t[3];
+        return { q: "A pool of water is " + d + " m deep. The refractive index of water is " + ns + ". How deep does the pool appear when viewed from directly above?", correct: a + " m",
+          wrong: S.distract(a + " m", [N(d * n) + " m", d + " m", N(d - 1) + " m", N(a * 2) + " m"]),
+          explanation: "Apparent depth = real depth ÷ n = " + d + " ÷ " + ns + " = " + a + " m.", steps: ["n = real depth ÷ apparent depth.", "Apparent depth = " + d + " ÷ " + ns + " = " + a + " m."], trap: "A pool always looks shallower than it is, so the apparent depth is less than the real depth." }; } },
+    { gen: function (R, S) { var l0 = R.pick([450, 600, 750]), n = R.pick([1.5, 2]), l = l0 / n;
+        return { q: "Light of wavelength " + l0 + " nm in air enters a medium of refractive index " + n + ". Find its wavelength in the medium.", correct: N(l) + " nm",
+          wrong: S.distract(N(l) + " nm", [N(l0 * n) + " nm", l0 + " nm", N(l0 - n) + " nm", N(l0 / (n * n)) + " nm"]),
+          explanation: "n = λ(air) ÷ λ(medium), so λ(medium) = " + l0 + " ÷ " + n + " = " + N(l) + " nm. The frequency stays the same.", steps: ["The frequency does not change and the speed falls by the factor n.", "So the wavelength also falls by the factor n.", l0 + " ÷ " + n + " = " + N(l) + " nm."], trap: "The wavelength shortens in a denser medium." }; } },
+    ps("Light travelling in a medium of refractive index 2 meets the boundary with air. The critical angle is", "30°", "45°", "60°", "90°",
+      "sin C = 1 ÷ n = 1 ÷ 2 = 0.5, so C = 30°.", "The critical angle is measured in the denser medium.",
+      [["The critical angle of a transparent material is 30°. Its refractive index is", "2", "1.5", "0.5", "1.33", "n = 1 ÷ sin C = 1 ÷ 0.5 = 2."]]),
+    ps("Total internal reflection can occur when light travels from", "glass to air, at an angle greater than the critical angle", "air to glass at any angle", "glass to air, at an angle less than the critical angle", "air to water at a large angle",
+      "Two conditions are needed: light going from a denser to a less dense medium, and an angle of incidence greater than the critical angle.", "Light entering a denser medium is never totally internally reflected.", null),
+    ps("Which of these devices depends on total internal reflection?", "An optical fibre", "A pinhole camera", "A convex lens used as a magnifier", "A plane mirror",
+      "An optical fibre keeps light inside its core by repeated total internal reflection. Prism periscopes and bicycle reflectors work in the same way.", "Plane mirrors use ordinary reflection from a silvered surface.", null),
+    ps("When light passes from air into glass, it", "bends towards the normal", "bends away from the normal", "does not change its direction", "increases its speed",
+      "Glass is denser than air, so light slows down and bends towards the normal.", "Light bends away from the normal when it goes from glass to air.", null),
+    ps("A mirage is seen on a hot road because", "light from the sky is totally reflected by layers of hot air near the road", "the road is wet", "light is diffracted by the hot air", "the road reflects light like a mirror",
+      "Hot air near the road is less dense, so it acts like a less dense medium. Light travelling downward is bent until it undergoes total internal reflection and is turned upward.", "A mirage is caused by refraction and total internal reflection, not by water.", null),
+    ps("A swimming pool appears shallower than it really is because", "light bends away from the normal as it leaves the water", "light bends towards the normal as it leaves the water", "water absorbs the light from the bottom", "water is transparent",
+      "Rays from the bottom bend away from the normal when they enter the air, so they seem to come from a higher point.", "The apparent depth is the real depth divided by the refractive index.", null),
+    ps("A glass prism has a refracting angle of 60° and a minimum deviation of 30°. Its refractive index is", "1.41", "1.50", "0.71", "2.00",
+      "n = sin((A + D)/2) ÷ sin(A/2) = sin 45° ÷ sin 30° = 0.707 ÷ 0.5 = 1.41.", "Use half of A + D in the top, and half of A in the bottom.", null, "uni"),
+    ps("The frequency of light that enters glass from air", "stays the same", "increases", "decreases", "becomes zero",
+      "The frequency is fixed by the source. The speed and the wavelength change, but the frequency does not.", "Remember f is unchanged by refraction.", null)
+  ];
+
+  
+  Q.lenses = [
+    { gen: function (R, S) { var t = R.pick([[10, 30, 15], [15, 30, 30], [20, 60, 30], [12, 24, 24], [10, 15, 30]]), f = t[0], u = t[1], v = t[2];
+        return { q: "An object is " + u + " cm from a converging lens of focal length " + f + " cm. Find the distance of the image from the lens.", correct: v + " cm",
+          wrong: S.distract(v + " cm", [N(u + f) + " cm", N(u - f) + " cm", N(f * u / (u + f)) + " cm", N(f * 2) + " cm"]),
+          explanation: "1/v = 1/f − 1/u = 1/" + f + " − 1/" + u + " = " + (u - f) + "/" + (f * u) + ", so v = " + v + " cm.", steps: ["Use 1/f = 1/u + 1/v.", "1/v = 1/" + f + " − 1/" + u + ".", "v = " + v + " cm."], trap: "Subtract the reciprocals, then invert. Do not subtract the distances." }; } },
+    { gen: function (R, S) { var t = R.pick([[10, 30, 15, "0.5"], [10, 15, 30, "2"], [15, 30, 30, "1"], [20, 60, 30, "0.5"]]), f = t[0], u = t[1], v = t[2], m = t[3];
+        return { q: "An object is placed " + u + " cm from a converging lens of focal length " + f + " cm. Find the magnification of the image.", correct: m,
+          wrong: S.distract(m, [N(u / v), N(v - u), N(v + u), N(f / u)]),
+          explanation: "1/v = 1/" + f + " − 1/" + u + " gives v = " + v + " cm. The magnification is v ÷ u = " + v + " ÷ " + u + " = " + m + ".", steps: ["First find v = " + v + " cm.", "m = v ÷ u = " + m + "."], trap: "Magnification is image distance over object distance." }; } },
+    { gen: function (R, S) { var f = R.pick([20, 25, 50, 100]), P = 100 / f;
+        return { q: "A converging lens has a focal length of " + f + " cm. What is its power?", correct: N(P) + " D",
+          wrong: S.distract(N(P) + " D", [N(f) + " D", N(1 / f) + " D", N(P * 10) + " D", N(P / 10) + " D"]),
+          explanation: "P = 1 ÷ f with f in metres. f = " + f / 100 + " m, so P = 1 ÷ " + f / 100 + " = " + N(P) + " D.", steps: ["Change the focal length to metres: " + f / 100 + " m.", "P = 1 ÷ " + f / 100 + " = " + N(P) + " dioptres."], trap: "Always convert the focal length to metres before using P = 1/f." }; } },
+    { gen: function (R, S) { var a = R.pick([1, 2, 3]), b = R.pick([2, 4, 5]), P = a + b, f = 100 / P;
+        return { q: "Two thin lenses of powers " + a + " D and " + b + " D are placed in contact. What is the focal length of the combination?", correct: N(f) + " cm",
+          wrong: S.distract(N(f) + " cm", [N(100 / a + 100 / b) + " cm", N(100 / (a * b)) + " cm", N(P) + " cm", N(f * 2) + " cm"]),
+          explanation: "The powers add: P = " + a + " + " + b + " = " + P + " D. Then f = 1 ÷ " + P + " = " + N(1 / P) + " m = " + N(f) + " cm.", steps: ["Combined power = " + a + " + " + b + " = " + P + " D.", "f = 1 ÷ P = " + N(f) + " cm."], trap: "Powers add. The focal lengths do not add." }; } },
+    { gen: function (R, S) { var Rr = R.pick([10, 20, 30]), n = R.pick([1.5, 2]), f = Rr / (2 * (n - 1));
+        return { q: "A double convex lens has two faces, each of radius of curvature " + Rr + " cm. The refractive index of the glass is " + n + ". Find its focal length.", correct: N(f) + " cm",
+          wrong: S.distract(N(f) + " cm", [N(Rr * (n - 1)) + " cm", N(Rr / (n - 1)) + " cm", N(Rr * 2) + " cm", N(f * 2) + " cm"]),
+          explanation: "1/f = (n − 1)(1/R₁ + 1/R₂) = " + N(n - 1) + " × (2/" + Rr + ") = " + N(2 * (n - 1) / Rr) + ", so f = " + N(f) + " cm.", steps: ["Use the lens maker’s formula.", "1/f = " + N(n - 1) + " × (1/" + Rr + " + 1/" + Rr + ").", "f = " + N(f) + " cm."], trap: "Both surfaces count, so the bracket is 2/R." }; } },
+    ps("A short sighted person can see near objects clearly but not distant ones. The defect is corrected by using", "a diverging lens", "a converging lens", "a plane mirror", "a prism",
+      "A short sighted eye focuses distant objects in front of the retina. A diverging lens spreads the rays slightly so that the image falls on the retina.", "Short sight, diverging lens. Long sight, converging lens.",
+      [["A person with long sight cannot see near objects clearly. The defect is corrected with", "a converging lens", "a diverging lens", "a cylindrical lens", "a plane glass", "A converging lens helps the eye bring light to a focus on the retina."]]),
+    ps("An object is placed at 2F from a converging lens. The image formed is", "real, inverted and the same size as the object", "virtual and upright", "real and magnified", "real and diminished",
+      "At 2F the image is formed at 2F on the other side, and is real, inverted and the same size.", "u = v = 2f gives magnification 1.", null),
+    ps("A converging lens is used as a magnifying glass. The object must be placed", "inside the focal length", "at the focal point", "at twice the focal length", "far beyond the focal length",
+      "Only when the object is between the lens and its focus is the image virtual, upright and magnified.", "At exactly F the image would be at infinity.", null),
+    ps("A diverging lens always forms an image that is", "virtual, upright and smaller than the object", "real and inverted", "real and magnified", "virtual and magnified",
+      "A diverging lens spreads the rays, so the image is always virtual, upright and diminished, on the same side as the object.", "A concave lens cannot form a real image of a real object.", null),
+    ps("In the real is positive sign convention, the focal length of a diverging lens is", "negative", "positive", "zero", "infinite",
+      "A diverging lens has a virtual focus, which is given a negative sign. A converging lens has f positive.", "The power of a diverging lens is negative as well.", null),
+    ps("A real image formed by a lens", "can be received on a screen", "cannot be received on a screen", "is always upright", "is always larger than the object",
+      "A real image is formed where light rays actually meet, so it can be caught on a screen. A virtual image cannot.", "Cameras and projectors form real images.", null),
+    ps("Which of the following is true of the normal near point of the human eye?", "It is about 25 cm from the eye", "It is at infinity", "It is about 2.5 cm from the eye", "It is about 250 cm from the eye",
+      "The least distance of distinct vision for a normal eye is about 25 cm.", "A person with long sight has a near point further away than 25 cm.", null)
+  ];
+
+    Q.instruments = [
+    { gen: function (R, S) { var f = R.pick([2, 5, 10]), M = 25 / f;
+        return { q: "A magnifying glass has a focal length of " + f + " cm. Find its magnification when the final image is at infinity. (Take the least distance of distinct vision as 25 cm.)", correct: N(M),
+          wrong: S.distract(N(M), [N(M + 1), N(f / 25), N(25 * f), N(M - 1)]),
+          explanation: "M = D ÷ f = 25 ÷ " + f + " = " + N(M) + ".", steps: ["At infinity M = D ÷ f.", "25 ÷ " + f + " = " + N(M) + "."], trap: "When the image is at the near point, the answer is one more, M = 1 + D/f." }; } },
+    { gen: function (R, S) { var fo = R.pick([80, 100, 120]), fe = R.pick([2, 4, 5]), M = fo / fe;
+        return { q: "An astronomical telescope has an objective of focal length " + fo + " cm and an eyepiece of focal length " + fe + " cm. Find its magnification in normal adjustment.", correct: N(M),
+          wrong: S.distract(N(M), [N(fe / fo), N(fo + fe), N(fo * fe), N(M + 1)]),
+          explanation: "M = f₀ ÷ fₑ = " + fo + " ÷ " + fe + " = " + N(M) + ".", steps: ["Use M = f₀ ÷ fₑ.", fo + " ÷ " + fe + " = " + N(M) + "."], trap: "The longer focal length goes on top. A magnification below 1 means the lenses are the wrong way round." }; } },
+    { gen: function (R, S) { var fo = R.pick([80, 100, 120]), fe = R.pick([2, 4, 5]), L = fo + fe;
+        return { q: "An astronomical telescope has an objective of focal length " + fo + " cm and an eyepiece of focal length " + fe + " cm. What is the length of the telescope in normal adjustment?", correct: L + " cm",
+          wrong: S.distract(L + " cm", [(fo - fe) + " cm", fo + " cm", N(fo * fe) + " cm", N(fo / fe) + " cm"]),
+          explanation: "In normal adjustment the lenses are separated by the sum of their focal lengths: " + fo + " + " + fe + " = " + L + " cm.", steps: ["The final image is at infinity.", "Length = f₀ + fₑ = " + L + " cm."], trap: "Add the two focal lengths. Dividing gives the magnification, not the length." }; } },
+    { gen: function (R, S) { var Mo = R.pick([10, 20, 40]), Me = R.pick([5, 10, 15]), M = Mo * Me;
+        return { q: "A compound microscope has an objective of magnification " + Mo + " and an eyepiece of magnification " + Me + ". Find its total magnification.", correct: String(M),
+          wrong: S.distract(String(M), [String(Mo + Me), String(Mo / Me), String(M * 2), String(Mo * Me * 10)]),
+          explanation: "The total magnification is the product: " + Mo + " × " + Me + " = " + M + ".", steps: ["M = Mₒ × Mₑ.", Mo + " × " + Me + " = " + M + "."], trap: "Multiply the two magnifications. Do not add them." }; } },
+    ps("In an astronomical telescope, the objective lens has", "a long focal length and a large diameter", "a short focal length and a small diameter", "a short focal length and a large diameter", "a long focal length and a small diameter",
+      "A large diameter collects more light, and a long focal length gives a high magnification f₀ ÷ fₑ.", "The eyepiece has the short focal length.", null),
+    ps("The image formed on the retina of the human eye is", "real, inverted and smaller than the object", "virtual and upright", "real, upright and larger", "virtual and inverted",
+      "The lens of the eye forms a real, inverted, diminished image on the retina. The brain interprets it as upright.", "A camera forms the same kind of image.", null),
+    ps("In a camera, the amount of light entering is controlled by the", "aperture", "shutter speed only", "focal length", "film",
+      "The aperture, like the iris of the eye, controls how much light enters. The shutter controls for how long light enters.", "A large aperture gives a bright image but less depth of field.", null),
+    ps("In the eye, the part that controls the amount of light entering is the", "iris", "retina", "cornea", "optic nerve",
+      "The iris changes the size of the pupil. It makes it smaller in bright light and larger in dim light.", "The retina is the screen where the image is formed.", null),
+    ps("In a compound microscope, the objective lens has", "a very short focal length, shorter than the eyepiece", "a long focal length", "the same focal length as the eyepiece", "no focal length",
+      "The objective has the shorter focal length and forms a real magnified image, which the eyepiece magnifies again.", "The telescope objective is the opposite, with a long focal length.", null),
+    ps("In a slide projector, the slide is placed", "just outside the principal focus of the lens", "inside the principal focus", "very far from the lens", "at the centre of the screen",
+      "Then the lens forms a real, inverted and much magnified image on a distant screen.", "The slide is put in upside down so the image looks upright.", null),
+    ps("The ability of the eye to focus on objects at different distances is called", "accommodation", "refraction", "dispersion", "diffraction",
+      "The ciliary muscles change the thickness of the lens to change its focal length.", "Accommodation is the work of the ciliary muscles.", null)
+  ];
+
+  
+  Q.spectrum = [
+    { gen: function (R, S) { var f = R.pick([1e8, 3e8, 3e9, 6e14]), l = 3e8 / f;
+        return { q: "Find the wavelength of an electromagnetic wave of frequency " + sci(S, f, "Hz") + " in a vacuum. (Speed of light = 3 × 10⁸ m/s)", correct: sci(S, l, "m"),
+          wrong: S.distract(sci(S, l, "m"), [sci(S, 3e8 * f, "m"), sci(S, l * 10, "m"), sci(S, l / 10, "m"), sci(S, f / 3e8, "m")]),
+          explanation: "λ = c ÷ f = 3 × 10⁸ ÷ " + sci(S, f) + " = " + sci(S, l, "m") + ".", steps: ["Use c = fλ, so λ = c ÷ f.", "3 × 10⁸ ÷ " + sci(S, f) + " = " + sci(S, l, "m") + "."], trap: "A higher frequency gives a shorter wavelength." }; } },
+    { gen: function (R, S) { var l = R.pick([[7.5e-7, "7.5 × 10⁻⁷ m"], [6e-7, "6 × 10⁻⁷ m"], [5e-7, "5 × 10⁻⁷ m"], [3e-7, "3 × 10⁻⁷ m"]]), f = 3e8 / l[0];
+        return { q: "Find the frequency of light of wavelength " + l[1] + ". (Speed of light = 3 × 10⁸ m/s)", correct: sci(S, f, "Hz"),
+          wrong: S.distract(sci(S, f, "Hz"), [sci(S, f * 10, "Hz"), sci(S, f / 10, "Hz"), sci(S, 3e8 * l[0], "Hz"), sci(S, f * 2, "Hz")]),
+          explanation: "f = c ÷ λ = 3 × 10⁸ ÷ " + l[1].replace(" m", "") + " = " + sci(S, f, "Hz") + ".", steps: ["Use f = c ÷ λ.", "= " + sci(S, f, "Hz") + "."], trap: "Take care with the negative power of ten." }; } },
+    ps("When white light passes through a glass prism, the colour that is bent the most is", "violet", "red", "green", "yellow",
+      "Violet light is slowed down most in glass, so it has the highest refractive index and is bent most. Red is bent least.", "Red bends least, violet most.",
+      [["In a spectrum formed by a glass prism, the colour that deviates least is", "red", "violet", "blue", "green", "Red light has the lowest refractive index in glass and so deviates least."]]),
+    ps("Which of the following lists the electromagnetic waves in order of increasing wavelength?", "Gamma rays, X rays, ultraviolet, visible light, infrared, microwaves, radio waves", "Radio waves, microwaves, infrared, visible light, ultraviolet, X rays, gamma rays", "Visible light, infrared, ultraviolet, X rays, radio waves", "Microwaves, gamma rays, radio waves, X rays",
+      "Gamma rays have the shortest wavelength and radio waves the longest. So increasing wavelength runs from gamma rays to radio waves.", "Read the question again: increasing wavelength is the opposite of increasing frequency.", null),
+    ps("All electromagnetic waves", "travel at the same speed in a vacuum", "have the same wavelength", "have the same frequency", "need a material medium",
+      "They all travel at 3 × 10⁸ m/s in a vacuum. They differ in wavelength and frequency.", "Electromagnetic waves are transverse and need no medium.", null),
+    ps("Which electromagnetic radiation is used to check for broken bones?", "X rays", "Infrared", "Radio waves", "Microwaves",
+      "X rays pass through soft tissue but are absorbed by bone, so they give a shadow picture of the bones.", "Gamma rays treat cancer. Ultraviolet sterilises.",
+      [["Which electromagnetic radiation is used in remote controls for television sets?", "Infrared", "X rays", "Gamma rays", "Ultraviolet", "Infrared carries the control signals over a short distance."]]),
+    ps("A red object is viewed in blue light. It appears", "black", "red", "blue", "white",
+      "A red object reflects only red light. Blue light has no red in it, so nothing is reflected and the object looks black.", "An object only reflects the colours that fall on it.", null),
+    ps("When red and green lights are mixed in equal amounts on a white screen, the colour seen is", "yellow", "cyan", "magenta", "white",
+      "Red and green light add to give yellow. Green and blue give cyan, and red and blue give magenta.", "All three primary colours together give white.", null),
+    ps("An optical fibre carries light along its length by", "total internal reflection", "diffraction", "dispersion", "polarisation",
+      "The light in the core meets the boundary with the cladding at an angle greater than the critical angle and is totally internally reflected again and again.", "The core has a higher refractive index than the cladding.", null),
+    ps("Laser light differs from the light of an ordinary lamp because it is", "monochromatic and coherent", "of many colours", "spread over a wide angle", "very weak",
+      "Laser light has a single wavelength, the waves are in step, and the beam is narrow and intense.", "These properties make lasers useful for surgery and cutting.", null),
+    ps("Which of these electromagnetic waves has the highest frequency?", "Gamma rays", "X rays", "Ultraviolet", "Radio waves",
+      "Gamma rays have the highest frequency and the shortest wavelength in the spectrum.", "Higher frequency means more energy per photon.", null),
+    ps("A rainbow is formed by", "refraction, internal reflection and dispersion of sunlight in raindrops", "diffraction of sunlight by clouds", "reflection of sunlight by the sky", "interference in thin films",
+      "Sunlight enters a raindrop, is dispersed on refraction, is reflected at the back and is refracted again as it leaves. We see the separated colours.", "The sun is behind the observer.", null),
+    ps("Ultraviolet radiation is used to", "detect forged banknotes", "cook food", "send telephone signals", "take pictures of bones",
+      "Many security marks glow when illuminated by ultraviolet light. It is also used to sterilise water and surfaces.", "Too much ultraviolet light causes skin cancer and eye damage.", null)
+  ];
+
+  // ======================= BATCH E1: ELECTROSTATICS, CAPACITORS, CELLS, RESISTIVITY, MAGNETISM, MOTORS =======================
+  Q.electrostatics = [
+    { gen: function (R, S) { var t = R.pick([[2, 3, 0.3], [1, 4, 0.2], [3, 3, 0.3], [2, 2, 0.2], [5, 2, 0.3]]), a = t[0], b = t[1], r = t[2], F = 9e9 * a * 1e-6 * b * 1e-6 / (r * r);
+        return { q: "Two point charges of " + a + " μC and " + b + " μC are " + r + " m apart in air. Find the force between them. (k = 9 × 10⁹ N m² C⁻²)", correct: N(F) + " N",
+          wrong: S.distract(N(F) + " N", [N(F * r) + " N", N(F * 10) + " N", N(F / 10) + " N", N(F * r * r * 10) + " N", N(F * 2) + " N"]),
+          explanation: "F = kQ₁Q₂ ÷ r² = 9 × 10⁹ × " + a + " × 10⁻⁶ × " + b + " × 10⁻⁶ ÷ " + N(r * r) + " = " + N(F) + " N.", steps: ["Convert to coulombs: " + a + " μC = " + a + " × 10⁻⁶ C.", "kQ₁Q₂ = " + N(9e9 * a * b * 1e-12) + ".", "Divide by r² = " + N(r * r) + ": " + N(F) + " N."], trap: "Square the distance, not the force. Convert microcoulombs to coulombs first." }; } },
+    { gen: function (R, S) { var F = R.pick([0.02, 0.04, 0.1]), q = R.pick([2e-6, 4e-6, 5e-6]), E = F / q;
+        return { q: "A charge of " + sci(S, q, "C") + " placed in an electric field experiences a force of " + F + " N. Find the strength of the field.", correct: sci(S, E, "N/C"),
+          wrong: S.distract(sci(S, E, "N/C"), [sci(S, F * q, "N/C"), sci(S, E / 1000, "N/C"), sci(S, E * 1000, "N/C"), sci(S, q / F, "N/C")]),
+          explanation: "E = F ÷ q = " + F + " ÷ " + sci(S, q) + " = " + sci(S, E, "N/C") + ".", steps: ["Field strength is the force per unit charge.", F + " ÷ " + sci(S, q) + " = " + sci(S, E, "N/C") + "."], trap: "Divide the force by the charge. Multiplying gives a quantity with no meaning here." }; } },
+    { gen: function (R, S) { var t = R.pick([[4, 0.6, 100], [2, 0.3, 200], [1, 0.3, 100], [9, 0.3, 900], [1, 0.1, 900]]), Q = t[0], r = t[1], E = t[2];
+        return { q: "Find the electric field strength at a distance of " + r + " m from a point charge of " + Q + " nC. (k = 9 × 10⁹ N m² C⁻²)", correct: E + " N/C",
+          wrong: S.distract(E + " N/C", [N(E * r) + " N/C", N(E / 10) + " N/C", N(E * 10) + " N/C", N(9 * Q / r) + " N/C"]),
+          explanation: "E = kQ ÷ r² = 9 × 10⁹ × " + Q + " × 10⁻⁹ ÷ " + N(r * r) + " = " + 9 * Q + " ÷ " + N(r * r) + " = " + E + " N/C.", steps: ["kQ = 9 × 10⁹ × " + Q + " × 10⁻⁹ = " + 9 * Q + ".", "r² = " + N(r * r) + ".", "E = " + E + " N/C."], trap: "The field falls with the square of the distance. For potential use kQ ÷ r, which is not squared." }; } },
+    { gen: function (R, S) { var t = R.pick([[5, 0.15, 300], [2, 0.3, 60], [4, 0.6, 60], [1, 0.09, 100], [3, 0.9, 30]]), Q = t[0], r = t[1], V = t[2];
+        return { q: "Find the electric potential at a distance of " + r + " m from a point charge of " + Q + " nC. (k = 9 × 10⁹ N m² C⁻²)", correct: V + " V",
+          wrong: S.distract(V + " V", [N(V / r) + " V", N(V * r) + " V", N(V * 2) + " V", N(V / 2) + " V"]),
+          explanation: "V = kQ ÷ r = 9 × 10⁹ × " + Q + " × 10⁻⁹ ÷ " + r + " = " + 9 * Q + " ÷ " + r + " = " + V + " V.", steps: ["kQ = " + 9 * Q + ".", "Divide by r = " + r + ": " + V + " V."], trap: "Potential is not squared in the distance. Using r² gives the wrong answer." }; } },
+    { gen: function (R, S) { var q = R.pick([2, 5, 10]), V = R.pick([50, 100, 200]), W = q * 1e-6 * V;
+        return { q: "How much work is done in moving a charge of " + q + " μC through a potential difference of " + V + " V?", correct: sci(S, W, "J"),
+          wrong: S.distract(sci(S, W, "J"), [sci(S, W * 1e6, "J"), sci(S, W / 1e3, "J"), sci(S, W * 1e3, "J"), sci(S, q / V, "J")]),
+          explanation: "W = qV = " + q + " × 10⁻⁶ × " + V + " = " + sci(S, W, "J") + ".", steps: ["Change to coulombs: " + q + " × 10⁻⁶ C.", "Multiply by the voltage: " + sci(S, W, "J") + "."], trap: "Remember the 10⁻⁶ in microcoulombs." }; } },
+    { gen: function (R, S) { var V = R.pick([100, 500, 1000]), W = V * 1.6e-19;
+        return { q: "An electron is accelerated from rest through a potential difference of " + S.comma(V) + " V. What kinetic energy does it gain? (e = 1.6 × 10⁻¹⁹ C)", correct: sci(S, W, "J"),
+          wrong: S.distract(sci(S, W, "J"), [sci(S, W * 1000, "J"), sci(S, W / 1000, "J"), sci(S, V / 1.6e-19, "J"), sci(S, W * 2, "J")]),
+          explanation: "The energy gained is eV = 1.6 × 10⁻¹⁹ × " + S.comma(V) + " = " + sci(S, W, "J") + ". This is " + S.comma(V) + " electron volts.", steps: ["Work done on the charge = eV.", "1.6 × 10⁻¹⁹ × " + S.comma(V) + " = " + sci(S, W, "J") + "."], trap: "The answer in joules is tiny. One electron volt is 1.6 × 10⁻¹⁹ J." }; } },
+    { gen: function (R, S) { var V = R.pick([100, 200, 500]), d = R.pick([0.01, 0.02, 0.05]), E = V / d;
+        return { q: "A potential difference of " + V + " V is applied across two parallel plates " + d + " m apart. Find the field strength between the plates.", correct: S.comma(E) + " V/m",
+          wrong: S.distract(S.comma(E) + " V/m", [S.comma(V * d) + " V/m", S.comma(E * 10) + " V/m", S.comma(E / 10) + " V/m", S.comma(d / V * 1000) + " V/m"]),
+          explanation: "E = V ÷ d = " + V + " ÷ " + d + " = " + S.comma(E) + " V/m.", steps: ["The field between plates is uniform.", "E = V ÷ d = " + S.comma(E) + " V/m."], trap: "A smaller gap gives a stronger field for the same voltage." }; } },
+    ps("When a negatively charged rod is brought near the cap of an uncharged gold leaf electroscope, the leaf diverges. This is because", "electrons are driven from the cap to the leaf and the stem", "positive charges move to the leaf", "the rod gives its charge to the cap by contact", "the leaf is attracted by the rod",
+      "The negative rod repels electrons in the cap down to the leaf and stem. Both leaf and stem become negative and repel each other. No charge is transferred.", "This is charging by induction. The charge induced on the leaf is the same sign as the rod and the cap has the opposite sign.", null),
+    ps("The force between two point charges is F. If the distance between them is doubled, the force becomes", "F/4", "F/2", "2F", "4F",
+      "The force is inversely proportional to the square of the distance, so doubling the distance makes the force one quarter.", "It is an inverse square law.",
+      [["The force between two charges is F. If the distance is halved, the force becomes", "4F", "2F", "F/2", "F/4", "Halving the distance multiplies the force by 2² = 4."]]),
+    ps("A lightning conductor has pointed spikes because", "charge collects most densely at points, and leaks away into the air", "points are better conductors", "they are cheaper to make", "points reflect lightning",
+      "The charge density is greatest at points, so the field there is strong enough to ionise the air. Charged air particles neutralise the cloud charge slowly and safely.", "The spikes discharge the air. They do not attract lightning.", null),
+    ps("No work is done in moving a charge along an equipotential surface because", "the potential difference between the points is zero", "the force is zero", "the charge is zero", "the field is always zero",
+      "Work = q × potential difference. On an equipotential surface the potential difference is zero, so no work is done.", "The field may not be zero, but it is perpendicular to the surface, so the force does no work along it.", null),
+    ps("Which statement about electric field lines is correct?", "They start on positive charges and end on negative charges", "They start on negative charges and end on positive charges", "They can cross each other", "They are closer together where the field is weaker",
+      "By convention the field lines show the direction of the force on a positive charge, so they leave positive charges and enter negative charges. They never cross.", "Closer lines mean a stronger field.", null)
+  ];
+
+  
+  Q.capacitors = [
+    { gen: function (R, S) { var q = R.pick([20, 50, 100]), V = R.pick([10, 20, 50]), C = q / V;
+        return { q: "A capacitor holds a charge of " + q + " μC when the potential difference across it is " + V + " V. Find its capacitance.", correct: N(C) + " μF",
+          wrong: S.distract(N(C) + " μF", [N(q * V) + " μF", N(V / q) + " μF", N(C * 10) + " μF", N(C / 10) + " μF"]),
+          explanation: "C = Q ÷ V = " + q + " ÷ " + V + " = " + N(C) + " μF.", steps: ["C = Q ÷ V.", q + " ÷ " + V + " = " + N(C) + " μF."], trap: "Capacitance is charge divided by voltage. The unit stays in microfarads when the charge is in microcoulombs." }; } },
+    { gen: function (R, S) { var C = R.pick([2, 10, 100]), V = R.pick([10, 20, 50]), W = 0.5 * C * 1e-6 * V * V;
+        return { q: "Find the energy stored in a " + C + " μF capacitor that is charged to " + V + " V.", correct: sci(S, W, "J"),
+          wrong: S.distract(sci(S, W, "J"), [sci(S, C * 1e-6 * V * V, "J"), sci(S, 0.5 * C * 1e-6 * V, "J"), sci(S, W * 1000, "J"), sci(S, W / 1000, "J")]),
+          explanation: "W = ½CV² = ½ × " + C + " × 10⁻⁶ × " + V + "² = " + sci(S, W, "J") + ".", steps: ["Use W = ½CV².", "V² = " + V * V + ".", "W = ½ × " + C + " × 10⁻⁶ × " + V * V + " = " + sci(S, W, "J") + "."], trap: "Square the voltage and keep the half." }; } },
+    { gen: function (R, S) { var t = R.pick([[6, 3, 2], [4, 4, 2], [10, 10, 5], [12, 6, 4], [2, 2, 1]]), a = t[0], b = t[1], C = t[2];
+        return { q: "Two capacitors of " + a + " μF and " + b + " μF are connected in series. Find the total capacitance.", correct: C + " μF",
+          wrong: S.distract(C + " μF", [(a + b) + " μF", N(a * b) + " μF", N((a + b) / 2) + " μF", N(C * 2) + " μF"]),
+          explanation: "1/C = 1/" + a + " + 1/" + b + " = " + N(1 / a + 1 / b) + ", so C = " + C + " μF.", steps: ["For series capacitors add the reciprocals.", "1/C = 1/" + a + " + 1/" + b + ".", "C = " + C + " μF."], trap: "The series total is always smaller than the smallest capacitor." }; } },
+    { gen: function (R, S) { var a = R.pick([2, 4, 6, 10]), b = R.pick([3, 5, 8]), C = a + b;
+        return { q: "Two capacitors of " + a + " μF and " + b + " μF are connected in parallel. Find the total capacitance.", correct: C + " μF",
+          wrong: S.distract(C + " μF", [N(a * b / (a + b)) + " μF", N(a * b) + " μF", N(C / 2) + " μF", N(C * 2) + " μF"]),
+          explanation: "In parallel the capacitances add: " + a + " + " + b + " = " + C + " μF.", steps: ["Parallel capacitors add directly.", a + " + " + b + " = " + C + " μF."], trap: "Do not mix up the series and parallel rules." }; } },
+    { gen: function (R, S) { var t = R.pick([[3, 6, 9, 2, 18], [4, 4, 12, 2, 24], [6, 12, 12, 4, 48], [2, 2, 10, 1, 10]]), a = t[0], b = t[1], V = t[2], C = t[3], Qq = t[4];
+        return { q: "Two capacitors of " + a + " μF and " + b + " μF are connected in series across a " + V + " V supply. Find the charge on each capacitor.", correct: Qq + " μC",
+          wrong: S.distract(Qq + " μC", [(a + b) * V + " μC", N(a * V) + " μC", N(b * V) + " μC", N(Qq / 2) + " μC"]),
+          explanation: "The total capacitance is " + C + " μF, since 1/C = 1/" + a + " + 1/" + b + ". The charge on the combination is Q = CV = " + C + " × " + V + " = " + Qq + " μC. In series each capacitor holds this same charge.", steps: ["1/C = 1/" + a + " + 1/" + b + ", so C = " + C + " μF.", "Q = CV = " + C + " × " + V + " = " + Qq + " μC.", "Series capacitors carry equal charge."], trap: "In series the charge is the same on each. It is the voltage that is shared." }; } },
+    { gen: function (R, S) { var Rr = R.pick([1, 2, 5]), C = R.pick([10, 20, 100]), t = Rr * 1e3 * C * 1e-6;
+        return { q: "A capacitor of " + C + " μF is charged through a resistor of " + Rr + " kΩ. Find the time constant of the circuit.", correct: N(t, 4) + " s",
+          wrong: S.distract(N(t, 4) + " s", [N(t * 1000, 4) + " s", N(t / 1000, 4) + " s", N(t * 10, 4) + " s", N(t / 10, 4) + " s"]),
+          explanation: "τ = RC = " + Rr * 1000 + " × " + C + " × 10⁻⁶ = " + N(t, 4) + " s.", steps: ["Convert: R = " + Rr * 1000 + " Ω and C = " + C + " × 10⁻⁶ F.", "τ = RC = " + N(t, 4) + " s."], trap: "Change kilohms and microfarads to ohms and farads." }; } },
+    ps("The capacitance of a parallel plate capacitor is increased by", "inserting a dielectric between the plates", "moving the plates further apart", "reducing the area of the plates", "removing the insulator",
+      "A dielectric reduces the field between the plates and lets more charge be stored for the same voltage. C also rises when the area is larger or the separation is smaller.", "C = ε₀A ÷ d for air. Bigger A and smaller d give a larger capacitance.", null),
+    ps("If the potential difference across a capacitor is doubled, the energy stored becomes", "four times as large", "twice as large", "half as large", "unchanged",
+      "W = ½CV², so the energy is proportional to V². Doubling V multiplies W by 4.", "Energy goes with the square of the voltage.", null),
+    ps("One farad is equal to one", "coulomb per volt", "volt per coulomb", "joule per coulomb", "ampere per second",
+      "From C = Q ÷ V, one farad is one coulomb for each volt.", "A farad is a very large unit, so microfarads are common.", null),
+    ps("Which of these is a use of a capacitor?", "Smoothing the output of a rectifier", "Increasing the current in a circuit", "Producing a direct current", "Measuring a magnetic field",
+      "A capacitor stores charge and releases it as the voltage falls, which smooths the ripple of a rectified supply. It is also used for tuning radios and in camera flash units.", "A capacitor blocks steady direct current once it is charged.", null),
+    ps("Capacitors in series all carry", "the same charge", "the same voltage", "the same capacitance", "the same energy",
+      "The same current flows for the same time through each capacitor in series, so each has the same charge. The voltages add up to the supply voltage.", "In parallel it is the voltage that is the same.", null)
+  ];
+
+  
+  Q.cells = [
+    { gen: function (R, S) { var E = R.pick([6, 9, 12]), I = R.pick([1, 2, 3]), r = R.pick([0.5, 1]), V = E - I * r;
+        return { q: "A cell of e.m.f. " + E + " V and internal resistance " + r + " Ω delivers a current of " + I + " A. Find the terminal voltage.", correct: N(V) + " V",
+          wrong: S.distract(N(V) + " V", [E + " V", N(E + I * r) + " V", N(I * r) + " V", N(E / I) + " V"]),
+          explanation: "The lost volts are Ir = " + I + " × " + r + " = " + N(I * r) + " V. V = E − Ir = " + E + " − " + N(I * r) + " = " + N(V) + " V.", steps: ["Lost volts = I × r = " + N(I * r) + " V.", "V = E − Ir = " + N(V) + " V."], trap: "The terminal voltage is less than the e.m.f. when the cell supplies current." }; } },
+    { gen: function (R, S) { var t = R.pick([[12, 5, 1, 2], [6, 2, 1, 2], [9, 4, 2, 1.5], [12, 3, 1, 3], [3, 4, 1, 0.6]]), E = t[0], Rr = t[1], r = t[2], I = t[3];
+        return { q: "A cell of e.m.f. " + E + " V and internal resistance " + r + " Ω is connected to an external resistor of " + Rr + " Ω. Find the current in the circuit.", correct: I + " A",
+          wrong: S.distract(I + " A", [N(E / Rr) + " A", N(E / r) + " A", N(E / (Rr - r)) + " A", N(E * (Rr + r)) + " A"]),
+          explanation: "I = E ÷ (R + r) = " + E + " ÷ (" + Rr + " + " + r + ") = " + E + " ÷ " + (Rr + r) + " = " + I + " A.", steps: ["Total resistance = " + Rr + " + " + r + " = " + (Rr + r) + " Ω.", "I = " + E + " ÷ " + (Rr + r) + " = " + I + " A."], trap: "Include the internal resistance in the total." }; } },
+    { gen: function (R, S) { var E = R.pick([1.5, 2, 6]), I = R.pick([0.5, 1, 2]), d = R.pick([0.1, 0.2, 0.5]), r = d / I;
+        return { q: "A cell of e.m.f. " + E + " V has a terminal voltage of " + N(E - d) + " V when it delivers a current of " + I + " A. Find its internal resistance.", correct: N(r) + " Ω",
+          wrong: S.distract(N(r) + " Ω", [N((E - d) / I) + " Ω", N(E / I) + " Ω", N(d * I) + " Ω", N(r * 2) + " Ω"]),
+          explanation: "Lost volts = " + E + " − " + N(E - d) + " = " + d + " V. r = lost volts ÷ I = " + d + " ÷ " + I + " = " + N(r) + " Ω.", steps: ["Lost volts = E − V = " + d + " V.", "r = " + d + " ÷ " + I + " = " + N(r) + " Ω."], trap: "Divide the lost volts, not the terminal voltage, by the current." }; } },
+    { gen: function (R, S) { var n = R.pick([2, 3, 4, 6]), e = R.pick([1.5, 2]), E = n * e;
+        return { q: "Find the total e.m.f. of " + n + " identical cells, each of e.m.f. " + e + " V, joined in series.", correct: N(E) + " V",
+          wrong: S.distract(N(E) + " V", [N(e) + " V", N(e / n) + " V", N(E * 2) + " V", N(e + n) + " V"]),
+          explanation: "For cells in series the e.m.f.s add: " + n + " × " + e + " = " + N(E) + " V.", steps: ["Series cells add their e.m.f.", n + " × " + e + " = " + N(E) + " V."], trap: "In parallel the e.m.f. would stay at " + e + " V." }; } },
+    { gen: function (R, S) { var n = R.pick([2, 4, 5]), r = R.pick([0.5, 1, 2]), rt = r / n;
+        return { q: "Find the total internal resistance of " + n + " identical cells, each of internal resistance " + r + " Ω, joined in parallel.", correct: N(rt) + " Ω",
+          wrong: S.distract(N(rt) + " Ω", [N(r * n) + " Ω", N(r) + " Ω", N(rt * 2) + " Ω", N(r + n) + " Ω"]),
+          explanation: "For identical cells in parallel the internal resistance is r ÷ n = " + r + " ÷ " + n + " = " + N(rt) + " Ω.", steps: ["Resistances in parallel give r ÷ n for n equal ones.", r + " ÷ " + n + " = " + N(rt) + " Ω."], trap: "In series the internal resistance would be nr." }; } },
+    ps("The e.m.f. of a cell is best described as", "the energy converted per unit charge in driving charge round the whole circuit", "the voltage across the external resistor", "the force the cell exerts", "the current the cell can give",
+      "E.m.f. is the energy given by the cell to each coulomb of charge, including the energy used inside the cell.", "The terminal voltage is less than the e.m.f. when current flows.", null),
+    ps("The voltmeter reading across a cell on open circuit is the", "e.m.f. of the cell", "lost volts", "terminal voltage under load", "internal resistance",
+      "With no current, nothing is lost in the internal resistance, so the high resistance voltmeter reads the e.m.f.", "When current flows, the voltmeter reads the terminal voltage, which is smaller.", null),
+    ps("In a Leclanché cell, manganese dioxide is used to", "remove the hydrogen bubbles from the carbon rod", "prevent local action", "increase the e.m.f.", "make the zinc dissolve",
+      "Hydrogen bubbles collect on the carbon rod and raise the internal resistance. This is polarisation, and manganese dioxide is the depolariser that oxidises the hydrogen.", "Local action is prevented by amalgamating the zinc with mercury.", null),
+    ps("Local action in a simple cell is prevented by", "amalgamating the zinc with mercury", "adding manganese dioxide", "using a stronger acid", "using a larger carbon rod",
+      "Impurities in the zinc form tiny cells that waste the zinc. Coating it with mercury covers the impurities, so the zinc only dissolves when current flows.", "Polarisation and local action are different problems with different cures.", null),
+    ps("A lead acid accumulator is a secondary cell. This means that it", "can be recharged by passing a current through it in the opposite direction", "cannot be recharged", "has no e.m.f.", "works only once",
+      "A secondary cell has reversible chemical changes, so it can be recharged. A primary cell cannot.", "The lead acid cell has an e.m.f. of about 2 V and a very low internal resistance.", null),
+    ps("The maximum power is delivered to an external resistor when its resistance is", "equal to the internal resistance of the cell", "zero", "very large", "twice the internal resistance",
+      "For a cell of e.m.f. E and internal resistance r, the power in an external resistor R is greatest when R = r.", "At R = 0 the power in the external resistor is zero, and at very large R the current is nearly zero.", null, "uni")
+  ];
+
+  Q.resistivity = [
+    { gen: function (R, S) { var rho = R.pick([[1.7e-8, "copper"], [2.8e-8, "aluminium"], [5e-7, "constantan"]]), L = R.pick([5, 10, 20]), A = R.pick([1e-6, 2e-6, 5e-7]), r = rho[0] * L / A;
+        return { q: "Find the resistance of a " + rho[1] + " wire of length " + L + " m and cross sectional area " + sci(S, A, "m²") + ". The resistivity of " + rho[1] + " is " + sci(S, rho[0], "Ω m") + ".", correct: N(r, 3) + " Ω",
+          wrong: S.distract(N(r, 3) + " Ω", [N(r * 10, 3) + " Ω", N(r / 10, 3) + " Ω", N(rho[0] * A / L * 1e8, 3) + " Ω", N(r * 2, 3) + " Ω"]),
+          explanation: "R = ρL ÷ A = " + sci(S, rho[0]) + " × " + L + " ÷ " + sci(S, A) + " = " + N(r, 3) + " Ω.", steps: ["Use R = ρL ÷ A.", "ρL = " + sci(S, rho[0] * L) + ".", "Divide by A: " + N(r, 3) + " Ω."], trap: "A is in the bottom. A thicker wire has less resistance." }; } },
+    { gen: function (R, S) { var Rr = R.pick([2, 4, 5]), A = R.pick([1e-6, 2e-6]), L = R.pick([1, 2, 4]), rho = Rr * A / L;
+        return { q: "A wire of length " + L + " m and cross sectional area " + sci(S, A, "m²") + " has a resistance of " + Rr + " Ω. Find the resistivity of the material.", correct: sci(S, rho, "Ω m"),
+          wrong: S.distract(sci(S, rho, "Ω m"), [sci(S, Rr * L / A, "Ω m"), sci(S, rho * 1000, "Ω m"), sci(S, rho / 1000, "Ω m"), sci(S, Rr / (A * L), "Ω m")]),
+          explanation: "ρ = RA ÷ L = " + Rr + " × " + sci(S, A) + " ÷ " + L + " = " + sci(S, rho, "Ω m") + ".", steps: ["Rearrange R = ρL ÷ A to ρ = RA ÷ L.", Rr + " × " + sci(S, A) + " ÷ " + L + " = " + sci(S, rho, "Ω m") + "."], trap: "Multiply by the area and divide by the length." }; } },
+    { gen: function (R, S) { var t = R.pick([[12, 2, 4, 8], [9, 1, 2, 6], [6, 3, 3, 3], [10, 4, 1, 2], [12, 6, 2, 3]]), V = t[0], r1 = t[1], r2 = t[2], o = t[3];
+        return { q: "Two resistors of " + r1 + " kΩ and " + r2 + " kΩ are connected in series across a " + V + " V supply. Find the voltage across the " + r2 + " kΩ resistor.", correct: o + " V",
+          wrong: S.distract(o + " V", [N(V - o) + " V", N(V * r1 / (r1 + r2)) + " V", V + " V", N(V / 2) + " V"]),
+          explanation: "V₂ = V × R₂ ÷ (R₁ + R₂) = " + V + " × " + r2 + " ÷ " + (r1 + r2) + " = " + o + " V.", steps: ["The current is the same in both: I = " + V + " ÷ " + (r1 + r2) + " kΩ.", "V₂ = I × " + r2 + " kΩ = " + o + " V."], trap: "The larger resistor takes the larger share of the voltage." }; } },
+    { gen: function (R, S) { var t = R.pick([[50, 10, 0.51, 1], [20, 25, 1.025, 0.5], [100, 5, 0.255, 2]]), G = t[0], Ig = t[1], I = t[2], Sh = t[3];
+        return { q: "A galvanometer has a resistance of " + G + " Ω and gives full scale deflection for a current of " + Ig + " mA. What shunt must be connected in parallel with it to make an ammeter that reads up to " + I + " A?", correct: Sh + " Ω",
+          wrong: S.distract(Sh + " Ω", [N(G * Ig) + " Ω", N(Sh * 10) + " Ω", N(Sh / 10) + " Ω", N(G) + " Ω"]),
+          explanation: "S = I_g G ÷ (I − I_g) = (" + Ig / 1000 + " × " + G + ") ÷ (" + I + " − " + Ig / 1000 + ") = " + N(Ig * G / 1000) + " ÷ " + N(I - Ig / 1000, 3) + " = " + Sh + " Ω.", steps: ["The shunt carries I − Ig = " + N(I - Ig / 1000, 3) + " A.", "Its voltage equals the galvanometer’s: " + Ig / 1000 + " × " + G + " = " + N(Ig * G / 1000) + " V.", "S = " + N(Ig * G / 1000) + " ÷ " + N(I - Ig / 1000, 3) + " = " + Sh + " Ω."], trap: "A shunt is a small resistance in parallel. Use amperes, not milliamperes." }; } },
+    { gen: function (R, S) { var t = R.pick([[50, 10, 10, 950], [100, 5, 10, 1900], [50, 10, 5, 450], [20, 25, 5, 180]]), G = t[0], Ig = t[1], V = t[2], Rm = t[3];
+        return { q: "A galvanometer of resistance " + G + " Ω gives full scale deflection for " + Ig + " mA. What resistance must be connected in series with it to make a voltmeter reading up to " + V + " V?", correct: Rm + " Ω",
+          wrong: S.distract(Rm + " Ω", [N(V / (Ig / 1000)) + " Ω", N(Rm + G) + " Ω", N(Rm / 10) + " Ω", N(G * V) + " Ω"]),
+          explanation: "Total resistance needed = V ÷ I_g = " + V + " ÷ " + Ig / 1000 + " = " + V / (Ig / 1000) + " Ω. The multiplier is " + V / (Ig / 1000) + " − " + G + " = " + Rm + " Ω.", steps: ["Total resistance = V ÷ Ig = " + V / (Ig / 1000) + " Ω.", "Subtract the galvanometer resistance: " + Rm + " Ω."], trap: "Subtract the resistance of the galvanometer from the total." }; } },
+    { gen: function (R, S) { var l = R.pick([40, 25, 60, 50]), Rr = R.pick([6, 12, 9]), X = Rr * l / (100 - l);
+        return { q: "In a meter bridge, an unknown resistance X is in the left gap and a resistance of " + Rr + " Ω is in the right gap. The galvanometer shows zero when the jockey is " + l + " cm from the left end. Find X.", correct: N(X) + " Ω",
+          wrong: S.distract(N(X) + " Ω", [N(Rr * (100 - l) / l) + " Ω", N(Rr * l / 100) + " Ω", N(Rr * 100 / l) + " Ω", N(Rr + l) + " Ω"]),
+          explanation: "X ÷ R = l ÷ (100 − l), so X = " + Rr + " × " + l + " ÷ " + (100 - l) + " = " + N(X) + " Ω.", steps: ["The right part of the wire is 100 − " + l + " = " + (100 - l) + " cm.", "X = " + Rr + " × " + l + " ÷ " + (100 - l) + " = " + N(X) + " Ω."], trap: "X goes with the length on its own side of the jockey." }; } },
+    ps("A wire has resistance R. A second wire of the same material and length has twice the diameter. Its resistance is", "R/4", "R/2", "2R", "4R",
+      "Doubling the diameter multiplies the area by four, and R is inversely proportional to the area, so the resistance is R ÷ 4.", "Area depends on the square of the diameter.",
+      [["The length of a wire is doubled and its radius is also doubled. Its resistance becomes", "R/2", "R", "2R", "R/4", "R is proportional to L and inversely proportional to r². So the new resistance is R × 2 ÷ 4 = R/2."]]),
+    ps("An ammeter has a very low resistance and is connected", "in series with the component", "in parallel with the component", "across the supply only", "in series with the voltmeter",
+      "The ammeter must carry all the current and add as little resistance as possible, so it is connected in series. A voltmeter is connected in parallel and has a very high resistance.", "Low resistance in series, high resistance in parallel.", null),
+    ps("As the temperature of a metal wire rises, its resistance", "increases", "decreases", "stays the same", "falls to zero",
+      "The atoms vibrate more, so the electrons are scattered more often and the resistance rises. A thermistor behaves the opposite way.", "A negative coefficient thermistor has a resistance that falls as the temperature rises.",
+      [["The resistance of a thermistor", "decreases as its temperature increases", "increases as its temperature increases", "does not depend on temperature", "is zero at room temperature", "A thermistor is a semiconductor, in which more charge carriers are freed as the temperature rises."]]),
+    ps("The unit of resistivity is the", "ohm metre", "ohm per metre", "ohm", "siemens",
+      "From ρ = RA ÷ L, the unit is Ω × m² ÷ m = Ω m.", "Do not confuse resistivity with resistance.", null),
+    ps("A conductor that obeys Ohm’s law gives a graph of current against voltage that is", "a straight line through the origin", "a curve that bends upward", "a horizontal line", "a curve that bends downward",
+      "Ohm’s law says V is proportional to I at constant temperature, so I against V is a straight line through the origin.", "A filament lamp gives a curve because its temperature rises.", null)
+  ];
+
+   Q.magnetism = [
+    ps("The only sure test to show that a bar of metal is a magnet is that it", "repels one pole of a compass needle", "attracts iron filings", "attracts a nail", "attracts one pole of a compass needle",
+      "An unmagnetised piece of iron is attracted by both poles of a magnet. Only a magnet can repel another magnet.", "Attraction is not a reliable test. Repulsion is.", null),
+    ps("According to the domain theory, an unmagnetised piece of iron has domains that", "point in random directions and cancel each other", "all point in the same direction", "do not exist", "are all north poles",
+      "In a magnet the domains are lined up. In an unmagnetised piece they point in all directions, so their effects cancel.", "Magnetisation lines up the domains.", null),
+    ps("A magnet can be demagnetised by", "heating it strongly or hammering it", "stroking it with another magnet in one direction", "placing it in a solenoid carrying direct current", "cooling it",
+      "Heating and hammering shake the domains into disorder. A slowly reducing alternating current in a solenoid does the same.", "Stroking and direct current make magnets.", null),
+    ps("Soft iron is used for the core of an electromagnet because it", "is easily magnetised and loses its magnetism easily", "retains its magnetism permanently", "has a high resistance", "is a good insulator",
+      "An electromagnet must be switched on and off. Soft iron gains and loses its magnetism quickly. Steel keeps it and is used for permanent magnets.", "Permanent magnets use steel or alloys such as alnico.", null),
+    ps("The angle of dip at the magnetic poles of the Earth is", "90°", "0°", "45°", "180°",
+      "At the magnetic poles, the Earth’s field is vertical, so the angle between the field and the horizontal is 90°. At the magnetic equator it is 0°.", "The angle of declination is between the magnetic and the geographic meridians.", null),
+    ps("The angle between the geographic meridian and the magnetic meridian at a place is called the", "angle of declination", "angle of dip", "angle of incidence", "angle of deviation",
+      "The compass needle does not point exactly towards the geographic north. The difference is the declination or magnetic variation.", "Dip is the angle between the field and the horizontal.", null),
+    ps("A neutral point is a point where", "the resultant magnetic field is zero", "the field is strongest", "the magnet has no poles", "the field lines are parallel",
+      "At a neutral point the field of the magnet is equal and opposite to the horizontal field of the Earth, so the net field is zero.", "A compass needle placed there points in any direction.", null),
+    ps("Which of these materials is NOT attracted by a magnet?", "Copper", "Iron", "Cobalt", "Nickel",
+      "Iron, cobalt and nickel are ferromagnetic. Copper is not.", "Steel is an alloy of iron and is magnetic.", null),
+    ps("The strength of an electromagnet is increased by", "increasing the number of turns, the current and adding a soft iron core", "reducing the current", "removing the iron core", "using a thinner wire only",
+      "More turns, more current and a soft iron core all produce a stronger magnetic field.", "Each of these changes works independently.", null),
+    ps("Bar magnets are stored in pairs with soft iron keepers across their ends in order to", "prevent loss of magnetism by self demagnetisation", "make them heavier", "increase their strength", "prevent rust",
+      "The keepers complete the magnetic circuit so that the domains stay lined up and the magnets do not weaken.", "Unlike poles are placed side by side.", null),
+    ps("A solenoid carries a current, and as you look at one end the current flows clockwise. That end is a", "south pole", "north pole", "neutral point", "pole that depends on the length",
+      "Clockwise current gives a south pole, and anticlockwise current gives a north pole, as seen from that end.", "Remember: clockwise is south.", null),
+    ps("Magnetic field lines", "never cross each other and are closest where the field is strongest", "can cross at neutral points only", "are closest where the field is weakest", "run from south to north outside the magnet",
+      "Field lines leave the north pole and enter the south pole outside the magnet. They never cross, and a crowded region is a strong field.", "A crossing would mean two directions of the field at one point.", null)
+  ];
+
+  Q.motors = [
+    { gen: function (R, S) { var t = R.pick([[0.5, 4, 0.2], [0.2, 5, 0.1], [0.4, 2, 0.5], [1, 3, 0.1], [0.1, 10, 0.3]]), B = t[0], I = t[1], L = t[2], F = B * I * L;
+        return { q: "A wire " + L + " m long carries a current of " + I + " A at right angles to a magnetic field of " + B + " T. Find the force on the wire.", correct: N(F) + " N",
+          wrong: S.distract(N(F) + " N", [N(B * I / L) + " N", N(F * 10) + " N", N(F / 10) + " N", N(B + I + L) + " N"]),
+          explanation: "F = BIL = " + B + " × " + I + " × " + L + " = " + N(F) + " N.", steps: ["The wire is at right angles to the field, so F = BIL.", B + " × " + I + " × " + L + " = " + N(F) + " N."], trap: "Multiply all three. The length is the part of the wire in the field." }; } },
+    { gen: function (R, S) { var I = R.pick([5, 10, 20]), r = R.pick([0.05, 0.1, 0.2]), B = 2e-7 * I / r;
+        return { q: "A long straight wire carries a current of " + I + " A. Find the magnetic field at a distance of " + r + " m from the wire. (μ₀ = 4π × 10⁻⁷ T m/A)", correct: sci(S, B, "T"),
+          wrong: S.distract(sci(S, B, "T"), [sci(S, B * 10, "T"), sci(S, B / 10, "T"), sci(S, B * Math.PI, "T"), sci(S, B * 2, "T")]),
+          explanation: "B = μ₀I ÷ 2πr = (4π × 10⁻⁷ × " + I + ") ÷ (2π × " + r + ") = 2 × 10⁻⁷ × " + I + " ÷ " + r + " = " + sci(S, B, "T") + ".", steps: ["The π cancels: B = 2 × 10⁻⁷ × I ÷ r.", "= 2 × 10⁻⁷ × " + I + " ÷ " + r + " = " + sci(S, B, "T") + "."], trap: "The field falls as the distance from the wire rises. Remember the 2 in the denominator, which makes 2 × 10⁻⁷." }; } },
+    { gen: function (R, S) { var n = R.pick([500, 1000, 2000]), I = R.pick([1, 2, 5]), c = 4 * n * I * 1e-7;
+        return { q: "A long solenoid has " + S.comma(n) + " turns per metre and carries a current of " + I + " A. Find the magnetic field inside it. (μ₀ = 4π × 10⁻⁷ T m/A)", correct: sci(S, c) + "π T",
+          wrong: S.distract(sci(S, c) + "π T", [sci(S, c * 10) + "π T", sci(S, c / 10) + "π T", sci(S, c * 2) + "π T", sci(S, c / 2) + "π T"]),
+          explanation: "B = μ₀nI = 4π × 10⁻⁷ × " + S.comma(n) + " × " + I + " = " + sci(S, c) + "π T.", steps: ["B = μ₀ n I.", "4 × 10⁻⁷ × " + S.comma(n * I) + " = " + sci(S, c) + ".", "So B = " + sci(S, c) + "π T."], trap: "n is the number of turns per metre, not the total number of turns." }; } },
+    { gen: function (R, S) { var N1 = R.pick([50, 100, 200]), B = R.pick([0.1, 0.2, 0.5]), I = R.pick([1, 2, 4]), A = R.pick([0.01, 0.02]), t = N1 * B * I * A;
+        return { q: "A rectangular coil of " + N1 + " turns and area " + A + " m² carries a current of " + I + " A in a magnetic field of " + B + " T, with the plane of the coil parallel to the field. Find the torque on the coil.", correct: N(t) + " N m",
+          wrong: S.distract(N(t) + " N m", [N(t * 10) + " N m", N(t / 10) + " N m", N(B * I * A) + " N m", N(t / N1 * 2) + " N m"]),
+          explanation: "τ = nBIA = " + N1 + " × " + B + " × " + I + " × " + A + " = " + N(t) + " N m.", steps: ["Use τ = nBIA.", N1 + " × " + B + " × " + I + " × " + A + " = " + N(t) + " N m."], trap: "Do not forget the number of turns." }; } },
+    ps("Fleming’s left hand rule is used to find the direction of", "the force on a current carrying conductor in a magnetic field", "the current induced in a moving conductor", "the field round a straight wire", "the poles of a solenoid",
+      "The thumb, first finger and second finger give the directions of the force, the field and the current, in that order for Thrust, Field and Current.", "The right hand rule is used for the induced current in generators.", null),
+    ps("Two long parallel wires carry currents in the same direction. The wires", "attract each other", "repel each other", "do not interact", "turn at right angles",
+      "Parallel currents in the same direction attract each other. Opposite currents repel.", "This force is used to define the ampere.", null),
+    ps("In a d.c. motor, the function of the commutator is to", "reverse the current in the coil every half turn", "increase the voltage", "reduce friction", "supply the magnetic field",
+      "The split ring commutator reverses the current each time the coil passes the vertical position, so the torque is always in the same direction.", "Without it the coil would swing back and forth.", null),
+    ps("The scale of a moving coil galvanometer is uniform because the coil moves in", "a radial magnetic field", "a uniform magnetic field", "no magnetic field", "an electric field",
+      "A radial field, produced by curved pole pieces and a soft iron core, keeps the plane of the coil always parallel to the field. The torque depends only on the current.", "Hair springs provide the restoring torque.", null),
+    ps("The sensitivity of a moving coil galvanometer is increased by", "using more turns on the coil and weaker hair springs", "using fewer turns", "using stiffer springs", "using a weaker magnet",
+      "More turns or a stronger magnet increase the torque for a given current. Weaker springs give a bigger deflection for the same torque.", "Sensitivity is the deflection per unit current.", null),
+    ps("A charged particle moves at right angles to a uniform magnetic field. Its path is", "a circle", "a straight line", "a parabola", "a spiral that grows larger",
+      "The force Bqv is always at right angles to the velocity and so does no work and cannot change the speed. It provides the centripetal force for circular motion.", "The radius is r = mv ÷ qB.", null, "uni"),
+    ps("Which device uses an electromagnet to work?", "An electric bell", "A thermometer", "A simple pendulum", "A bimetallic strip",
+      "In an electric bell, the electromagnet attracts the iron armature, which breaks the circuit, and the spring pulls it back again. The cycle repeats. Relays and cranes also use electromagnets.", "A relay uses a small current to switch a larger one.", null),
+    ps("The unit of magnetic flux density is the", "tesla", "weber", "henry", "farad",
+      "The tesla (T) is one newton per ampere metre. The weber is the unit of magnetic flux.", "B is the flux density. Flux is the product of B and the area.", null)
+  ];
+
+  
+  // ======================= BATCH E2: INDUCTION, AC, CONDUCTION, ELECTRONICS, ATOMIC, NUCLEAR =======================
+  Q.induction = [
+    { gen: function (R, S) { var t = R.pick([[100, 0.04, 0.2], [200, 0.05, 0.1], [50, 0.2, 0.5], [500, 0.01, 0.05], [300, 0.02, 0.1]]), n = t[0], dp = t[1], dt = t[2], E = n * dp / dt;
+        return { q: "A coil of " + n + " turns has the magnetic flux through it change by " + dp + " Wb in " + dt + " s. Find the average induced e.m.f.", correct: N(E) + " V",
+          wrong: S.distract(N(E) + " V", [N(dp / dt) + " V", N(E * 10) + " V", N(E / 10) + " V", N(n * dp * dt) + " V"]),
+          explanation: "E = N ΔΦ ÷ Δt = " + n + " × " + dp + " ÷ " + dt + " = " + N(E) + " V.", steps: ["Use Faraday's law: E = N ΔΦ ÷ Δt.", n + " × " + dp + " = " + N(n * dp) + ".", "Divide by " + dt + ": " + N(E) + " V."], trap: "Divide by the time taken, and include the number of turns." }; } },
+    { gen: function (R, S) { var t = R.pick([[240, 600, 100], [240, 50, 10], [120, 200, 400], [12, 100, 1000], [110, 500, 50]]), Vp = t[0], Np = t[1], Ns = t[2], Vs = Vp * Ns / Np;
+        return { q: "A transformer has " + Np + " turns on the primary and " + Ns + " turns on the secondary. The primary voltage is " + Vp + " V. Find the secondary voltage.", correct: N(Vs) + " V",
+          wrong: S.distract(N(Vs) + " V", [N(Vp * Np / Ns) + " V", N(Vp + Ns - Np) + " V", N(Vs * 10) + " V", N(Vs / 10) + " V"]),
+          explanation: "Vs = Vp × Ns ÷ Np = " + Vp + " × " + Ns + " ÷ " + Np + " = " + N(Vs) + " V.", steps: ["Vs ÷ Vp = Ns ÷ Np.", "Vs = " + Vp + " × " + Ns + " ÷ " + Np + " = " + N(Vs) + " V."], trap: "The secondary voltage goes with the secondary turns. Do not invert the ratio." }; } },
+    { gen: function (R, S) { var t = R.pick([[240, 12, 5], [220, 22, 2], [100, 20, 10], [240, 24, 8]]), Vp = t[0], Vs = t[1], Is = t[2], Ip = Vs * Is / Vp;
+        return { q: "An ideal transformer steps " + Vp + " V down to " + Vs + " V. The secondary current is " + Is + " A. Find the primary current.", correct: N(Ip) + " A",
+          wrong: S.distract(N(Ip) + " A", [N(Is * Vp / Vs) + " A", N(Is) + " A", N(Ip * 10) + " A", N(Vp / Vs) + " A"]),
+          explanation: "For an ideal transformer the power is the same on both sides: VpIp = VsIs. Ip = " + Vs + " × " + Is + " ÷ " + Vp + " = " + N(Ip) + " A.", steps: ["Output power = " + Vs + " × " + Is + " = " + Vs * Is + " W.", "Input power is equal, so Ip = " + Vs * Is + " ÷ " + Vp + " = " + N(Ip) + " A."], trap: "A step down transformer has a smaller current in the primary than in the secondary." }; } },
+    { gen: function (R, S) { var t = R.pick([[100, 80, 80], [200, 150, 75], [500, 450, 90], [60, 45, 75], [1000, 950, 95]]), Pi = t[0], Po = t[1], eff = t[2];
+        return { q: "The power input to a transformer is " + Pi + " W and the output is " + Po + " W. Find its efficiency.", correct: eff + "%",
+          wrong: S.distract(eff + "%", [N(Pi - Po) + "%", N(100 - eff) + "%", N(Pi / Po * 100) + "%", N(eff / 2) + "%"]),
+          explanation: "Efficiency = (output ÷ input) × 100 = (" + Po + " ÷ " + Pi + ") × 100 = " + eff + "%.", steps: ["Output ÷ input = " + Po + " ÷ " + Pi + " = " + N(Po / Pi) + ".", "Times 100 gives " + eff + "%."], trap: "Efficiency is the output divided by the input. It cannot be more than 100 percent." }; } },
+    { gen: function (R, S) { var B = R.pick([0.2, 0.5, 1]), L = R.pick([0.4, 0.5, 2]), v = R.pick([2, 5, 10]), E = B * L * v;
+        return { q: "A straight conductor " + L + " m long moves at " + v + " m/s at right angles to a magnetic field of " + B + " T. Find the e.m.f. induced between its ends.", correct: N(E) + " V",
+          wrong: S.distract(N(E) + " V", [N(B * L / v) + " V", N(E * 10) + " V", N(E / 10) + " V", N(B + L + v) + " V"]),
+          explanation: "E = BLv = " + B + " × " + L + " × " + v + " = " + N(E) + " V.", steps: ["The conductor cuts the field at right angles, so E = BLv.", B + " × " + L + " × " + v + " = " + N(E) + " V."], trap: "Multiply all three. The speed is in m/s." }; } },
+    ps("Lenz's law is a consequence of the conservation of", "energy", "charge", "momentum", "mass",
+      "The induced current opposes the change that produces it, so work must be done against it, and that work becomes electrical energy. If it helped the change, energy would be created from nothing.", "The minus sign in Faraday's law shows Lenz's law.", null),
+    ps("Eddy currents in the core of a transformer are reduced by", "laminating the core", "using a thicker core", "using a copper core", "using direct current",
+      "Thin sheets of iron, insulated from each other, break up the paths of the eddy currents and so reduce the heating.", "Copper wire windings reduce another loss, the I²R heating.", null),
+    ps("Electrical power is transmitted over long distances at a very high voltage in order to", "reduce the current and so the heat loss in the cables", "increase the current", "make the cables thicker", "avoid the need for a transformer",
+      "For a given power P = IV, a higher voltage means a smaller current, and the power lost as heat, I²R, falls greatly.", "The voltage is stepped down again near the consumer.", null),
+    ps("A transformer does not work on direct current because", "the flux in the core does not change", "direct current has no voltage", "the core would melt", "the coils have no resistance",
+      "An e.m.f. is induced only when the flux linking the secondary changes. A steady direct current produces a steady flux.", "A d.c. supply could be interrupted rapidly, as in an induction coil.", null),
+    ps("In an a.c. generator, the e.m.f. is a maximum when the plane of the coil is", "parallel to the magnetic field", "perpendicular to the magnetic field", "at 45° to the field", "stationary",
+      "When the plane is parallel to the field the sides of the coil cut the field lines at the greatest rate. When it is perpendicular the e.m.f. is zero.", "Flux is greatest when the e.m.f. is zero, and the reverse.", null),
+    ps("The direction of an induced current in a moving straight wire in a magnetic field is found with", "Fleming's right hand rule", "Fleming's left hand rule", "the right hand grip rule", "Snell's law",
+      "The right hand rule is for generators. The left hand rule is for motors.", "Remember: generator goes with the right hand and motor with the left.", null),
+    ps("The e.m.f. induced in a coil can be made larger by", "moving the magnet faster into the coil", "using a weaker magnet", "using fewer turns", "holding the magnet still in the coil",
+      "The e.m.f. depends on the rate of change of flux linkage. More speed, a stronger magnet or more turns all raise it.", "A magnet at rest induces nothing.", null)
+  ];
+
+    Q.ac = [
+    { gen: function (R, S) { var t = R.pick([[141, 100], [282, 200], [423, 300], [70.5, 50], [14.1, 10]]), v0 = t[0], vr = t[1];
+        return { q: "The peak value of an alternating voltage is " + v0 + " V. Find the r.m.s. value. (Take √2 = 1.41.)", correct: vr + " V",
+          wrong: S.distract(vr + " V", [N(v0 * 1.41) + " V", N(v0 / 2) + " V", N(v0 * 2) + " V", N(vr * 1.41 / 2) + " V"]),
+          explanation: "Vrms = V₀ ÷ √2 = " + v0 + " ÷ 1.41 = " + vr + " V.", steps: ["The r.m.s. value is the peak divided by √2.", v0 + " ÷ 1.41 = " + vr + " V."], trap: "The r.m.s. value is smaller than the peak value." }; } },
+    { gen: function (R, S) { var L = R.pick([0.1, 0.2, 0.5]), f = R.pick([50, 100, 200]), X = 2 * 3.14 * f * L;
+        return { q: "Find the reactance of a " + L + " H inductor at a frequency of " + f + " Hz. (Take π = 3.14.)", correct: N(X, 3) + " Ω",
+          wrong: S.distract(N(X, 3) + " Ω", [N(X / 2, 3) + " Ω", N(X * 2, 3) + " Ω", N(1 / X, 3) + " Ω", N(f * L, 3) + " Ω"]),
+          explanation: "XL = 2πfL = 2 × 3.14 × " + f + " × " + L + " = " + N(X, 3) + " Ω.", steps: ["XL = 2πfL.", "2 × 3.14 × " + f + " = " + N(6.28 * f, 4) + ".", "Times " + L + " gives " + N(X, 3) + " Ω."], trap: "Do not forget the 2π." }; } },
+    { gen: function (R, S) { var t = R.pick([[3, 4, 5], [6, 8, 10], [30, 40, 50], [5, 12, 13], [12, 16, 20], [9, 12, 15]]), r = t[0], x = t[1], z = t[2];
+        return { q: "A resistor of " + r + " Ω is connected in series with an inductor of reactance " + x + " Ω across an a.c. supply. Find the impedance.", correct: z + " Ω",
+          wrong: S.distract(z + " Ω", [(r + x) + " Ω", N(x - r) + " Ω", N(r * x) + " Ω", N((r + x) / 2) + " Ω"]),
+          explanation: "Z = √(R² + X²) = √(" + r * r + " + " + x * x + ") = √" + (r * r + x * x) + " = " + z + " Ω.", steps: ["Z = √(R² + XL²).", r + "² + " + x + "² = " + (r * r + x * x) + ".", "The square root is " + z + " Ω."], trap: "Resistance and reactance are added at right angles. They are not added directly." }; } },
+    { gen: function (R, S) { var t = R.pick([[1, 1], [0.5, 2], [0.1, 10], [0.25, 4], [2, 0.5]]), L = t[0], C = t[1];
+        return { q: "A series circuit has an inductor of " + L + " H and a capacitor of " + C + " μF. Find the resonant frequency. (Take π = 3.14.)", correct: "159 Hz",
+          wrong: ["318 Hz", "1 000 Hz", "50 Hz"],
+          explanation: "f₀ = 1 ÷ (2π√(LC)) = 1 ÷ (2 × 3.14 × √(" + L + " × " + C + " × 10⁻⁶)) = 1 ÷ (6.28 × 10⁻³) = 159 Hz.", steps: ["LC = " + L + " × " + C + " × 10⁻⁶ = 10⁻⁶.", "√(LC) = 10⁻³.", "f₀ = 1 ÷ (2π × 10⁻³) = 159 Hz."], trap: "Change microfarads to farads before using the formula." }; } },
+    { gen: function (R, S) { var t = R.pick([[240, 0.5, 0.8], [240, 2, 0.5], [220, 1, 0.5], [200, 0.5, 0.6], [100, 2, 0.8]]), V = t[0], I = t[1], pf = t[2], P = V * I * pf;
+        return { q: "An a.c. circuit has an r.m.s. voltage of " + V + " V, an r.m.s. current of " + I + " A and a power factor of " + pf + ". Find the average power.", correct: N(P) + " W",
+          wrong: S.distract(N(P) + " W", [N(V * I) + " W", N(V * I / pf) + " W", N(P / 2) + " W", N(V * pf) + " W"]),
+          explanation: "P = Irms Vrms cos φ = " + I + " × " + V + " × " + pf + " = " + N(P) + " W.", steps: ["P = IV cos φ.", V + " × " + I + " = " + V * I + ".", "Times " + pf + " gives " + N(P) + " W."], trap: "The power is less than the product IV when the power factor is below one." }; } },
+    ps("The reactance of a capacitor in an a.c. circuit", "decreases as the frequency increases", "increases as the frequency increases", "does not depend on the frequency", "is zero for direct current",
+      "XC = 1 ÷ 2πfC, so it falls as f rises. For direct current, f = 0 and the reactance is infinite, so the capacitor blocks it.", "An inductor behaves the other way round.", null),
+    ps("In a pure capacitor connected to an a.c. supply, the current", "leads the voltage by 90°", "lags the voltage by 90°", "is in phase with the voltage", "is in antiphase with the voltage",
+      "CIVIL: in a capacitor (C) the current (I) leads the voltage (V). In an inductor (L) the voltage leads the current.", "In a resistor, the two are in phase.", null),
+    ps("At resonance in a series RLC circuit, the", "impedance has its smallest value and the current is greatest", "impedance has its greatest value", "current is zero", "reactance of the capacitor is zero",
+      "At resonance XL = XC, so Z = R. The current Vrms ÷ Z is then at its largest.", "This is how a radio is tuned.", null),
+    ps("A 240 V a.c. mains supply has a peak voltage of about", "339 V", "170 V", "240 V", "480 V",
+      "The 240 V is the r.m.s. value. The peak is 240 × √2 = 240 × 1.41 = about 339 V.", "Peak = r.m.s. × √2.", null),
+    ps("A pure inductor connected to an a.c. supply dissipates no average power because", "the current and the voltage are 90° out of phase", "its resistance is large", "the current is zero", "the voltage is zero",
+      "With a phase angle of 90°, cos φ = 0 and the average power is zero. The energy is stored and returned each cycle.", "Only resistance dissipates energy.", null),
+    ps("An inductor passes direct current but offers a large opposition to a high frequency alternating current. This is because", "its reactance increases with frequency", "its resistance increases with frequency", "its reactance decreases with frequency", "it stores charge",
+      "XL = 2πfL is zero for d.c. and large for a high f.", "It is used as a choke.", null)
+  ];
+
+  
+  Q.conduction = [
+    { gen: function (R, S) { var t = R.pick([[2, 30, 3600], [3, 20, 3600], [5, 10, 3000], [4, 25, 6000], [1, 60, 3600]]), I = t[0], m = t[1], Q1 = I * m * 60;
+        return { q: "A current of " + I + " A flows through an electrolyte for " + m + " minutes. How much charge passes?", correct: S.comma(Q1) + " C",
+          wrong: S.distract(S.comma(Q1) + " C", [S.comma(I * m) + " C", S.comma(Q1 / 60) + " C", S.comma(Q1 * 60) + " C", S.comma(I / (m * 60) * 1000) + " C"]),
+          explanation: "Q = It = " + I + " × (" + m + " × 60) = " + I + " × " + m * 60 + " = " + S.comma(Q1) + " C.", steps: ["Convert the time: " + m + " min = " + m * 60 + " s.", "Q = It = " + S.comma(Q1) + " C."], trap: "Change minutes to seconds first." }; } },
+    { gen: function (R, S) { var z = R.pick([3.3e-7, 1.1e-6, 3e-7]), I = R.pick([2, 5, 10]), t = R.pick([1000, 2000, 3600]), m = z * I * t;
+        return { q: "The electrochemical equivalent of a metal is " + sci(S, z, "kg/C") + ". Find the mass deposited by a current of " + I + " A in " + S.comma(t) + " s.", correct: sci(S, m, "kg"),
+          wrong: S.distract(sci(S, m, "kg"), [sci(S, m * 1000, "kg"), sci(S, m / 1000, "kg"), sci(S, z / (I * t), "kg"), sci(S, m * 10, "kg")]),
+          explanation: "m = zIt = " + sci(S, z) + " × " + I + " × " + S.comma(t) + " = " + sci(S, m, "kg") + ".", steps: ["Faraday's first law: m = zIt.", "It = " + S.comma(I * t) + " C.", "m = " + sci(S, m, "kg") + "."], trap: "Multiply z by the charge, which is the current times the time." }; } },
+    { gen: function (R, S) { var I = R.pick([2, 4, 5]), t = R.pick([1000, 1800, 3000]), m = R.pick([2, 4, 6]) * 1e-3, z = m / (I * t);
+        return { q: "A current of " + I + " A deposits " + N(m * 1000) + " g of a metal in " + S.comma(t) + " s. Find the electrochemical equivalent of the metal in g/C.", correct: sci(S, z, "g/C"),
+          wrong: S.distract(sci(S, z, "g/C"), [sci(S, z * 1000, "g/C"), sci(S, z * I, "g/C"), sci(S, m * I * t, "g/C"), sci(S, z / 1000, "g/C")]),
+          explanation: "z = m ÷ (It) = " + N(m * 1000) + " ÷ " + S.comma(I * t) + " = " + sci(S, z, "g/C") + ".", steps: ["Charge = " + I + " × " + S.comma(t) + " = " + S.comma(I * t) + " C.", "z = " + N(m * 1000) + " ÷ " + S.comma(I * t) + " = " + sci(S, z) + " g/C."], trap: "z is the mass per coulomb. Divide the mass by the charge." }; } },
+    { gen: function (R, S) { var I = R.pick([1.93, 3.86, 5.79]), t = 1000, m = 63.5 * I * t / (2 * 96500);
+        return { q: "Copper (molar mass 63.5 g/mol, charge number 2) is deposited from copper sulphate solution by a current of " + I + " A in " + S.comma(t) + " s. Find the mass deposited. (F = 96 500 C/mol)", correct: N(m, 3) + " g",
+          wrong: S.distract(N(m, 3) + " g", [N(m * 2, 3) + " g", N(m / 2, 3) + " g", N(m * 10, 3) + " g", N(m / 10, 3) + " g"]),
+          explanation: "m = M I t ÷ (nF) = 63.5 × " + I + " × " + S.comma(t) + " ÷ (2 × 96 500) = " + N(m, 3) + " g.", steps: ["Charge = " + I + " × " + S.comma(t) + " = " + S.comma(I * t) + " C.", "Moles of electrons = " + S.comma(I * t) + " ÷ 96 500 = " + N(I * t / 96500, 3) + ".", "Moles of copper = half of this, and the mass is " + N(m, 3) + " g."], trap: "Cu²⁺ needs two electrons for each atom. Remember to divide by n = 2." }; } },
+    ps("During electrolysis, positive ions move to the", "cathode", "anode", "both electrodes", "neither electrode",
+      "Positive ions are attracted to the negative electrode, the cathode. Negative ions go to the anode.", "Cations go to the cathode.", null),
+    ps("Which of these will NOT conduct electricity?", "A solution of sugar in water", "Copper sulphate solution", "Dilute sulphuric acid", "Molten sodium chloride",
+      "Sugar is not an electrolyte, as it does not form ions in water. The others contain free ions.", "Strong electrolytes ionise almost completely.", null),
+    ps("Faraday's first law of electrolysis states that the mass of a substance liberated is directly proportional to", "the quantity of electricity that passes", "the voltage only", "the area of the electrode", "the temperature",
+      "m = zQ, where Q = It.", "The second law compares the masses of different substances with the same charge.", null),
+    ps("Cathode rays are", "streams of fast moving electrons", "streams of protons", "electromagnetic waves", "helium nuclei",
+      "They come from the cathode and are deflected towards a positive plate, which shows that they carry negative charge. They are electrons.", "X rays are produced when cathode rays hit a target.", null),
+    ps("In a cathode ray tube the electrons are produced by", "thermionic emission from a heated cathode", "the anode", "the fluorescent screen", "the deflecting plates",
+      "The heated cathode emits electrons, which are accelerated by the anode. The grid controls the brightness.", "Thermionic emission is emission from a hot metal.", null),
+    ps("A gas in a discharge tube glows when the pressure is lowered because", "there are fewer collisions so electrons gain enough energy to ionise the gas", "the gas becomes a liquid", "the gas becomes a solid", "the electrodes cool down",
+      "At low pressure, the electrons travel farther between collisions, gain more energy and ionise the gas, which then gives off light.", "At normal pressure a much higher voltage is needed.", null),
+    ps("Electroplating is an application of", "the chemical effect of an electric current", "the magnetic effect of a current", "the heating effect of a current", "electromagnetic induction",
+      "The object to be plated is made the cathode in a solution of a salt of the plating metal.", "The anode is the plating metal and it dissolves.", null),
+    ps("Cathode rays can be deflected by", "both an electric and a magnetic field", "an electric field only", "a magnetic field only", "neither field",
+      "As they are charged particles, they are deflected by both kinds of field.", "Gamma rays and X rays are not deflected.", null)
+  ];
+
+  
+  Q.electronics = [
+    { gen: function (R, S) { var t = R.pick([[20, 1], [40, 2], [50, 2.5], [25, 1.5], [100, 4]]), Ib = t[0], Ic = t[1], g = Ic * 1000 / Ib;
+        return { q: "In a transistor the base current is " + Ib + " μA and the collector current is " + Ic + " mA. Find the current gain.", correct: N(g),
+          wrong: S.distract(N(g), [N(g + 1), N(Ic * Ib), N(Ib / Ic / 1000, 3), N(g * 10)]),
+          explanation: "Gain = Ic ÷ Ib = " + Ic + " mA ÷ " + Ib / 1000 + " mA = " + N(g) + ".", steps: ["Change the base current to mA: " + Ib + " μA = " + Ib / 1000 + " mA.", "Gain = " + Ic + " ÷ " + Ib / 1000 + " = " + N(g) + "."], trap: "Use the same unit for both currents." }; } },
+    { gen: function (R, S) { var Ib = R.pick([0.05, 0.1, 0.2]), Ic = R.pick([2, 5, 8]), Ie = Ib + Ic;
+        return { q: "A transistor has a base current of " + Ib + " mA and a collector current of " + Ic + " mA. Find the emitter current.", correct: N(Ie) + " mA",
+          wrong: S.distract(N(Ie) + " mA", [N(Ic - Ib) + " mA", N(Ic) + " mA", N(Ic / Ib) + " mA", N(Ie * 10) + " mA"]),
+          explanation: "Ie = Ib + Ic = " + Ib + " + " + Ic + " = " + N(Ie) + " mA.", steps: ["The emitter current is the sum of the other two.", Ib + " + " + Ic + " = " + N(Ie) + " mA."], trap: "The emitter current is the largest of the three." }; } },
+    { gen: function (R, S) { var f = R.pick([50, 60, 100]),
+          h = f, w = 2 * f;
+        return { q: "A full wave rectifier is supplied from the " + f + " Hz mains. What is the frequency of the ripple in the output?", correct: w + " Hz",
+          wrong: S.distract(w + " Hz", [h + " Hz", N(h / 2) + " Hz", N(h * 4) + " Hz", N(h * 10) + " Hz"]),
+          explanation: "A full wave rectifier gives two pulses per cycle, so the ripple frequency is 2 × " + f + " = " + w + " Hz.", steps: ["Both halves of each cycle are used.", "The ripple frequency is 2f = " + w + " Hz."], trap: "A half wave rectifier gives a ripple at the supply frequency." }; } },
+    ps("An n type semiconductor is made by doping pure silicon with", "a pentavalent impurity such as phosphorus", "a trivalent impurity such as boron", "a divalent impurity", "a neutral impurity",
+      "A pentavalent atom has five outer electrons. Four bond with silicon and one is free. This is the donor.", "Boron and aluminium give p type material.", null),
+    ps("In a p type semiconductor, the majority charge carriers are", "holes", "electrons", "protons", "neutrons",
+      "A trivalent impurity leaves a missing electron, called a hole, that acts as a positive carrier.", "The material remains electrically neutral.", null),
+    ps("A p n junction diode conducts when", "the p side is connected to the positive terminal of the supply", "the n side is connected to the positive terminal", "no voltage is applied", "it is heated strongly",
+      "This is forward bias. With the connections reversed only a tiny leakage current flows.", "Remember: p to positive means forward.", null),
+    ps("The main purpose of a capacitor placed across the output of a rectifier is to", "smooth the output", "change d.c. to a.c.", "increase the voltage", "block all current",
+      "The capacitor charges to the peak and discharges slowly between the peaks, which reduces the ripple.", "It is called a smoothing capacitor.", null),
+    ps("As the temperature of a pure semiconductor rises, its resistance", "decreases", "increases", "stays the same", "becomes infinite",
+      "More electrons gain enough energy to become free, so the conductivity rises.", "A metal behaves the opposite way.", null),
+    ps("The output of a NAND gate is 0 when", "both inputs are 1", "both inputs are 0", "one input is 1", "either input is 0",
+      "A NAND gate is an AND gate followed by a NOT gate. It gives 0 only when both inputs are 1.", "A NOR gate gives 1 only when both inputs are 0.", null),
+    ps("An OR gate gives an output of 1 when", "at least one input is 1", "both inputs are 0", "both inputs are 1 only", "no input is 1",
+      "An OR gate gives 1 if either or both inputs are 1. It gives 0 only when both inputs are 0.", "An AND gate needs both.", null),
+    ps("A NOT gate has an input of 0. Its output is", "1", "0", "either 0 or 1 at random", "the same as the input",
+      "A NOT gate inverts the signal, so 0 becomes 1.", "It is also called an inverter.", null),
+    ps("A transistor can act as a switch because", "a small base current can turn a large collector current fully on", "it has no resistance", "it stores charge", "it produces a voltage",
+      "With no base current the transistor is off. A sufficient base current turns it on.", "It acts as an amplifier when it operates between these limits.", null)
+  ];
+
+  
+  Q.atomic = [
+    { gen: function (R, S) { var f = R.pick([4, 5, 6, 7.5]), E = 6.6e-34 * f * 1e14;
+        return { q: "Find the energy of a photon of frequency " + f + " × 10¹⁴ Hz. (h = 6.6 × 10⁻³⁴ J s)", correct: sci(S, E, "J"),
+          wrong: S.distract(sci(S, E, "J"), [sci(S, E * 1e3, "J"), sci(S, E / 1e3, "J"), sci(S, 6.6e-34 / (f * 1e14), "J"), sci(S, E * 10, "J")]),
+          explanation: "E = hf = 6.6 × 10⁻³⁴ × " + f + " × 10¹⁴ = " + sci(S, E, "J") + ".", steps: ["E = hf.", "6.6 × " + f + " = " + N(6.6 * f) + ".", "Powers: 10⁻³⁴ × 10¹⁴ = 10⁻²⁰, so E = " + sci(S, E, "J") + "."], trap: "Multiply the powers of ten carefully." }; } },
+    { gen: function (R, S) { var t = R.pick([[3.3e-19, 5e14], [4.4e-19, 6.67e14], [6.6e-19, 1e15], [2.64e-19, 4e14]]), phi = t[0], f0 = phi / 6.6e-34;
+        return { q: "The work function of a metal is " + sci(S, phi, "J") + ". Find the threshold frequency. (h = 6.6 × 10⁻³⁴ J s)", correct: sci(S, f0, "Hz"),
+          wrong: S.distract(sci(S, f0, "Hz"), [sci(S, phi * 6.6e-34, "Hz"), sci(S, f0 * 10, "Hz"), sci(S, f0 / 10, "Hz"), sci(S, f0 * 2, "Hz")]),
+          explanation: "f₀ = Φ ÷ h = " + sci(S, phi) + " ÷ 6.6 × 10⁻³⁴ = " + sci(S, f0, "Hz") + ".", steps: ["At threshold hf₀ = Φ.", "f₀ = " + sci(S, phi) + " ÷ " + "6.6 × 10⁻³⁴ = " + sci(S, f0, "Hz") + "."], trap: "Divide the work function by Planck's constant." }; } },
+    { gen: function (R, S) { var t = R.pick([[1e15, 4.4e-19], [1e15, 3.3e-19], [8e14, 3.3e-19], [9e14, 4.4e-19]]), f = t[0], phi = t[1], K = 6.6e-34 * f - phi;
+        return { q: "Light of frequency " + sci(S, f, "Hz") + " falls on a metal of work function " + sci(S, phi, "J") + ". Find the maximum kinetic energy of the emitted electrons. (h = 6.6 × 10⁻³⁴ J s)", correct: sci(S, K, "J"),
+          wrong: S.distract(sci(S, K, "J"), [sci(S, 6.6e-34 * f + phi, "J"), sci(S, 6.6e-34 * f, "J"), sci(S, K * 2, "J"), sci(S, K / 10, "J")]),
+          explanation: "hf = 6.6 × 10⁻³⁴ × " + sci(S, f) + " = " + sci(S, 6.6e-34 * f, "J") + ". Kmax = hf − Φ = " + sci(S, 6.6e-34 * f) + " − " + sci(S, phi) + " = " + sci(S, K, "J") + ".", steps: ["Photon energy hf = " + sci(S, 6.6e-34 * f, "J") + ".", "Subtract the work function: " + sci(S, K, "J") + "."], trap: "The photon energy must be bigger than the work function for emission." }; } },
+    { gen: function (R, S) { var V = R.pick([10000, 20000, 50000]), E = 1.6e-19 * V;
+        return { q: "Electrons accelerated through " + S.comma(V) + " V strike a target and produce X rays. What is the maximum energy of an X ray photon? (e = 1.6 × 10⁻¹⁹ C)", correct: sci(S, E, "J"),
+          wrong: S.distract(sci(S, E, "J"), [sci(S, E * 1000, "J"), sci(S, E / 1000, "J"), sci(S, V / 1.6e-19, "J"), sci(S, E * 2, "J")]),
+          explanation: "The most energetic photon has all the electron's energy: eV = 1.6 × 10⁻¹⁹ × " + S.comma(V) + " = " + sci(S, E, "J") + ".", steps: ["Electron energy = eV.", "1.6 × 10⁻¹⁹ × " + S.comma(V) + " = " + sci(S, E, "J") + "."], trap: "The maximum photon energy equals the electron energy." }; } },
+    ps("In Rutherford's alpha scattering experiment, a few alpha particles were deflected through very large angles. This shows that", "the atom has a small, dense, positively charged nucleus", "the atom is a uniform sphere of positive charge", "electrons are heavier than alpha particles", "the nucleus has no charge",
+      "Large deflections needed a strong repelling force from a concentrated charge. That is the nucleus. Most particles pass through, so most of the atom is empty space.", "Thomson's model could not explain the large angles.", null),
+    ps("In the photoelectric effect, increasing the brightness of the light without changing its frequency increases the", "number of electrons emitted per second", "maximum kinetic energy of the electrons", "threshold frequency", "work function",
+      "More photons per second free more electrons. The energy of each photon, hf, is unchanged, so Kmax is unchanged.", "A higher frequency raises Kmax.", null),
+    ps("No electrons are emitted from a metal when light of a frequency below the threshold frequency falls on it, however bright, because", "each photon has less energy than the work function", "the light is too bright", "the metal is too cold", "electrons are too heavy",
+      "One photon gives its energy to one electron, and if hf < Φ the electron cannot escape.", "Wave theory predicted that bright light would always work.", null),
+    ps("The line spectrum of an element is evidence that", "electrons in atoms occupy discrete energy levels", "atoms are solid spheres", "the nucleus is positive", "light is a transverse wave",
+      "Light is given out when an electron falls between definite levels, so only photons of certain frequencies appear.", "A hot solid gives a continuous spectrum.", null),
+    ps("X rays are produced when", "fast moving electrons strike a heavy metal target", "alpha particles strike a screen", "a metal is cooled", "light passes through a prism",
+      "Most of the energy of the electrons becomes heat and a small part becomes X rays.", "That is why the target must be cooled.", null),
+    ps("To increase the penetrating power of X rays from an X ray tube, you increase the", "accelerating voltage between cathode and anode", "filament current", "size of the screen", "length of the tube",
+      "A higher voltage gives electrons more energy and so photons of higher frequency, which penetrate more.", "A higher filament current raises the intensity, not the penetration.", null),
+    ps("The wavelength associated with a moving particle of mass m and speed v is", "h ÷ mv", "mv ÷ h", "hmv", "h ÷ m",
+      "This is the de Broglie relation, λ = h ÷ p, where p is the momentum.", "It was confirmed by electron diffraction.", null, "uni"),
+    ps("When an electron in an atom falls from a higher energy level to a lower one, the atom", "emits a photon", "absorbs a photon", "gains mass", "emits an alpha particle",
+      "The energy difference is given out as a photon, with hf = E₂ − E₁.", "Excitation to a higher level needs energy to be absorbed.", null)
+  ];
+
+   Q.nuclear = [
+    { gen: function (R, S) { var T = R.pick([2, 4, 6, 8, 10]), n = R.pick([2, 3, 4]), t = T * n, f = "1/" + Math.pow(2, n);
+        return { q: "A radioactive sample has a half life of " + T + " days. What fraction of the original nuclei remains after " + t + " days?", correct: f,
+          wrong: S.distract(f, ["1/" + (2 * n), "1/" + Math.pow(2, n + 1), "1/" + Math.pow(2, n - 1), "1/" + (Math.pow(2, n) + 2)]),
+          explanation: t + " days is " + t + " ÷ " + T + " = " + n + " half lives. The fraction left is (½)" + S.sup(n) + " = " + f + ".", steps: ["Number of half lives = " + t + " ÷ " + T + " = " + n + ".", "Fraction left = (½)" + S.sup(n) + " = " + f + "."], trap: "Halve the amount once for each half life. Do not divide by the number of half lives." }; } },
+    { gen: function (R, S) { var N0 = R.pick([800, 1600, 640, 3200]), n = R.pick([2, 3, 4]), T = R.pick([3, 5, 10]), Nt = N0 / Math.pow(2, n);
+        return { q: "A sample contains " + S.comma(N0) + " radioactive atoms and its half life is " + T + " hours. How many remain after " + n * T + " hours?", correct: S.comma(Nt),
+          wrong: S.distract(S.comma(Nt), [S.comma(N0 / n), S.comma(N0 / (2 * n)), S.comma(N0 - Nt), S.comma(Nt * 2)]),
+          explanation: n * T + " hours is " + n + " half lives, so " + S.comma(N0) + " ÷ 2" + S.sup(n) + " = " + S.comma(N0) + " ÷ " + Math.pow(2, n) + " = " + S.comma(Nt) + ".", steps: ["Half lives = " + n * T + " ÷ " + T + " = " + n + ".", "Halve " + n + " times: " + S.comma(Nt) + "."], trap: "Count how many half lives have passed first." }; } },
+    { gen: function (R, S) { var A = R.pick([238, 226, 232, 222]), Z = R.pick([92, 88, 90, 86]), a = A - 4, z = Z - 2;
+        return { q: "A nucleus with nucleon number " + A + " and proton number " + Z + " emits an alpha particle. What are the nucleon number and proton number of the new nucleus?", correct: a + " and " + z,
+          wrong: S.distract(a + " and " + z, [(A - 2) + " and " + (Z - 4), A + " and " + (Z + 1), (A - 4) + " and " + (Z + 1), (A - 4) + " and " + (Z - 4)]),
+          explanation: "An alpha particle is ⁴₂He. The nucleon number falls by 4 and the proton number by 2: " + A + " − 4 = " + a + " and " + Z + " − 2 = " + z + ".", steps: ["Alpha particle: A = 4, Z = 2.", "New A = " + a + ".", "New Z = " + z + "."], trap: "The top number falls by 4 and the bottom number by 2." }; } },
+    { gen: function (R, S) { var A = R.pick([14, 60, 131, 32]), Z = R.pick([6, 27, 53, 15]), z = Z + 1;
+        return { q: "A nucleus with nucleon number " + A + " and proton number " + Z + " emits a beta particle. What are the nucleon number and proton number of the new nucleus?", correct: A + " and " + z,
+          wrong: S.distract(A + " and " + z, [(A - 4) + " and " + (Z - 2), A + " and " + (Z - 1), (A - 1) + " and " + z, (A + 1) + " and " + Z]),
+          explanation: "In beta decay a neutron changes into a proton. The nucleon number stays at " + A + " and the proton number rises to " + z + ".", steps: ["Beta emission leaves A unchanged.", "Z rises by 1: " + Z + " + 1 = " + z + "."], trap: "Beta decay does not change the nucleon number." }; } },
+    { gen: function (R, S) { var m = R.pick([1, 2, 4, 5]) * 1e-29, E = m * 9e16;
+        return { q: "In a nuclear reaction the mass lost is " + sci(S, m, "kg") + ". How much energy is released? (c = 3 × 10⁸ m/s)", correct: sci(S, E, "J"),
+          wrong: S.distract(sci(S, E, "J"), [sci(S, m * 3e8, "J"), sci(S, m * 6e8, "J"), sci(S, E * 10, "J"), sci(S, E / 10, "J")]),
+          explanation: "E = Δm c² = " + sci(S, m) + " × (3 × 10⁸)² = " + sci(S, m) + " × 9 × 10¹⁶ = " + sci(S, E, "J") + ".", steps: ["c² = 9 × 10¹⁶.", "E = " + sci(S, m) + " × 9 × 10¹⁶ = " + sci(S, E, "J") + "."], trap: "Square the speed of light." }; } },
+    ps("Which radiation is the most strongly ionising?", "Alpha particles", "Beta particles", "Gamma rays", "X rays",
+      "Alpha particles are heavy and carry a charge of +2, so they ionise the most, but they are stopped by paper.", "Gamma rays ionise the least and penetrate the most.", null),
+    ps("Which radiation is NOT deflected by an electric or a magnetic field?", "Gamma rays", "Alpha particles", "Beta particles", "Cathode rays",
+      "Gamma rays are uncharged electromagnetic waves.", "Alpha and beta bend in opposite directions as they have opposite charges.", null),
+    ps("The half life of a radioactive substance is", "the time for half of the nuclei to decay", "half the time for all nuclei to decay", "the time for the activity to double", "dependent on the temperature",
+      "It is fixed for each isotope, and it is not affected by pressure, temperature or chemical state.", "After each half life the amount is halved again.", null),
+    ps("Isotopes of an element have the same", "number of protons but different numbers of neutrons", "number of neutrons but different numbers of protons", "mass number", "number of nucleons",
+      "Isotopes have the same proton number, and so the same chemical properties, but different nucleon numbers.", "Carbon 12 and carbon 14 are isotopes.", null),
+    ps("In a nuclear reactor, control rods are made of cadmium or boron in order to", "absorb neutrons", "slow down neutrons", "produce neutrons", "cool the reactor",
+      "Absorbing neutrons controls the rate of the chain reaction. The moderator, such as graphite, is what slows the neutrons.", "Do not mix up a control rod and a moderator.", null),
+    ps("Nuclear fusion differs from fission in that fusion", "joins two light nuclei and needs a very high temperature", "splits a heavy nucleus", "needs no energy", "gives no energy",
+      "Fusion powers the Sun. The nuclei must overcome their electric repulsion, which needs a very high temperature.", "Both release energy because the products have less mass.", null),
+    ps("A Geiger Müller tube detects radiation because the radiation", "ionises the gas in the tube", "heats the tube", "breaks the glass", "changes the pressure",
+      "The ionisation causes a pulse of current, which is counted.", "A cloud chamber also depends on ionisation.", null)
+  ];
+
   window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
   window.JAMB_QUESTIONS["physics"] = Q;
 })();
+       
   
+  
+
