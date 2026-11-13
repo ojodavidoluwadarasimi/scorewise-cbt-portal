@@ -148,6 +148,379 @@ window.JAMB_CONTENT["physics"] = {
         { q: "A 1,000 W kettle is used for 3 hours. If one kWh costs ₦60, what is the cost?", options: ["₦60", "₦180", "₦20", "₦3,000"], answer: 1, explanation: "1,000 W = 1 kW. Energy = 1 × 3 = 3 kWh. Cost = 3 × 60 = ₦180.", steps: ["Change the power to kilowatts: 1,000 W = 1 kW.", "Energy used = 1 kW × 3 h = 3 kWh.", "Cost = 3 × ₦60 = ₦180."] },
         { q: "A current of 3 A flows for 10 s. How much charge passes?", options: ["0.3 C", "13 C", "30 C", "3.3 C"], answer: 2, explanation: "Q = It = 3 × 10 = 30 C." }
       ]
+    },
+    {
+      "id": "units",
+      "title": "Measurements and units",
+      "summary": "Fundamental and derived units, dimensions, errors, standard form, measuring instruments, position and graphs.",
+      "lesson": [
+        {
+          "h": "Fundamental and derived quantities"
+        },
+        {
+          "p": "Fundamental quantities cannot be defined in terms of other quantities. The SI base units you meet most are the metre (m) for length, the kilogram (kg) for mass, the second (s) for time, the ampere (A) for current and the kelvin (K) for temperature. Derived quantities are built from these, and their units come from the formula that defines them."
+        },
+        {
+          "table": {
+            "head": [
+              "Quantity",
+              "SI unit",
+              "Dimension"
+            ],
+            "rows": [
+              [
+                "Area",
+                "m²",
+                "L²"
+              ],
+              [
+                "Volume",
+                "m³",
+                "L³"
+              ],
+              [
+                "Velocity",
+                "m/s",
+                "L T^−1"
+              ],
+              [
+                "Acceleration",
+                "m/s²",
+                "L T^−2"
+              ],
+              [
+                "Force",
+                "N = kg m/s²",
+                "M L T^−2"
+              ],
+              [
+                "Pressure",
+                "Pa = N/m²",
+                "M L^−1 T^−2"
+              ],
+              [
+                "Energy",
+                "J = kg m²/s²",
+                "M L² T^−2"
+              ],
+              [
+                "Power",
+                "W = J/s",
+                "M L² T^−3"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Dimensions and homogeneity"
+        },
+        {
+          "p": "The dimension of a quantity shows how it depends on mass [M], length [L] and time [T]. An equation is homogeneous only when every term has the same dimensions. Pure numbers, such as the half in ½at², have no dimensions. Dimensions can show that a formula is wrong and can give the unit of a quantity, but they cannot prove a formula is right or find numerical constants."
+        },
+        {
+          "example": {
+            "q": "Show that v² = u² + 2as is homogeneous.",
+            "steps": "The dimension of v² is (L T^−1)² = L² T^−2, and u² has the same. For 2as, acceleration is L T^−2 and distance is L, so as is L² T^−2. All three terms match.",
+            "a": "The equation is homogeneous"
+          }
+        },
+        {
+          "h": "Errors, accuracy and standard form"
+        },
+        {
+          "p": "Every measurement has an error. The least count is the smallest reading an instrument can show. A zero error must be removed from each reading, so a positive zero error is subtracted. Repeating a reading and taking the mean reduces random error. Very large or very small numbers are written in standard form, a × 10^n, where a is at least 1 and less than 10."
+        },
+        {
+          "formula": [
+            "percentage error = (error ÷ measured value) × 100",
+            "corrected reading = observed reading − zero error",
+            "vernier reading = main scale reading + (coinciding division × least count)"
+          ]
+        },
+        {
+          "h": "Measuring instruments"
+        },
+        {
+          "table": {
+            "head": [
+              "Instrument",
+              "Least count",
+              "Best used for"
+            ],
+            "rows": [
+              [
+                "Metre rule",
+                "0.1 cm",
+                "Lengths of a few centimetres or more"
+              ],
+              [
+                "Vernier calipers",
+                "0.01 cm",
+                "Diameter of a cylinder or depth of a hole"
+              ],
+              [
+                "Micrometer screw gauge",
+                "0.01 mm",
+                "Diameter of a thin wire"
+              ],
+              [
+                "Stopwatch",
+                "0.1 s or 0.01 s",
+                "Time of an event"
+              ],
+              [
+                "Beam balance",
+                "0.1 g",
+                "Mass of a solid"
+              ],
+              [
+                "Measuring cylinder",
+                "1 cm³",
+                "Volume of a liquid or of an irregular solid by displacement"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Position, distance and graphs"
+        },
+        {
+          "p": "Distance is the length of the path travelled. Displacement is the straight line from the start to the finish, with its direction. Position is fixed with Cartesian coordinates (x, y) from an origin, or by a compass bearing and a distance. When you plot a graph, choose a scale that fills most of the paper, label each axis with its unit, mark points clearly and draw the best smooth line. The gradient gives the rate of change, and a straight line through the origin shows direct proportion."
+        },
+        {
+          "example": {
+            "q": "A vernier caliper has main scale reading 2.3 cm and its 6th vernier division coincides with a main scale mark. The least count is 0.01 cm and the zero error is +0.02 cm. Find the true diameter.",
+            "steps": "Reading = 2.3 + 6 × 0.01 = 2.36 cm. A positive zero error is subtracted: 2.36 − 0.02 = 2.34 cm.",
+            "a": "2.34 cm"
+          }
+        },
+        {
+                    "tip": "To test any formula, write every quantity in base units and compare both sides. If they differ, the formula is wrong."
+        }
+      ],
+      "fastTips": [
+        "Dimensions can prove a formula wrong but cannot prove it right.",
+        "A positive zero error is subtracted from the reading, and a negative zero error is added.",
+        "Convert km/h to m/s by dividing by 3.6, and g/cm³ to kg/m³ by multiplying by 1000."
+      ],
+      "questions": []
+    },
+    {
+      "id": "vectors",
+      "title": "Scalars and vectors",
+      "summary": "Scalar and vector quantities, adding and resolving vectors, relative velocity and graphical methods.",
+      "lesson": [
+        {
+          "h": "Scalars and vectors"
+        },
+        {
+          "p": "A scalar has size only. A vector has size and direction. Vectors must be added with their directions taken into account, but scalars are added as ordinary numbers."
+        },
+        {
+          "table": {
+            "head": [
+              "Scalars",
+              "Vectors"
+            ],
+            "rows": [
+              [
+                "Distance, speed, mass, time",
+                "Displacement, velocity, acceleration"
+              ],
+              [
+                "Work, energy, power",
+                "Force, weight, momentum"
+              ],
+              [
+                "Temperature, density, volume",
+                "Moment of a force, electric field strength"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Adding and resolving vectors"
+        },
+        {
+          "p": "The resultant of two vectors is found by the triangle or parallelogram method: draw them head to tail and join the start of the first to the end of the last. For two forces P and Q at right angles, the resultant is found by Pythagoras. When the angle θ between the two forces is not 90°, use the cosine rule form given below. The largest resultant occurs when the forces point the same way, and the smallest when they point in opposite ways."
+        },
+        {
+          "formula": [
+            "R = √(P² + Q²) for forces at right angles, with tan α = Q/P",
+            "R = √(P² + Q² + 2PQ cos θ), where θ is the angle between the forces",
+            "component along a line at angle θ to the force: F cos θ",
+            "component perpendicular to that line: F sin θ"
+          ]
+        },
+        {
+          "p": "Resolving a vector means replacing it with two perpendicular parts. A force F at angle θ above the horizontal has a horizontal part F cos θ and a vertical part F sin θ."
+        },
+        {
+          "example": {
+            "q": "A force of 10 N acts at 30° above the horizontal. Find its horizontal and vertical components.",
+            "steps": "Horizontal = 10 cos 30° = 10 × 0.866 = 8.66 N. Vertical = 10 sin 30° = 10 × 0.5 = 5 N.",
+            "a": "8.66 N and 5 N"
+          }
+        },
+        {
+          "h": "Relative velocity"
+        },
+        {
+          "p": "The velocity of A relative to B is the velocity A appears to have to someone moving with B. It is found as a vector difference: v(A relative to B) = v(A) − v(B). For two bodies on one line, subtract the velocities if they move the same way and add the speeds if they move in opposite ways. For a boat crossing a river, the boat velocity in still water and the water velocity are added as vectors. Heading straight across at speed v in a current u gives a resultant speed √(v² + u²). The crossing time depends only on the river width and the component of velocity across the river."
+        },
+        {
+          "example": {
+            "q": "Car A moves east at 30 m/s and car B moves west at 20 m/s. Find the velocity of A relative to B.",
+            "steps": "They move in opposite directions, so the speeds add: 30 + 20 = 50 m/s.",
+            "a": "50 m/s towards the east"
+          }
+        },
+        {
+          "h": "Graphical method"
+        },
+        {
+          "p": "In a scale drawing, choose a scale such as 1 cm to 2 N, draw each vector head to tail with a protractor, and measure the resultant with a ruler and the direction with the protractor."
+        },
+        {
+          "tip": "When two vectors are at 90°, always try Pythagoras first. Look for the triples 3, 4, 5 and 5, 12, 13 and their multiples."
+        }
+      ],
+      "fastTips": [
+        "Relative velocity: subtract when moving the same way and add when moving in opposite ways.",
+        "The component of F along a line at angle θ to it is F cos θ, and across the line it is F sin θ.",
+        "The resultant of two forces lies between their sum and their difference."
+      ],
+      "questions": []
+    },
+    {
+      "id": "projectiles",
+      "title": "Projectiles and relative motion",
+      "summary": "Horizontal and vertical motion of projectiles, time of flight, maximum height, range and relative motion.",
+      "lesson": [
+        {
+          "h": "Independent motions"
+        },
+        {
+          "p": "A projectile is a body thrown into the air that moves only under gravity. Its horizontal and vertical motions are independent. Horizontally the velocity stays constant, because no horizontal force acts (air resistance is ignored). Vertically the acceleration is g = 10 m/s² downward. If a body is launched with speed u at angle θ above the horizontal, the starting horizontal velocity is u cos θ and the starting vertical velocity is u sin θ."
+        },
+        {
+          "h": "Formulas for a projectile"
+        },
+        {
+          "formula": [
+            "time of flight T = 2u sin θ / g",
+            "maximum height H = u² sin² θ / (2g)",
+            "range R = u² sin 2θ / g",
+            "time to reach the top = u sin θ / g"
+          ]
+        },
+        {
+          "p": "The range is greatest at θ = 45°. Two angles that add up to 90° give the same range, for example 30° and 60°. At the top of the path the vertical velocity is zero, and the speed is u cos θ. The path is a parabola."
+        },
+        {
+          "h": "Horizontal launch from a height"
+        },
+        {
+          "p": "When a body leaves a height h moving horizontally at speed u, its starting vertical velocity is zero. The time of fall is t = √(2h/g), and the horizontal range is R = u t. The speed at the ground comes from combining u with the vertical speed gt: v = √(u² + (gt)²)."
+        },
+        {
+          "example": {
+            "q": "A ball is kicked at 20 m/s at 30° above the horizontal. Find the time of flight and the maximum height (g = 10 m/s²).",
+            "steps": "T = 2 × 20 × sin 30° ÷ 10 = 2 × 20 × 0.5 ÷ 10 = 2 s. H = 20² × 0.25 ÷ 20 = 5 m.",
+            "a": "2 s and 5 m"
+          }
+        },
+        {
+          "example": {
+            "q": "A stone is thrown horizontally at 12 m/s from a height of 45 m. Find the horizontal distance covered.",
+            "steps": "t = √(2h/g) = √(90/10) = 3 s. Range = 12 × 3 = 36 m.",
+            "a": "36 m"
+          }
+        },
+        {
+          "h": "Relative motion in a line"
+        },
+        {
+          "p": "When two bodies move along a line, the relative velocity is the difference of their velocities if they move the same way. A faster car catches a slower car ahead at the relative speed. The time to catch up is the gap divided by the relative speed. If they move towards each other, the relative speed is the sum of the speeds."
+        },
+        {
+          "tip": "Horizontal and vertical motions share only the time. Find the time from the vertical motion, then use it in the horizontal motion."
+        }
+      ],
+      "fastTips": [
+        "The horizontal velocity of a projectile is constant, and only the vertical velocity changes.",
+        "Maximum range is at 45°, and angles that add up to 90° give equal ranges.",
+        "For a horizontal launch from height h, the time of fall is √(2h/g), whatever the launch speed."
+      ],
+      "questions": []
+    },
+    {
+      "id": "circular",
+      "title": "Circular motion",
+      "summary": "Angular velocity, period, frequency, centripetal acceleration and force, and motion in a circle.",
+      "lesson": [
+        {
+          "h": "Angular quantities"
+        },
+        {
+          "p": "Angular displacement is the angle turned through, measured in radians. One complete turn is 2π radians. Angular velocity ω is the angle turned per second, in rad/s. It is linked to the period T, the frequency f and the linear speed v of a point at radius r. Angular acceleration α is the rate of change of angular velocity, in rad/s². To change revolutions per minute to rad/s, multiply by 2π and divide by 60."
+        },
+        {
+          "formula": [
+            "ω = θ / t",
+            "ω = 2πf = 2π / T",
+            "v = ωr",
+            "ω₂ = ω₁ + αt"
+          ]
+        },
+        {
+          "h": "Centripetal acceleration and force"
+        },
+        {
+          "p": "A body moving in a circle at constant speed has a changing velocity, because its direction changes. So it is accelerating. The acceleration points towards the centre and is called the centripetal acceleration. The resultant force that causes it, also pointing to the centre, is the centripetal force. It is not a new kind of force. It is provided by something real: tension in a string, friction between tyres and the road, gravity on a satellite, or the normal reaction on a banked track."
+        },
+        {
+          "formula": [
+            "a = v² / r = ω² r",
+            "F = mv² / r = mω² r"
+          ]
+        },
+        {
+          "p": "The centripetal force is perpendicular to the velocity, so it does no work and the speed stays constant. If the string breaks, the body flies off along the tangent, in a straight line. Doubling the speed at the same radius gives four times the force."
+        },
+        {
+          "h": "Circular motion in practice"
+        },
+        {
+          "p": "A car on a flat bend stays on the road when the friction supplies the force mv²/r. The largest safe speed satisfies μmg = mv²/r, so v = √(μgr). For a stone whirled in a vertical circle, the tension at the lowest point is T = mg + mv²/r, and at the highest point it is T = mv²/r − mg."
+        },
+        {
+          "example": {
+            "q": "A stone of mass 0.5 kg is whirled in a horizontal circle of radius 2 m at 4 m/s. Find the tension in the string.",
+            "steps": "The tension supplies the centripetal force. F = mv²/r = 0.5 × 16 ÷ 2 = 4 N.",
+            "a": "4 N"
+          }
+        },
+        {
+          "example": {
+            "q": "A wheel turns at 120 revolutions per minute. Find its angular velocity.",
+            "steps": "120 rev/min = 2 rev/s. ω = 2π × 2 = 4π rad/s, which is about 12.6 rad/s.",
+            "a": "4π rad/s"
+          }
+        },
+        {
+          "tip": "Centripetal force always points to the centre. If a question asks for the direction of the force on a body in a circle, the answer is towards the centre."
+        }
+      ],
+      "fastTips": [
+        "Centripetal force is mv²/r, directed towards the centre of the circle.",
+        "A body moving at constant speed in a circle is still accelerating, because its velocity changes direction.",
+        "Convert rpm to rad/s by multiplying by 2π and dividing by 60."
+      ],
+      "questions": []
     }
   ]
 };
+
+          
+          
