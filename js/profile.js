@@ -30,13 +30,33 @@
 
   // ---------- My profile ----------
   var pending = null; // new picture chosen but not saved yet ("" means removed)
+  var flash = "";
+  var editing = null; // null = decide on first draw, then true or false
+  var PENCIL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   function renderProfile() {
-    var u = me(), pic = pending !== null ? pending : u.avatar;
+    var u = me();
     if (!sb || !u.id) {
       return show('<div class="section"><div class="section-head"><div class="eyebrow">Account</div><h1>Your profile</h1></div><div class="card"><p class="muted">Your profile is loading. If it does not appear in a moment, please log in again.</p></div></div>', "profile");
     }
-    show('<div class="section"><div class="section-head"><div class="eyebrow">Account</div><h1>Your profile</h1><p class="lead">Add your picture, name and school. Other students can find you by your name.</p></div>' +
-      tabs("profile") +
+    if (editing === null) editing = !u.school; // first visit with nothing filled in opens straight to editing
+    var head = '<div class="section"><div class="section-head"><div class="eyebrow">Account</div><h1>Your profile</h1><p class="lead">' +
+      (editing ? "Add your picture, name and school. Other students can find you by your name." : "This is how other students see you.") + '</p></div>' + tabs("profile");
+
+    if (!editing) {
+      show(head + '<div class="card sw-prof-card sw-view">' +
+        '<button type="button" class="sw-edit" id="swEdit" aria-label="Edit profile" title="Edit profile">' + PENCIL + '</button>' +
+        '<div class="sw-view-top">' + avatar(u.avatar, u.name, "sw-avatar-xl") + '<h2>' + esc(u.name || "Student") + '</h2></div>' +
+        '<dl class="sw-facts"><div><dt>School</dt><dd>' + esc(u.school || "Not added yet") + '</dd></div>' +
+        '<div><dt>Email address</dt><dd>' + esc(u.email) + '</dd><p class="muted sw-small">Only you can see your email address.</p></div>' +
+        '<div><dt>Find me by name</dt><dd>' + (u.searchable !== false ? "Yes, other students can find me" : "No, I am hidden from search") + '</dd></div></dl>' +
+        '<p class="sw-msg ok" id="swMsg" role="status">' + esc(flash) + '</p></div></div>', "profile");
+      flash = "";
+      document.getElementById("swEdit").addEventListener("click", function () { editing = true; pending = null; renderProfile(); });
+      return;
+    }
+
+    var pic = pending !== null ? pending : u.avatar;
+    show(head +
       '<div class="card sw-prof-card"><div class="sw-prof-top"><div id="swPic">' + avatar(pic, u.name, "sw-avatar-xl") + '</div>' +
       '<div class="sw-prof-actions"><label class="btn btn-soft sw-file">Change picture<input id="swFile" type="file" accept="image/*" hidden></label>' +
       '<button type="button" class="sw-link" id="swRemove">Remove picture</button></div></div>' +
@@ -47,10 +67,13 @@
       '<div class="field"><label for="swEmail">Email address</label><input id="swEmail" type="email" value="' + esc(u.email) + '" disabled><p class="muted sw-small">Only you can see your email address.</p></div>' +
       '<label class="sw-check"><input type="checkbox" id="swSearchable"' + (u.searchable !== false ? " checked" : "") + '><span>Let other students find me by name</span></label>' +
       '<p class="sw-msg" id="swMsg" role="status"></p>' +
-      '<button class="btn btn-primary btn-block" id="swSave" type="submit">Save profile</button></form></div></div>', "profile");
+      '<div class="sw-btns"><button class="btn btn-primary" id="swSave" type="submit">Save profile</button>' +
+      (u.school ? '<button class="btn btn-soft" id="swCancel" type="button">Cancel</button>' : "") + '</div></form></div></div>', "profile");
 
     var file = document.getElementById("swFile"), picBox = document.getElementById("swPic"), msg = document.getElementById("swMsg");
     function setMsg(t, ok) { msg.textContent = t; msg.className = "sw-msg" + (ok ? " ok" : ""); }
+    var cancel = document.getElementById("swCancel");
+    if (cancel) cancel.addEventListener("click", function () { editing = false; pending = null; renderProfile(); });
     file.addEventListener("change", function () {
       var f = file.files && file.files[0];
       if (!f) return;
@@ -89,8 +112,9 @@
         if (r.error) throw r.error;
         var cur = me();
         window.ScoreWiseUser = Object.assign({}, cur, { name: row.full_name, school: row.school || "", searchable: row.searchable, avatar: pending !== null ? pending : cur.avatar });
-        pending = null;
-        setMsg("Your profile has been saved.", true);
+        pending = null; editing = false; flash = "Your profile has been saved.";
+        renderProfile();
+        return;
       } catch (err) {
         setMsg(err && err.message ? err.message : "Your profile could not be saved. Please try again.");
       }
@@ -200,4 +224,3 @@
   });
   ensure();
 })();
-      
