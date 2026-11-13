@@ -126,7 +126,7 @@
   var lastTerm = "";
   function personCard(p) {
     return '<button type="button" class="sw-person" data-id="' + esc(p.id) + '">' + avatar(p.avatar_url, p.full_name, "sw-avatar-md") +
-      '<span class="sw-person-text"><b>' + esc(p.full_name || "Student") + '</b><small>' + esc(p.school || "School not added") + "</small></span></button>";
+      '<span class="sw-person-text"><b>' + esc(p.full_name || "Student") + (p.id === me().id ? " (You)" : "") + '</b><small>' + esc(p.school || "School not added") + "</small></span></button>";
   }
   function renderPeople() {
     show('<div class="section"><div class="section-head"><div class="eyebrow">Community</div><h1>Find students</h1><p class="lead">Type the full name of a student you know to see their details.</p></div>' +
@@ -144,7 +144,7 @@
       say("Searching...");
       try {
         var safe = term.replace(/[%_\\,()]/g, " ");
-        var r = await sb.from("profiles").select("id, full_name, school, avatar_url, created_at").ilike("full_name", "%" + safe + "%").eq("searchable", true).neq("id", me().id || "00000000-0000-0000-0000-000000000000").order("full_name").limit(12);
+        var r = await sb.from("profiles").select("id, full_name, school, avatar_url, created_at").ilike("full_name", "%" + safe + "%").or("searchable.eq.true,id.eq." + (me().id || "00000000-0000-0000-0000-000000000000")).order("full_name").limit(12);
         if (r.error) throw r.error;
         if (!r.data.length) return say("No student found with that name. Check the spelling and try again.");
         people = {};
