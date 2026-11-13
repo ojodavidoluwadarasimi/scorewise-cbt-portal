@@ -518,9 +518,420 @@ window.JAMB_CONTENT["physics"] = {
         "Convert rpm to rad/s by multiplying by 2π and dividing by 60."
       ],
       "questions": []
+        },
+    {
+      "id": "shm",
+      "title": "Simple harmonic motion",
+      "summary": "Oscillations, period and frequency, the pendulum and the spring, energy in S.H.M., forced vibration and resonance.",
+      "lesson": [
+        {
+          "h": "What is simple harmonic motion?"
+        },
+        {
+          "p": "A body moves with simple harmonic motion (S.H.M.) when its acceleration is directly proportional to its displacement from a fixed point and always points towards that point. The fixed point is the mean or equilibrium position. In symbols, a = −ω²x, where x is the displacement and ω is the angular frequency in rad/s. The minus sign shows that the acceleration opposes the displacement. A swinging pendulum and a mass bouncing on a spring are common examples."
+        },
+        {
+          "formula": [
+            "period T = 1 ÷ f",
+            "ω = 2πf = 2π ÷ T",
+            "a = −ω²x",
+            "maximum speed v = ωA",
+            "maximum acceleration = ω²A",
+            "v = ω √(A² − x²)"
+          ]
+        },
+        {
+          "h": "Period of a pendulum and of a spring"
+        },
+        {
+          "p": "The period is the time for one complete oscillation, and the frequency is the number of oscillations per second. For a simple pendulum of length l, T = 2π√(l/g). The period depends on the length and on g, but not on the mass or on the size of a small swing. For a mass m on a spring of force constant k, T = 2π√(m/k). The spring period depends on the mass and on k, but not on g, so it is the same on the Moon as on Earth."
+        },
+        {
+          "example": {
+            "q": "A simple pendulum is 2.5 m long. Find its period. Take g = 10 m/s² and π = 3.14.",
+            "steps": "T = 2π√(l/g) = 2π√(2.5 ÷ 10) = 2π × 0.5 = π = 3.14 s.",
+            "a": "3.14 s"
+          }
+        },
+        {
+          "example": {
+            "q": "A mass of 0.5 kg hangs on a spring of force constant 200 N/m. Find the period.",
+            "steps": "T = 2π√(m/k) = 2π√(0.5 ÷ 200) = 2π × 0.05 = 0.1π, which is about 0.31 s.",
+            "a": "0.31 s"
+          }
+        },
+        {
+          "h": "Energy in S.H.M."
+        },
+        {
+          "p": "The total energy stays constant when there is no friction. It is ½kA², where A is the amplitude, the largest displacement. At the mean position all the energy is kinetic and the speed is greatest. At each end of the swing the body stops for an instant, so all the energy is potential and the acceleration is greatest. At any displacement x, the kinetic energy is ½k(A² − x²) and the potential energy is ½kx²."
+        },
+        {
+          "h": "Free, damped and forced vibration"
+        },
+        {
+          "p": "A system left to vibrate by itself oscillates at its natural frequency. Friction and air resistance take energy away, so the amplitude falls. This is damping. In forced vibration a repeating force drives the system at another frequency. When the driving frequency equals the natural frequency, the amplitude becomes very large. This is resonance. Useful examples are tuning a radio and the sounding board of a guitar. Harmful examples are a bridge shaking in wind and a glass shattering to a loud note."
+        },
+        {
+          "p": "Common mistakes are using the mass in the pendulum formula, forgetting the square root, and using the maximum speed at the end of the swing. The speed is zero at the ends and greatest at the centre."
+        },
+        {
+          "tip": "In any S.H.M. question, first find ω or T. Everything else follows from it. Remember that speed is greatest at the centre and acceleration is greatest at the ends."
+        }
+      ],
+      "fastTips": [
+        "The pendulum period depends on length and g only. The spring period depends on mass and k only.",
+        "At the centre the speed is greatest and the acceleration is zero. At the ends the speed is zero and the acceleration is greatest.",
+        "Resonance happens when the driving frequency equals the natural frequency."
+      ],
+      "questions": []
+    },
+    {
+      "id": "equilibrium",
+      "title": "Equilibrium of forces and moments",
+      "summary": "Resultant and equilibrant, moment of a force, couples, the principle of moments, Lami's theorem and stability.",
+      "lesson": [
+        {
+          "h": "Conditions for equilibrium"
+        },
+        {
+          "p": "A body is in equilibrium when it has no acceleration. For a rigid body two conditions must hold. First, the resultant force is zero, so the forces balance in every direction. Second, the resultant moment about any point is zero, so the body does not start to turn. The equilibrant of a set of forces is the single force that balances them. It has the same size as their resultant but points the opposite way."
+        },
+        {
+          "h": "Moments and couples"
+        },
+        {
+          "p": "The moment of a force about a point is the force multiplied by the perpendicular distance from the point to the line of action of the force. Its unit is the newton metre (N m). A force whose line of action passes through the point has no moment about it. The principle of moments says that for a body in equilibrium, the sum of the clockwise moments about any point equals the sum of the anticlockwise moments about that point. A couple is a pair of equal and opposite parallel forces that do not act along the same line. Its moment is one force multiplied by the perpendicular distance between them, and it causes turning only."
+        },
+        {
+          "formula": [
+            "moment = force × perpendicular distance",
+            "couple = force × distance between the forces",
+            "clockwise moments = anticlockwise moments",
+            "Lami: F₁ ÷ sin α = F₂ ÷ sin β = F₃ ÷ sin γ"
+          ]
+        },
+        {
+          "example": {
+            "q": "A seesaw is balanced about its centre. A 300 N child sits 2 m from the pivot. How far from the pivot must a 400 N child sit on the other side?",
+            "steps": "Clockwise moment = anticlockwise moment: 300 × 2 = 400 × d, so d = 600 ÷ 400 = 1.5 m.",
+            "a": "1.5 m"
+          }
+        },
+        {
+          "h": "Three forces and Lami's theorem"
+        },
+        {
+          "p": "When three forces act at a point and keep it at rest, they form a closed triangle when drawn head to tail. This is the triangle of forces. Lami's theorem is a handy result for three such forces: each force is proportional to the sine of the angle between the other two. A weight hung from two strings is a typical case."
+        },
+        {
+          "example": {
+            "q": "A 100 N weight hangs from two equal strings, each making 30° with the horizontal. Find the tension in each string.",
+            "steps": "The vertical components must balance the weight: 2T sin 30° = 100. Since sin 30° = 0.5, T = 100 N.",
+            "a": "100 N"
+          }
+        },
+      {
+          "h": "Centre of gravity and stability"
+        },
+        {
+          "p": "The centre of gravity is the point where the whole weight of a body seems to act. A body in stable equilibrium returns to its position when tilted slightly, because its centre of gravity rises. In unstable equilibrium the centre of gravity falls when the body is tilted, and the body topples, like a cone balanced on its tip. In neutral equilibrium the centre of gravity stays at the same height, like a cone lying on its side. A low centre of gravity and a wide base make a body more stable. A body topples when the vertical line through its centre of gravity falls outside its base."
+        },
+        {
+          "tip": "Take moments about the point where the unknown force acts. That force then has zero moment and drops out of the equation."
+        }
+      ],
+      "fastTips": [
+        "The two conditions are zero resultant force and zero resultant moment.",
+        "Moment equals force multiplied by the perpendicular distance, not by any distance.",
+        "Stable: the centre of gravity rises when tilted. Unstable: it falls. Neutral: it stays level."
+      ],
+      "questions": []
+    },
+    {
+      "id": "friction",
+      "title": "Friction and viscosity",
+      "summary": "Static and dynamic friction, the coefficient of friction, reducing friction, viscosity, Stokes' law and terminal velocity.",
+      "lesson": [
+        {
+          "h": "Friction between solids"
+        },
+        {
+          "p": "Friction is the force that opposes the motion, or the attempt at motion, between two surfaces in contact. It acts along the surfaces. Static friction acts when there is no sliding and grows to a largest value called the limiting friction. When sliding starts, the dynamic (kinetic) friction is a little smaller than the limiting friction. The limiting friction F is proportional to the normal reaction R between the surfaces, and F = μR, where μ is the coefficient of limiting friction. It has no unit. Friction does not depend on the area of contact. It depends on the nature of the surfaces and on R."
+        },
+        {
+          "formula": [
+            "F = μR",
+            "on a level surface R = mg",
+            "on a slope at the limiting angle, μ = tan θ"
+          ]
+        },
+        {
+          "example": {
+            "q": "A 20 kg box rests on a rough floor. The coefficient of friction is 0.4. Find the limiting friction. Take g = 10 m/s².",
+            "steps": "R = mg = 20 × 10 = 200 N. F = μR = 0.4 × 200 = 80 N.",
+            "a": "80 N"
+          }
+        },
+        {
+          "h": "Advantages and ways of reducing friction"
+        },
+        {
+          "p": "Friction lets us walk, grip objects, drive and brake. Nails and screws hold because of friction. The disadvantages are wear and tear, wasted energy and heat in machines. Friction is reduced by lubrication with oil or grease, by polishing the surfaces, by using ball bearings or rollers, and by streamlining a body that moves through a fluid."
+        },
+        {
+          "h": "Viscosity and terminal velocity"
+        },
+        {
+          "p": "Viscosity is the friction inside a fluid. It resists the movement of one layer of fluid over another. Thick liquids such as honey have a high viscosity. The viscosity of a liquid falls as it gets hotter, while the viscosity of a gas rises with temperature. A small sphere falling in a liquid feels a viscous drag that grows with its speed. Stokes' law gives this drag as F = 6πηrv, where η is the viscosity of the liquid, r the radius of the sphere and v its speed."
+        },
+        {
+          "p": "At first the sphere speeds up. As the drag rises, the downward weight is finally balanced by the drag plus the upthrust. The resultant force is then zero and the sphere falls at a steady speed called the terminal velocity. A larger or denser sphere has a larger terminal velocity, because the terminal velocity is proportional to r². A thicker liquid gives a smaller terminal velocity."
+        },
+        {
+          "example": {
+            "q": "A sphere has terminal velocity v in a liquid. A sphere of the same material and twice the radius falls in the same liquid. What is its terminal velocity?",
+            "steps": "Terminal velocity is proportional to r². With the radius doubled, the speed becomes 2² × v = 4v.",
+            "a": "4v"
+          }
+        },
+        {
+          "tip": "A block on a slope starts to slide when tan θ = μ. If a question gives the rise and the base of the slope, tan θ = rise ÷ base."
+        }
+      ],
+      "fastTips": [
+        "Friction depends on the normal reaction and the surfaces, not on the area of contact.",
+        "Limiting friction is larger than kinetic friction.",
+        "At terminal velocity the resultant force is zero, so there is no acceleration."
+      ],
+      "questions": []
+    },
+    {
+      "id": "gravity",
+      "title": "Gravitation",
+      "summary": "Newton's law of gravitation, g and its variation, mass and weight, escape velocity, orbits and gravitational potential.",
+      "lesson": [
+        {
+          "h": "Newton's law of universal gravitation"
+        },
+        {
+          "p": "Every body in the universe attracts every other body with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres. In symbols, F = Gm₁m₂/r², where G is the universal gravitational constant, 6.67 × 10⁻¹¹ N m² kg⁻². Doubling the distance makes the force one quarter as large. Doubling one mass doubles the force."
+        },
+        {
+          "formula": [
+            "F = G m₁ m₂ ÷ r²",
+            "g = GM ÷ R²",
+            "weight W = mg",
+            "escape velocity v = √(2gR)",
+            "gravitational potential V = −GM ÷ r"
+          ]
+        },
+        {
+          "h": "Acceleration due to gravity"
+        },
+        {
+          "p": "At the surface of a planet of mass M and radius R, g = GM/R². Away from the surface, g falls with the square of the distance from the centre. At a height equal to the radius above the surface, the distance from the centre is 2R, so g is a quarter of its surface value. The value of g also varies over the Earth. It is greater at the poles than at the equator, because the Earth is slightly flattened and spins. It falls with height and with depth below the surface, and it is zero at the centre."
+        },
+        {
+          "h": "Mass and weight"
+        },
+        {
+          "p": "Mass is the quantity of matter in a body. It is measured in kilograms and is the same everywhere. Weight is the pull of gravity on the body. It is measured in newtons and changes with g. A body of 60 kg has a weight of 600 N on Earth where g = 10 m/s², but a smaller weight on the Moon."
+        },
+        {
+          "h": "Escape velocity, orbits and weightlessness"
+        },
+        {
+          "p": "The escape velocity is the least speed at which a body must be projected to leave a planet and never return. It is v = √(2gR) and does not depend on the mass of the body. For the Earth it is about 11.2 km/s. A parking orbit is the orbit of a satellite that has a period of 24 hours, is above the equator and moves in the same direction as the Earth's spin. The satellite then stays above one point on the Earth. Astronauts in orbit feel weightless because they and the spacecraft fall freely together, so there is no reaction force between them."
+        },
+        {
+          "p": "Gravitational potential at a point is the work done to bring unit mass from infinity to that point. It is negative, V = −GM/r, and zero at infinity. Gravity is a conservative field, which means the work done in moving between two points does not depend on the path. Friction is a non conservative force."
+        },
+        {
+          "example": {
+            "q": "Find the escape velocity from a planet of radius 5 × 10⁶ m where g = 10 m/s².",
+            "steps": "v = √(2gR) = √(2 × 10 × 5 × 10⁶) = √(10⁸) = 10⁴ m/s.",
+            "a": "10 000 m/s"
+          }
+        },
+        {
+          "example": {
+            "q": "What is the value of g at a height equal to the radius of the Earth above the surface? Take g = 10 m/s² at the surface.",
+            "steps": "The distance from the centre is 2R, so g falls to 10 ÷ 2² = 2.5 m/s².",
+            "a": "2.5 m/s²"
+          }
+        },
+        {     "tip": "In an inverse square law, multiply the distance by k and the force is divided by k²."
+        }
+      ],
+      "fastTips": [
+        "Force is proportional to m₁m₂ and inversely proportional to r². Double the distance and the force becomes one quarter.",
+        "Mass stays the same everywhere. Weight changes with g.",
+        "Escape velocity does not depend on the mass of the body that escapes."
+      ],
+      "questions": []
+    },
+    {
+      "id": "elasticity",
+      "title": "Elasticity",
+      "summary": "Hooke's law, stress, strain and Young's modulus, force extension graphs, work done in a spring and springs in series and parallel.",
+      "lesson": [
+        {
+          "h": "Hooke's law"
+        },
+        {
+          "p": "A material is elastic if it returns to its original size and shape when the stretching force is removed. Hooke's law says that for an elastic material the extension is directly proportional to the stretching force, provided the elastic limit is not passed. In symbols, F = ke, where e is the extension and k is the force constant of the spring in N/m. A stiff spring has a large k. A spring balance uses this law. Its scale is evenly spaced because the extension is proportional to the weight hung on it."
+        },
+        {
+          "h": "Stress, strain and Young's modulus"
+        },
+        {
+          "p": "Stress is the force per unit cross sectional area, F/A, measured in pascals (Pa). Strain is the extension per unit original length, e/L. It has no unit. For a wire within the elastic limit, the ratio of stress to strain is constant. This is Young's modulus Y, and its unit is the pascal. Steel has a much larger Young's modulus than rubber, so it stretches much less for the same stress."
+        },
+        {
+          "formula": [
+            "stress = F ÷ A",
+            "strain = e ÷ L",
+            "Young's modulus Y = (F ÷ A) ÷ (e ÷ L) = FL ÷ (Ae)",
+            "F = ke",
+            "work done = ½Fe = ½ke²"
+          ]
+        },
+        {
+          "example": {
+            "q": "A wire of length 2 m and cross section 2 × 10⁻⁶ m² is stretched 1 × 10⁻³ m by a force of 100 N. Find Young's modulus.",
+            "steps": "Y = FL ÷ (Ae) = (100 × 2) ÷ (2 × 10⁻⁶ × 1 × 10⁻³) = 200 ÷ (2 × 10⁻⁹) = 1 × 10¹¹ Pa.",
+            "a": "1 × 10¹¹ Pa"
+          }
+        },
+        {
+          "h": "The force extension graph"
+        },
+        {
+          "p": "A graph of force against extension is a straight line through the origin up to the limit of proportionality. The gradient of the straight part is the force constant k. Past the elastic limit the material no longer returns to its original length and is permanently stretched. Beyond the yield point the extension grows quickly for a small increase in force, and the wire finally snaps at the breaking point. The area under the graph is the work done in stretching."
+        },
+        {
+          "h": "Energy and combinations of springs"
+        },
+        {
+          "p": "The work done in stretching a spring is stored as elastic potential energy. It equals the average force times the extension, ½ × F × e = ½ke². The energy stored per unit volume of a wire is ½ × stress × strain. Two springs of constants k₁ and k₂ joined side by side (in parallel) have a combined constant k₁ + k₂. Joined end to end (in series), 1/k = 1/k₁ + 1/k₂, so the combination is softer than either spring."
+        },
+        {
+          "example": {
+            "q": "A spring has a force constant of 200 N/m. How much energy is stored when it is stretched by 5 cm?",
+            "steps": "e = 0.05 m. Energy = ½ke² = ½ × 200 × 0.05² = 100 × 0.0025 = 0.25 J.",
+            "a": "0.25 J"
+          }
+        },
+        {
+          "tip": "Change centimetres and millimetres to metres before you use any of these formulas. Square the extension in ½ke²."
+        }
+      ],
+      "fastTips": [
+        "Hooke's law holds only up to the elastic limit.",
+        "Young's modulus is stress divided by strain. Its unit is the pascal.",
+        "Springs in parallel add their constants. Two equal springs in series give half the constant."
+      ],
+      "questions": []
+    },
+    {
+      "id": "machines",
+      "title": "Simple machines",
+      "summary": "Mechanical advantage, velocity ratio and efficiency, levers, pulleys, the inclined plane, wheel and axle and the screw jack.",
+      "lesson": [
+        {
+          "h": "Mechanical advantage, velocity ratio and efficiency"
+        },
+        {
+          "p": "A machine is a device that makes a job easier by changing the size or the direction of a force. The mechanical advantage (M.A.) is the load divided by the effort. The velocity ratio (V.R.) is the distance moved by the effort divided by the distance moved by the load in the same time. The efficiency is the work output divided by the work input, as a percentage. It also equals M.A. divided by V.R. times 100. These ratios have no units."
+        },
+        {
+          "formula": [
+            "M.A. = load ÷ effort",
+            "V.R. = distance moved by effort ÷ distance moved by load",
+            "efficiency = (M.A. ÷ V.R.) × 100%",
+            "efficiency = (work output ÷ work input) × 100%"
+          ]
+        },
+        {
+          "p": "No real machine is 100% efficient. Some work is lost to friction and to moving the parts of the machine, such as the lower pulley block. A machine does not save work. It lets a small effort move a big load, but the effort moves through a greater distance."
+        },
+        {
+          "example": {
+            "q": "A machine with a velocity ratio of 5 lifts a load of 600 N with an effort of 150 N. Find the efficiency.",
+            "steps": "M.A. = 600 ÷ 150 = 4. Efficiency = (4 ÷ 5) × 100 = 80%.",
+            "a": "80%"
+          }
+        },
+        {
+          "h": "Types of simple machine"
+        },
+            {
+              "table": {
+            "head": [
+              "Machine",
+              "Velocity ratio",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Lever",
+                "effort arm ÷ load arm",
+                "crowbar, seesaw, wheelbarrow"
+              ],
+              [
+                "Pulley system",
+                "number of strands supporting the load",
+                "block and tackle"
+              ],
+              [
+                "Inclined plane",
+                "length of slope ÷ height",
+                "ramp"
+              ],
+              [
+                "Wheel and axle",
+                "radius of wheel ÷ radius of axle",
+                "windlass, steering wheel"
+              ],
+              [
+                "Screw jack",
+                "2π × length of handle ÷ pitch",
+                "car jack"
+              ],
+              [
+                "Gear wheels",
+                "teeth on driven wheel ÷ teeth on driving wheel",
+                "bicycle"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Levers"
+        },
+        {
+          "p": "A first class lever has the pivot between the effort and the load, as in scissors and a seesaw. A second class lever has the load between the pivot and the effort, as in a wheelbarrow and a nutcracker. A third class lever has the effort between the pivot and the load, as in a pair of tongs and the human forearm. Second class levers always have M.A. greater than 1. Third class levers have M.A. less than 1."
+        },
+        {
+          "example": {
+            "q": "A ramp is 5 m long and rises 1 m. A 200 N load is pushed up with an effort of 50 N. Find the V.R., M.A. and efficiency.",
+            "steps": "V.R. = length ÷ height = 5 ÷ 1 = 5. M.A. = 200 ÷ 50 = 4. Efficiency = (4 ÷ 5) × 100 = 80%.",
+            "a": "V.R. = 5, M.A. = 4, efficiency = 80%"
+          }
+        },
+        {
+          "tip": "For a pulley system, count the strands of rope that pull on the lower block. That count is the velocity ratio. A smaller pitch makes the V.R. of a screw jack larger."
+        }
+      ],
+      "fastTips": [
+        "M.A. is load divided by effort. V.R. is effort distance divided by load distance.",
+        "Efficiency equals M.A. divided by V.R. and is always less than 100%.",
+        "For pulleys, the V.R. equals the number of strands supporting the load."
+      ],
+      "questions": []
     }
   ]
 };
 
-          
           
