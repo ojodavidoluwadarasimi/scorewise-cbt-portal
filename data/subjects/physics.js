@@ -930,8 +930,426 @@ window.JAMB_CONTENT["physics"] = {
         "For pulleys, the V.R. equals the number of strands supporting the load."
       ],
       "questions": []
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure and liquids at rest",
+      "summary": "Pressure in solids and liquids, atmospheric pressure and barometers, Pascal's principle, density, upthrust and floating.",
+      "lesson": [
+        {
+          "h": "Pressure"
+        },
+        {
+          "p": "Pressure is the force acting normally on each unit area of a surface. Its SI unit is the pascal (Pa), which is one newton per square metre. A given force gives a larger pressure on a smaller area, which is why a sharp knife cuts better than a blunt one and why snow shoes stop you sinking."
+        },
+        {
+          "formula": [
+            "P = F ÷ A",
+            "P = ρgh (pressure due to a liquid column)",
+            "total pressure at depth h = atmospheric pressure + ρgh",
+            "relative density = density of substance ÷ density of water",
+            "upthrust = weight of fluid displaced = ρ V g"
+          ]
+        },
+        {
+          "h": "Pressure in liquids"
+        },
+        {
+          "p": "The pressure at a point in a liquid depends only on the depth h, the density ρ of the liquid and g. It does not depend on the shape of the container or the area of the surface. The pressure acts equally in all directions at the same depth. The total pressure on a diver is the pressure of the liquid plus the atmospheric pressure above it."
+        },
+        {
+          "example": {
+            "q": "Find the pressure due to the water at a depth of 20 m. Take the density of water as 1000 kg/m³ and g = 10 m/s².",
+            "steps": "P = ρgh = 1000 × 10 × 20 = 200 000 Pa.",
+            "a": "200 000 Pa"
+          }
+        },
+        {
+          "h": "Atmospheric pressure and the barometer"
+        },
+        {
+          "p": "The air above us has weight and so exerts atmospheric pressure. At sea level it supports a column of mercury about 760 mm high in a barometer, which is about 1.0 × 10⁵ Pa. The vertical height of the column does not change if the tube is tilted or if its width changes. Atmospheric pressure falls as height above the ground increases, because there is less air above. A barometer can therefore be used as an altimeter to find the height of an aircraft or a mountain. The aneroid barometer has a sealed metal box that is pushed in as pressure rises."
+        },
+        {
+          "h": "Pascal's principle"
+        },
+        {
+          "p": "Pressure applied to a liquid in a closed container is passed on equally and without loss to every part of the liquid and to the walls of the container. This is Pascal's principle. The hydraulic press and the car brake use it. If a small piston of area A₁ carries a force F₁, the pressure is F₁/A₁. The large piston of area A₂ feels the same pressure, so its force is F₂ = F₁ × (A₂/A₁). A small effort can therefore support a large load."
+        },
+        {
+          "example": {
+            "q": "A hydraulic press has pistons of area 5 cm² and 100 cm². A force of 20 N acts on the small piston. Find the force on the large piston.",
+            "steps": "The pressure is the same on both pistons: F₂ = F₁ × (A₂ ÷ A₁) = 20 × (100 ÷ 5) = 400 N.",
+            "a": "400 N"
+          }
+        },
+        {
+          "h": "Upthrust, Archimedes' principle and floating"
+        },
+        {
+          "p": "When a body is placed in a fluid, the fluid pushes up on it with a force called the upthrust. Archimedes' principle says that the upthrust on a body wholly or partly immersed in a fluid equals the weight of the fluid it displaces. The apparent weight in the fluid is the true weight minus the upthrust. The law of flotation says that a floating body displaces its own weight of the fluid. A body floats if its average density is less than the density of the liquid, and the fraction of its volume that is submerged equals the ratio of its density to that of the liquid. A hydrometer floats at a depth that shows the density of the liquid. The relative density of a solid can be found as (mass in air) ÷ (mass in air − mass in water)."
+        },
+        {
+          "example": {
+            "q": "A block of volume 0.002 m³ is fully submerged in water. Find the upthrust. Take g = 10 m/s².",
+            "steps": "Upthrust = weight of water displaced = ρVg = 1000 × 0.002 × 10 = 20 N.",
+            "a": "20 N"
+          }
+        },
+        {
+          "tip": "A fully submerged body displaces its own volume of fluid. A floating body displaces its own weight of fluid. Do not mix these up."
+        }
+      ],
+      "fastTips": [
+        "Pressure in a liquid is ρgh and does not depend on the shape of the vessel.",
+        "Pascal's principle: pressure is transmitted equally, so F₂ = F₁ × A₂ ÷ A₁.",
+        "A floating body displaces its own weight of liquid. Upthrust equals the weight of fluid displaced."
+      ],
+      "questions": []
+    },
+          {
+
+            "id": "matter",
+      "title": "Kinetic theory and the molecular nature of matter",
+      "summary": "Assumptions of kinetic theory, Brownian motion, diffusion, surface tension, capillarity, adhesion, cohesion and angle of contact.",
+      "lesson": [
+        {
+          "h": "The kinetic theory"
+        },
+        {
+          "p": "The kinetic theory says that matter is made of very small particles that are always in motion. For an ideal gas the main assumptions are that the molecules are very small compared with the distances between them, that they move at random, that collisions between them and with the walls are perfectly elastic, and that there are no forces between the molecules except when they collide. The pressure of a gas is the result of countless molecules hitting the walls of the container. When the temperature rises, the molecules move faster, so the pressure rises if the volume stays the same."
+        },
+        {
+          "h": "Evidence for molecular motion"
+        },
+        {
+          "p": "Brownian motion is the random zigzag movement of tiny smoke or pollen particles seen under a microscope. It is caused by unequal bombardment of the particle by fast moving molecules of the air or liquid. It is evidence that molecules are in constant random motion. Diffusion is the spreading of one substance through another because of the random motion of its molecules. It is fastest in gases, slower in liquids and very slow in solids."
+        },
+        {
+          "h": "Cohesion, adhesion and surface tension"
+        },
+        {
+          "p": "Cohesion is the force of attraction between molecules of the same substance. Adhesion is the force of attraction between molecules of different substances. A molecule inside a liquid is pulled equally in all directions. A molecule at the surface is pulled inward by the molecules below, so the surface behaves like a stretched skin. This property is called surface tension. It is the force acting along a line of unit length in the surface, in N/m, so F = γL. Surface tension makes drops and bubbles round, because a sphere has the smallest surface area for a given volume. It lets a needle or an insect rest on water. It falls when the liquid is heated or when a detergent or soap is added."
+        },
+        {
+          "example": {
+            "q": "The surface tension of a liquid is 0.07 N/m. Find the force acting along a line 0.05 m long in the surface.",
+            "steps": "F = γL = 0.07 × 0.05 = 0.0035 N.",
+            "a": "0.0035 N"
+          }
+        },
+        {
+          "h": "Capillarity and angle of contact"
+        },
+        {
+          "p": "The angle of contact is the angle between the surface of a liquid and the wall of the container, measured through the liquid. For water and clean glass it is less than 90°, so the water surface curves up at the edge (a concave meniscus). For mercury and glass it is greater than 90° (a convex meniscus). In a narrow tube, a liquid that wets the glass is pulled up the tube, because adhesion is greater than cohesion. This is capillary rise. Mercury is pushed down in a narrow tube, because cohesion is greater than adhesion. Capillary action explains how water rises in soil and how oil climbs up the wick of a lamp. A narrower tube gives a larger rise."
+        },
+        {
+          "tip": "To decide whether a liquid will rise or fall in a thin tube, compare adhesion with cohesion. Adhesion larger means rise and an angle of contact less than 90°."
+        }
+      ],
+      "fastTips": [
+        "Brownian motion is evidence that molecules move constantly and at random.",
+        "Surface tension is caused by cohesion and falls as temperature rises.",
+        "Water wets glass and rises in a narrow tube. Mercury does not wet glass and is depressed."
+      ],
+      "questions": []
+    },
+    {
+      "id": "temperature",
+      "title": "Temperature and thermal expansion",
+      "summary": "Temperature scales, thermometers and calibration, linear, area and volume expansivity, expansion of liquids and the anomalous expansion of water.",
+      "lesson": [
+        {
+          "h": "Temperature and its measurement"
+        },
+        {
+          "p": "Temperature tells how hot or cold a body is. A thermometer uses a thermometric property, a property that changes steadily with temperature, such as the length of a mercury column or the resistance of a wire. To calibrate a thermometer we mark two fixed points. The lower fixed point is the ice point, 0 °C, the temperature of pure melting ice. The upper fixed point is the steam point, 100 °C, the temperature of steam above boiling water at standard pressure. The distance between them is the fundamental interval. A clinical thermometer has a narrow constriction that keeps the mercury in place so that the reading can be taken after the thermometer is removed from the patient."
+        },
+        {
+          "formula": [
+            "T (kelvin) = θ (°C) + 273",
+            "F = (9 ÷ 5) × C + 32",
+            "θ = (lθ − l₀) ÷ (l₁₀₀ − l₀) × 100"
+          ]
+        },
+        {
+          "example": {
+            "q": "The mercury column in a thermometer is 4 cm at the ice point and 24 cm at the steam point. Find the temperature when the column is 10 cm long.",
+            "steps": "θ = (10 − 4) ÷ (24 − 4) × 100 = 6 ÷ 20 × 100 = 30 °C.",
+            "a": "30 °C"
+          }
+        },
+        {
+          "h": "Expansion of solids"
+        },
+        {
+          "p": "Most solids expand when heated. The linear expansivity α is the increase in length per unit original length per kelvin of temperature rise. The increase in length is ΔL = αLΔθ. Area expansivity is about 2α and volume expansivity about 3α. Expansion has uses and problems. Gaps are left between railway lines and bridge sections to prevent buckling. A bimetallic strip is made of two metals that expand by different amounts. It bends towards the metal with the smaller expansivity when heated, and is used in thermostats and fire alarms."
+        },
+        {
+          "example": {
+            "q": "An iron rod 10 m long has a linear expansivity of 1.2 × 10⁻⁵ per kelvin. Find the increase in length when its temperature rises by 50 °C.",
+            "steps": "ΔL = αLΔθ = 1.2 × 10⁻⁵ × 10 × 50 = 6 × 10⁻³ m = 6 mm.",
+            "a": "6 mm"
+          }
+        },
+        {
+          "h": "Expansion of liquids"
+        },
+        {
+          "p": "A liquid expands more than its container. When a liquid in a glass vessel is heated, the vessel also expands, so the rise in level shows only the apparent expansion. The real expansivity of the liquid is the apparent expansivity plus the expansivity of the vessel: γ(real) = γ(apparent) + γ(vessel)."
+        },
+        {
+          "p": "Water behaves in an unusual way. When it is cooled from room temperature it contracts until 4 °C, where it has its smallest volume and greatest density. Below 4 °C it expands until it freezes. This is the anomalous expansion of water. Because of it, the water at the bottom of a frozen lake stays at about 4 °C, so fish survive in winter."
+        },
+        {
+          "tip": "Always change temperatures to kelvin when you use the gas laws, but a temperature change of 1 °C is the same as a change of 1 K."
+        }
+      ],
+      "fastTips": [
+        "T in kelvin equals the Celsius value plus 273.",
+        "ΔL = αLΔθ. Area expansivity is 2α and volume expansivity is 3α.",
+        "Water has its greatest density at 4 °C."
+      ],
+      "questions": []
+    },
+    {
+      "id": "latent",
+      "title": "Quantity of heat and change of state",
+      "summary": "Heat capacity, specific heat capacity, method of mixtures, electrical heating, specific latent heat, and the effects of pressure and impurities.",
+      "lesson": [
+        {
+          "h": "Heat capacity and specific heat capacity"
+        },
+        {
+          "p": "Heat is a form of energy that flows from a hot body to a cooler one. Heat capacity C is the heat needed to raise the temperature of a whole body by 1 K, in J/K. The specific heat capacity c is the heat needed to raise the temperature of 1 kg of a substance by 1 K, in J/(kg K). Water has a high specific heat capacity of about 4200 J/(kg K), which is why it is used for cooling and for heating systems."
+        },
+        {
+          "formula": [
+            "Q = mcΔθ",
+            "C = mc",
+            "Q = m L (change of state)",
+            "electrical heat = I V t = P t",
+            "heat lost by hot body = heat gained by cold body"
+          ]
+        },
+        {
+          "example": {
+            "q": "How much heat is needed to raise the temperature of a 2 kg copper block from 20 °C to 70 °C? The specific heat capacity of copper is 400 J/(kg K).",
+            "steps": "Q = mcΔθ = 2 × 400 × 50 = 40 000 J.",
+            "a": "40 000 J"
+          }
+        },
+        {
+          "h": "Finding specific heat capacity"
+        },
+        {
+          "p": "In the method of mixtures, a hot body is put into cold water. If no heat is lost to the surroundings, the heat lost by the hot body equals the heat gained by the cold body and its container. In the electrical method, a heater of power P is switched on for time t, so the heat supplied is Pt. This equals mcΔθ for the heated substance."
+        },
+        {
+          "example": {
+            "q": "200 g of water at 80 °C is mixed with 300 g of water at 20 °C. Find the final temperature.",
+            "steps": "Heat lost = heat gained: 0.2 × 4200 × (80 − θ) = 0.3 × 4200 × (θ − 20). Then 16 − 0.2θ = 0.3θ − 6, so 0.5θ = 22 and θ = 44 °C.",
+            "a": "44 °C"
+          }
+        },
+        {
+          "h": "Latent heat and change of state"
+        },
+        {
+          "p": "During melting and boiling the temperature stays constant while heat is still being supplied. This heat is the latent heat. It breaks the forces that hold the molecules together and does not raise the temperature. The specific latent heat of fusion is the heat needed to change 1 kg of a solid to liquid at its melting point. The specific latent heat of vaporisation is the heat needed to change 1 kg of liquid to vapour at its boiling point. For water these are about 3.36 × 10⁵ J/kg and 2.26 × 10⁶ J/kg."
+        },
+        {
+          "example": {
+            "q": "Find the heat needed to change 0.5 kg of ice at 0 °C to water at 0 °C. The specific latent heat of fusion of ice is 3.36 × 10⁵ J/kg.",
+            "steps": "Q = mL = 0.5 × 336 000 = 168 000 J.",
+            "a": "168 000 J"
+          }
+        },
+        {
+          "h": "Melting, evaporation and boiling; effect of pressure and impurities"
+        },
+        {
+          "p": "Melting happens at a fixed temperature. Boiling happens at the boiling point throughout the liquid. Evaporation happens at any temperature, only at the surface, and causes cooling. Raising the external pressure raises the boiling point, which is how a pressure cooker works. Raising the pressure lowers the melting point of ice, which lets ice skates and wires glide through ice. Dissolved substances raise the boiling point and lower the melting point of a liquid. Salt on icy roads lowers the freezing point of water."
+        },
+        {
+          "tip": "On a heating curve, the flat parts are changes of state. The sloping parts are changes of temperature. Use Q = mcΔθ for slopes and Q = mL for flat parts."
+        }
+      ],
+      "fastTips": [
+        "Use Q = mcΔθ when the temperature changes and Q = mL when the state changes.",
+        "In a mixture, heat lost by the hot body equals heat gained by the cold body.",
+        "More pressure raises the boiling point. Impurities raise the boiling point and lower the melting point."
+      ],
+      "questions": []
+    },
+        {"id": "vapours",
+      "title": "Vapours and humidity",
+      "summary": "Saturated and unsaturated vapour, saturated vapour pressure, boiling, dew point, humidity and hygrometers.",
+      "lesson": [
+        {
+          "h": "Saturated and unsaturated vapour"
+        },
+        {
+          "p": "A vapour is the gas that comes from a liquid. Vapour is called unsaturated when it can still take in more molecules from the liquid at that temperature. A vapour is saturated when it is in dynamic balance with the liquid, so that as many molecules return to the liquid as leave it. The pressure of a saturated vapour is the saturated vapour pressure (S.V.P.). It depends only on the temperature and rises quickly as the temperature rises. It does not depend on the volume of the space or on the amount of liquid. If a saturated vapour is compressed at constant temperature, its pressure does not change, but some vapour condenses."
+        },
+        {
+          "h": "S.V.P. and boiling"
+        },
+        {
+          "p": "A liquid boils when its saturated vapour pressure equals the external pressure. Water boils at 100 °C at normal atmospheric pressure because its S.V.P. is then about 1.0 × 10⁵ Pa. On a mountain top the pressure is lower, so water boils at a lower temperature. In a pressure cooker the pressure is higher, so water boils above 100 °C and food cooks faster. The S.V.P. can be measured by introducing a little liquid into the vacuum above the mercury in a barometer tube. The depression of the mercury column gives the S.V.P."
+        },
+        {
+          "h": "Humidity and dew point"
+        },
+        {
+          "p": "Humidity tells how much water vapour is in the air. The dew point is the temperature at which the water vapour in the air just saturates it, so that dew begins to form when the air is cooled. Relative humidity is the ratio of the mass of water vapour present in a given volume of air to the mass needed to saturate it at the same temperature. It is also found from pressures: relative humidity = (S.V.P. at the dew point ÷ S.V.P. at the air temperature) × 100%."
+        },
+        {
+          "example": {
+            "q": "The S.V.P. of water at the dew point is 1.2 kPa and at the air temperature is 2.4 kPa. Find the relative humidity.",
+            "steps": "Relative humidity = (1.2 ÷ 2.4) × 100 = 50%.",
+            "a": "50%"
+          }
+        },
+        {
+          "h": "Hygrometers and weather"
+        },
+        {
+          "p": "A wet and dry bulb hygrometer has two thermometers. The bulb of one is wrapped in a wet cloth. Evaporation cools the wet bulb, so it reads lower. The drier the air, the faster the evaporation and the larger the difference in readings. Equal readings mean the air is saturated. When warm moist air cools to its dew point, the vapour condenses. Dew forms on cool surfaces. Mist and fog are tiny droplets near the ground. Clouds are droplets high up, and rain falls when the droplets grow large enough."
+        },
+        {
+          "tip": "To find relative humidity, put the S.V.P. at the dew point on top and the S.V.P. at the actual air temperature underneath. The answer is always 100% or less."
+        }
+      ],
+      "fastTips": [
+        "A liquid boils when its S.V.P. equals the external pressure.",
+        "The S.V.P. depends only on temperature. Compressing a saturated vapour makes some of it condense.",
+        "Relative humidity equals S.V.P. at the dew point divided by S.V.P. at the air temperature."
+      ],
+      "questions": []
+    },
+    {
+      "id": "gaslaws",
+      "title": "Gas laws",
+      "summary": "Boyle's law, Charles' law, the pressure law, absolute zero, the general gas equation, the ideal gas equation and the Van der Waals equation.",
+      "lesson": [
+        {
+          "h": "The three gas laws"
+        },
+        {
+          "p": "Boyle's law: for a fixed mass of gas at constant temperature, the pressure is inversely proportional to the volume, so PV is constant. Charles' law: at constant pressure, the volume is directly proportional to the temperature measured in kelvin. The pressure law: at constant volume, the pressure is directly proportional to the temperature in kelvin. Always change °C to K by adding 273 before you use Charles' law or the pressure law."
+        },
+        {
+          "formula": [
+            "P₁V₁ = P₂V₂ (constant T)",
+            "V₁ ÷ T₁ = V₂ ÷ T₂ (constant P)",
+            "P₁ ÷ T₁ = P₂ ÷ T₂ (constant V)",
+            "P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂",
+            "PV = nRT, with R = 8.3 J/(mol K)"
+          ]
+        },
+        {
+          "example": {
+            "q": "A gas has a volume of 300 cm³ at 27 °C. Find its volume at 127 °C at the same pressure.",
+            "steps": "T₁ = 300 K and T₂ = 400 K. V₂ = V₁ × T₂ ÷ T₁ = 300 × 400 ÷ 300 = 400 cm³.",
+            "a": "400 cm³"
+          }
+        },
+        {
+          "h": "Absolute zero"
+        },
+        {
+          "p": "If a graph of the volume of a gas against its temperature in °C is extended backwards, it cuts the temperature axis at −273 °C. This is the absolute zero of temperature, the lowest temperature possible. The Kelvin scale starts there, with 0 K = −273 °C. Standard temperature and pressure (s.t.p.) are 0 °C (273 K) and 760 mm of mercury, about 1.0 × 10⁵ Pa."
+        },
+        {
+          "h": "The general and ideal gas equations"
+        },
+        {
+          "p": "The three laws combine into the general gas equation, P₁V₁/T₁ = P₂V₂/T₂, for a fixed mass of gas. For n moles of an ideal gas, PV = nRT, where R is the molar gas constant. An ideal gas obeys the gas laws at all temperatures and pressures. A real gas behaves almost ideally at low pressure and high temperature, but at high pressure and low temperature the molecules take up space and attract one another."
+        },
+        {
+          "example": {
+            "q": "Find the pressure of 1 mole of an ideal gas at 300 K that fills a volume of 0.0249 m³. Take R = 8.3 J/(mol K).",
+            "steps": "P = nRT ÷ V = (1 × 8.3 × 300) ÷ 0.0249 = 2490 ÷ 0.0249 = 100 000 Pa.",
+            "a": "1.0 × 10⁵ Pa"
+          }
+        },
+        {
+          "h": "Kinetic explanation and the Van der Waals equation"
+        },
+        {
+          "p": "In the kinetic theory, raising the temperature of a gas at constant volume makes the molecules move faster. They strike the walls harder and more often, so the pressure rises. This explains the pressure law. For one mole of a real gas, the Van der Waals equation is (P + a/V²)(V − b) = RT. The term a/V² corrects the pressure for the attraction between molecules, and b corrects the volume for the space taken up by the molecules themselves."
+        },
+        {
+          "tip": "Check every gas question for temperatures in °C. If you see one, change it to kelvin before doing anything else."
+        }
+      ],
+      "fastTips": [
+        "Temperatures must be in kelvin in the gas laws.",
+        "Boyle: PV constant. Charles: V over T constant. Pressure law: P over T constant.",
+        "In the Van der Waals equation, a corrects for attraction between molecules and b for the volume of the molecules."
+      ],
+      "questions": []
+    },
+        { "id": "transfer",
+      "title": "Heat transfer",
+      "summary": "Conduction, convection and radiation, thermal conductivity and temperature gradient, the thermos flask, land and sea breezes and heat engines.",
+      "lesson": [
+        {
+          "h": "Conduction, convection and radiation"
+        },
+        {
+          "p": "Heat travels in three ways. In conduction, heat passes through a material from molecule to molecule without the material moving. Metals conduct well because they contain free electrons that carry energy quickly. Liquids and gases are poor conductors. In convection, heat is carried by the movement of the heated fluid itself. Hot fluid expands, becomes less dense and rises, while cooler fluid sinks to take its place. Convection cannot happen in solids or in a vacuum. In radiation, heat travels as electromagnetic waves, and no medium is needed. This is how the heat of the Sun reaches the Earth."
+        },
+        {
+          "formula": [
+            "rate of heat flow, Q ÷ t = k A (θ₁ − θ₂) ÷ L",
+            "temperature gradient = (θ₁ − θ₂) ÷ L",
+            "heat flux = Q ÷ (t A)"
+          ]
+        },
+        {
+          "p": "Here k is the thermal conductivity of the material, in W/(m K), A is the cross sectional area, L is the length and θ₁ − θ₂ is the temperature difference between the ends. The temperature gradient is the temperature change per metre of length, in K/m. The heat flux is the heat flowing per second through each square metre, in W/m²."
+        },
+        {
+          "example": {
+            "q": "A copper rod of length 2 m and cross sectional area 0.01 m² has its ends at 100 °C and 0 °C. The thermal conductivity of copper is 400 W/(m K). Find the rate of heat flow.",
+            "steps": "Q/t = kAΔθ ÷ L = 400 × 0.01 × 100 ÷ 2 = 200 W.",
+            "a": "200 W"
+          }
+        },
+        {
+          "h": "Radiation and the surface"
+        },
+        {
+          "p": "A dull black surface is the best absorber and the best emitter of radiation. A shiny silvered surface is the best reflector and the poorest absorber and emitter. This is why cooking pots are shiny outside to keep heat in, why solar collectors are painted black, and why light coloured clothes are worn in hot weather."
+        },
+        {
+          "h": "The thermos flask"
+        },
+        {
+          "p": "A thermos flask keeps liquids hot or cold by cutting all three ways of heat transfer. The double wall has a vacuum between the walls, which stops conduction and convection. The glass surfaces are silvered, which reflects radiation back. The cork or plastic stopper, which is a poor conductor, reduces loss from the top."
+        },
+        {
+          "h": "Land and sea breezes and engines"
+        },
+        {
+          "p": "By day the land warms faster than the sea. Warm air rises over the land and cooler air blows in from the sea. This is the sea breeze. At night the land cools faster, so the breeze blows from the land to the sea. This is the land breeze. In an internal combustion engine, fuel burns inside the cylinder and pushes a piston. In a jet engine, burning fuel heats air that rushes out backward, and the engine takes in oxygen from the air. A rocket carries its own oxygen, so it can work in space. An electric engine gives no exhaust fumes at the point of use and is quieter. A combustion engine carries its energy supply in its tank and can travel far without recharging."
+        },
+        {
+          "tip": "When asked how a thermos flask or a greenhouse works, name the three ways of heat transfer and say which feature stops each one."
+        }
+      ],
+      "fastTips": [
+        "Conduction needs matter, convection needs a fluid, radiation needs no medium.",
+        "Rate of heat flow is kAΔθ divided by L.",
+        "In a thermos flask the vacuum stops conduction and convection, and the silvering reduces radiation."
+      ],
+      "questions": []
     }
   ]
 };
 
+          
           
