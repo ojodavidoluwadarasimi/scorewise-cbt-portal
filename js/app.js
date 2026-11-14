@@ -3,6 +3,8 @@
   var app = document.getElementById("app");
   var authReady = false;
   var t = SW.t;
+  // Pictures inside questions (diagrams, circuits, graphs). Add  image: "assets/questions/name.png"  to any question.
+  (function () { var st = document.createElement("style"); st.textContent = ".q-figure{margin:14px 0;text-align:center}.q-figure img{max-width:100%;max-height:320px;height:auto;border-radius:12px;background:#fff}"; document.head.appendChild(st); })();
 
   // Every picture used by the app. Change a file name here and nowhere else.
   var IMG = {
@@ -73,68 +75,8 @@
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-  }
-
-  // levelFilter: "jamb" | "uni" | "post" | empty (everything)
-  function wanted(def, levelFilter) {
-    var lv = def.level || "jamb";
-    if (levelFilter === "jamb") return lv === "jamb";
-    if (levelFilter === "uni")  return lv === "uni";
-    return true;
-  }
-
-  // Flatten one topic into exam items (each realised with optional sessionSeed)
-  function items(subjectId, topic, onlyIndexes, levelFilter, sessionSeed) {
-    var out = [];
-    (topic.questions || []).forEach(function (def, i) {
-      if (onlyIndexes && onlyIndexes.indexOf(i) === -1) return;
-      if (!wanted(def, levelFilter)) return;
-
-      var q = realise(def, subjectId + ":" + topic.id + ":" + i, sessionSeed);
-      out.push({
-        subject: subjectId,
-        topic: topic.id,
-        topicTitle: topic.title,
-        index: i,
-        q: q,
-        level: q.level,
-        passage: q.passageId && topic.passages ? topic.passages[q.passageId] : null
-      });
-    });
-    return out;
-  }
-
-  
-  // Build an exam paper. Each call gets a new sessionSeed so papers diverge.
-  function buildExam(subjectIds, count, presetKey, levelFilter) {
-    var preset = PRESETS[presetKey] || PRESETS.utme;
-    var sessionSeed = Date.now() % 100000;
-    var all = [];
-    var perSubject = {};
-
-    subjectIds.forEach(function (id) {
-      var pool = subjectPool(id, levelFilter, sessionSeed);
-      pool = SW.shuffle(pool);
-      var take = Math.min(count, pool.length);
-      perSubject[id] = pool.slice(0, take);
-      all = all.concat(perSubject[id]);
-    });
-
-    return {
-      subjects: subjectIds.slice(),
-      preset: presetKey,
-      sessionSeed: sessionSeed,
-      items: perSubject,
-      total: all.length,
-      seconds: all.length * preset.secondsPerQuestion,
-      answers: {},
-      flags: {},
-      startedAt: Date.now()
-    };
-  }
-
-
-  // ---------- Reusable pieces ----------
+ }
+   // ---------- Reusable pieces ----------
 
   function structuredHtml(q) {
     if (!q) return "";
@@ -210,7 +152,7 @@
       return "";
     }).join("");
   }
-
+  
   function solutionHtml(it, chosen) {
     var q = it.q, right = chosen === q.answer, skipped = chosen === undefined || chosen === null;
     var verdict = skipped ? "You did not answer this one" : right ? "Correct" : "Not quite";
@@ -227,6 +169,7 @@
     var q = it.q, html = "";
     if (it.passage) html += '<div class="passage"><b>Passage</b>' + t(it.passage).replace(/\n+/g, "</p><p>") + "</div>";
     html += '<div class="q-text">' + t(q.q) + "</div>";
+    if (q.image) html += '<figure class="q-figure"><img src="' + SW.esc(q.image) + '" alt="' + SW.esc(q.imageAlt || "Diagram for the question") + '" loading="lazy"></figure>';
     html += structuredHtml(q);
     html += '<div class="options" role="group" aria-label="Answer options">';
     q.options.forEach(function (o, i) {
@@ -278,7 +221,7 @@
     );
     clearTimeout(typedTimer); typeHero();
   }
-  function aud(badge, title, text, d) { return '<div class="card audience-card" data-reveal="up" style="--d:' + d + 'ms"><span class="badge">' + badge + "</span><h3>" + title + "</h3><p class=\"muted\">" + text + "</p></div>"; }
+function aud(badge, title, text, d) { return '<div class="card audience-card" data-reveal="up" style="--d:' + d + 'ms"><span class="badge">' + badge + "</span><h3>" + title + "</h3><p class=\"muted\">" + text + "</p></div>"; }
   function step(title, text, d) { return '<div class="card step" data-reveal="up" style="--d:' + d + 'ms"><h3>' + title + "</h3><p class=\"muted\">" + text + "</p></div>"; }
   function bento(title, text, d) { return '<div class="card" data-reveal="zoom" style="--d:' + d + 'ms"><h3>' + title + "</h3><p class=\"muted\">" + text + "</p></div>"; }
 
@@ -339,8 +282,7 @@
       else { if (arr.length >= c.pick[g].n) arr.shift(); arr.push(s); }
       paint();
     };
-  }
-
+        }
   function subjectCard(id) {
     var s = SW_SUBJECTS[id]; if (!s) return "";
     var live = !!SW.content(id);
@@ -457,11 +399,12 @@
       if (isUtme) {
         if (!subs.includes("english") || subs.length !== 4) return confirmBox("UTME subject selection", "A JAMB-style simulation requires Use of English and exactly three other subjects.", "OK", function () {});
         var counts = {}; subs.forEach(function(id){ counts[id] = id === "english" ? 60 : 40; });
+        var short = SW.engine.shortfalls(subs, counts, "jamb");
+        if (short.length) return confirmBox("Question bank incomplete", short.map(function (x) { return SW_SUBJECTS[x.id].name + " has " + x.have + " of the " + x.need + " questions needed"; }).join(". ") + ". Choose other subjects or use custom practice until these are expanded.", "OK", function () {});
         E = SW.engine.buildExam(subs, counts, preset.value, "jamb");
       } else {
         E = SW.engine.buildExam(subs, Number(document.getElementById("count").value), preset.value, document.getElementById("level").value);
       }
-      if (isUtme && E.total !== 180) return confirmBox("Question bank incomplete", "The selected question banks do not contain all 180 JAMB-style questions. Choose custom practice until the banks are expanded.", "OK", function () {});
       E.name = (document.getElementById("cname").value.trim() || "Practice Candidate").slice(0, 40);
       E.reg = String(SW.rnd.int(10000000, 99999999)) + "ABCDEFGHJKLMNPRSTUVWXYZ".charAt(SW.rnd.int(0, 22)) + "ABCDEFGHJKLMNPRSTUVWXYZ".charAt(SW.rnd.int(0, 22));
       E.cur = subs[0]; E.pos = {}; subs.forEach(function (s) { E.pos[s] = 0; });
@@ -470,9 +413,7 @@
       try { localStorage.setItem("scorewise:exam-in-progress", JSON.stringify(E)); } catch (e) {}
       location.hash = "#/exam/run";
     };
-  }
-
-  function examRun() {
+ }  function examRun() {
     setNav("exam");
     if (!E) { location.hash = "#/exam"; return; }
     drawExam();
@@ -535,9 +476,8 @@
       if (tgt.id === "calcBtn" || tgt.closest("#calcBtn")) return openCalc();
       if (tgt.id === "submit") return askSubmit();
     };
-  }
-
-  // ---------- On screen calculator (the real computer test provides one) ----------
+    }
+    // ---------- On screen calculator (the real computer test provides one) ----------
   var calc = { cur: "0", prev: null, op: null, fresh: true };
   function calcShow() { document.getElementById("calcScreen").textContent = calc.cur; }
   function calcRun(a, b, op) {
@@ -607,9 +547,8 @@
     if (!shown) html += '<li class="muted">Nothing to show for this filter.</li>';
     view(html + "</ul></div>", true);
     app.onclick = function (e) { var b = e.target.closest("[data-f]"); if (b) { LAST.filter = b.getAttribute("data-f"); results(); } };
-  }
-
-  // ---------- Tips and about ----------
+      }
+    // ---------- Tips and about ----------
   function tips() {
     setNav("tips");
     view('<div class="section"><div class="section-head"><div class="eyebrow">Exam strategy</div><h1>Fast tips that add marks</h1><p class="lead">Time and technique matter as much as knowledge.</p></div><div class="grid grid-2">' +
@@ -654,8 +593,8 @@
       '<p class="muted" style="margin-top:18px">ScoreWise is built and maintained by Ojo David Oluwadarasimi.</p></div></div>');
   }
   function notFound() { view('<div class="section empty card"><h2>We could not find that page</h2><a class="btn btn-primary" href="#/">Go home</a></div>'); }
-
-  // ---------- Router ----------
+         
+        // ---------- Router ----------
   function route() {
     clearInterval(examTimer); clearTimeout(typedTimer); app.onclick = null; document.removeEventListener("keydown", onExamKey);
     var p = (location.hash || "#/").replace(/^#\/?/, "").split("/");
@@ -795,3 +734,5 @@
 
   startApp();
 })();
+      
+  
