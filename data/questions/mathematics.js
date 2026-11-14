@@ -183,7 +183,7 @@
           trap: "The second percentage is taken on the new price, not on the original. So the two changes do not simply cancel or subtract."
         };
       } },
-        { gen: function (R, S) {
+    { gen: function (R, S) {
         var B = R.pick([4000, 6000, 8000, 12000, 20000]), p = R.pick([20, 25, 50]), N = B * (1 + p / 100);
         return {
           q: "After a " + p + "% increase, the price of a pair of shoes became ₦" + S.comma(N) + ". What was the price before the increase?",
@@ -250,6 +250,7 @@
         };
       } }
   ];
+
   // ======================= LOGARITHMS =======================
   Q.logarithms = [
     { gen: function (R, S) {
@@ -295,7 +296,7 @@
           trap: "For a number below 1, the log is negative. A value that is off by exactly 1 usually means log 10 was added instead of subtracted, or the other way round."
         };
       } },
-    { q: "Which of the following statements is correct? I. log(a + b) = log a + log b; II. log(ab) = log a + log b; III. log(aⁿ) = n log a.", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], answer: 1,
+     { q: "Which of the following statements is correct? I. log(a + b) = log a + log b; II. log(ab) = log a + log b; III. log(aⁿ) = n log a.", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], answer: 1,
       explanation: "II and III are laws of logarithms. I is false: log a + log b equals log(ab), not log(a + b). There is no law for the log of a sum.", trap: "A log of a sum cannot be split. Only a product, a quotient or a power can be simplified.",
       variants: [
         { q: "Which of these is true? I. log(a ÷ b) = log a ÷ log b; II. log a " + M + " log b = log(a/b); III. log₁₀ 10 = 1.", options: ["I and III only", "II and III only", "II only", "I, II and III"], answer: 1, explanation: "II and III are correct. I is false because the log of a quotient is a difference of logs, log a " + M + " log b, not a quotient of logs." },
@@ -329,7 +330,8 @@
         { q: "Evaluate log₂ 3 × log₃ 5 × log₅ 8.", options: ["3", "8", "2", "15"], answer: 0, explanation: "The chain cancels: (ln 3/ln 2)(ln 5/ln 3)(ln 8/ln 5) = ln 8/ln 2 = log₂ 8 = 3." }
       ] }
   ];
-  // ======================= PROBABILITY =======================
+
+   // ======================= PROBABILITY =======================
   Q.probability = [
     { gen: function (R, S) {
         var r = R.int(2, 5), b = R.int(2, 5), g = R.int(2, 5), n = r + b + g, same = r * (r - 1) + b * (b - 1) + g * (g - 1), den = n * (n - 1), right = S.frac(same, den);
@@ -381,7 +383,8 @@
           trap: "'Exactly 2' is not the same as 'at least 2'. The three women case is a different committee and must not be added."
         };
       } },
-    { gen: function (R, S) {
+
+  { gen: function (R, S) {
         var k = R.pick([4, 5, 6, 8, 9, 10]), ways = Math.min(k - 1, 13 - k), right = S.frac(ways, 36);
         return {
           q: "Two fair dice are thrown together. What is the probability that the sum of the two scores is " + k + "?",
@@ -411,8 +414,8 @@
         };
       } }
   ];
-                  
-    // ======================= SURDS =======================
+
+  // ======================= SURDS =======================
   Q.surds = [
     { gen: function (R, S) {
         var k = R.int(2, 6), m = R.pick([2, 3, 5, 6, 7]), N = k * k * m, right = k + "√" + m;
@@ -475,12 +478,6 @@
       variants: [{ q: "Simplify √(8 + 2√15).", options: ["√5 + √3", "√8 + √15", "4 + √15", "√5 − √3"], answer: 0, explanation: "Square √5 + √3: 5 + 2√15 + 3 = 8 + 2√15, so the root is √5 + √3." }] }
   ];
 
-  // Additional verified foundational practice items to complete the JAMB level pool.
-  Q.indices.push({ q: 'If 3x + 5 = 20, find x.', options: ['5', '3', '10', '15'], answer: 0, explanation: 'Subtract five from both sides to obtain 3x = 15, then divide by three. The value of x is five.', level: "jamb" });
-  Q.quadratics.push({ q: 'A trader buys an item for ₦800 and sells it for ₦1,000. Find the profit percentage.', options: ['25%', '20%', '15%', '10%'], answer: 0, explanation: 'Profit is ₦200. Divide by the cost price of ₦800 and multiply by 100 to obtain 25%.', level: "jamb" });
-  Q.percentages.push({ q: 'The sum of the interior angles of a triangle is', options: ['180°', '90°', '270°', '360°'], answer: 0, explanation: 'The interior angles of every Euclidean triangle add up to 180 degrees.', level: "jamb" });
-                  
-  
   // ======================= NUMBER BASES =======================
   Q.bases = [
     { q: "Convert 1011₂ to a number in base ten.", options: ["11", "13", "9", "10"], answer: 0,
@@ -537,8 +534,8 @@
       explanation: "Remove from A the elements that also belong to B (3 and 9). What is left is {1, 5, 7}.",
       steps: ["Elements common to A and B: 3 and 9.", "Remove them from A: {1, 5, 7}."], trap: "The element 6 is in B only, so it never appears in A minus B." }
   ];
-
- // ======================= PROGRESSIONS (AP AND GP) =======================
+  
+  // ======================= PROGRESSIONS (AP AND GP) =======================
   Q.progressions = [
     { q: "The first term of an AP is 3 and the common difference is 4. Find the 10th term.", options: ["39", "43", "36", "47"], answer: 0,
       explanation: "Tn = a + (n − 1)d = 3 + 9 × 4 = 39.",
@@ -563,27 +560,28 @@
       steps: ["Set 6 ÷ x = 9 ÷ 6.", "Cross multiply: 9x = 36, so x = 4."], trap: "This is a GP, so use ratios. Using a common difference would give x = 3." }
   ];
 
-  // ======================= MATRICES AND DETERMINANTS =======================
+  
+    // ======================= MATRICES AND DETERMINANTS =======================
   Q.matrices = [
-    { q: "Find the determinant of the matrix [2 3; 1 4], where the rows are separated by a semicolon.", options: ["5", "11", "−5", "6"], answer: 0,
-      explanation: "For [a b; c d] the determinant is ad − bc = 2 × 4 − 3 × 1 = 8 − 3 = 5.",
+    { q: "Find the determinant of matrix A = ⎛ 2  3 ⎞.<br>⎝ 1  4 ⎠", options: ["5", "11", "−5", "6"], answer: 0,
+      explanation: "For a 2 by 2 matrix ⎛ a  b ⎞ / ⎝ c  d ⎠ the determinant is ad − bc = 2 × 4 − 3 × 1 = 8 − 3 = 5.",
       steps: ["Multiply the main diagonal: 2 × 4 = 8.", "Multiply the other diagonal: 3 × 1 = 3.", "Subtract: 8 − 3 = 5."], trap: "Subtract the second diagonal from the first. Adding gives 11." },
-    { q: "If A = [1 2; 3 4] and B = [0 1; 2 1], find A + B.", options: ["[1 3; 5 5]", "[1 2; 6 4]", "[0 3; 5 5]", "[1 3; 5 4]"], answer: 0,
+    { q: "If A = ⎛ 1  2 ⎞ and B = ⎛ 0  1 ⎞, find A + B.<br>⎝ 3  4 ⎠&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎝ 2  1 ⎠", options: ["⎛ 1  3 ⎞<br>⎝ 5  5 ⎠", "⎛ 1  2 ⎞<br>⎝ 6  4 ⎠", "⎛ 0  3 ⎞<br>⎝ 5  5 ⎠", "⎛ 1  3 ⎞<br>⎝ 5  4 ⎠"], answer: 0,
       explanation: "Add the entries in the same position: 1 + 0 = 1, 2 + 1 = 3, 3 + 2 = 5 and 4 + 1 = 5.",
       steps: ["Top row: 1 + 0 and 2 + 1 give 1 and 3.", "Bottom row: 3 + 2 and 4 + 1 give 5 and 5."], trap: "Match each entry with the one in the same position in the other matrix." },
-    { q: "Find 2 × [1 3; 0 4].", options: ["[2 6; 0 8]", "[2 3; 0 4]", "[2 6; 0 4]", "[1 6; 0 8]"], answer: 0,
-      explanation: "Multiplying by 2 multiplies every entry by 2: [2 6; 0 8].",
+    { q: "Find 2 × ⎛ 1  3 ⎞.<br>⎝ 0  4 ⎠", options: ["⎛ 2  6 ⎞<br>⎝ 0  8 ⎠", "⎛ 2  3 ⎞<br>⎝ 0  4 ⎠", "⎛ 2  6 ⎞<br>⎝ 0  4 ⎠", "⎛ 1  6 ⎞<br>⎝ 0  8 ⎠"], answer: 0,
+      explanation: "Multiplying by 2 multiplies every entry by 2: ⎛ 2  6 ⎞ / ⎝ 0  8 ⎠.",
       steps: ["Multiply each of the four entries by 2.", "2 × 1 = 2, 2 × 3 = 6, 2 × 0 = 0 and 2 × 4 = 8."], trap: "Every entry is multiplied, including the zero and the entries in the second row." },
-    { q: "If the determinant of [x 2; 3 4] is 2, find x.", options: ["2", "1", "4", "−2"], answer: 0,
+    { q: "If the determinant of ⎛ x  2 ⎞ is 2, find x.<br>⎝ 3  4 ⎠", options: ["2", "1", "4", "−2"], answer: 0,
       explanation: "The determinant is 4x − 6. Setting 4x − 6 = 2 gives 4x = 8, so x = 2.",
       steps: ["Write 4x − 2 × 3 = 2.", "4x = 8, so x = 2."], trap: "The determinant uses ad − bc, so the term 2 × 3 is subtracted." },
-    { q: "Find the inverse of the matrix [2 1; 1 1].", options: ["[1 −1; −1 2]", "[2 −1; −1 1]", "[1 1; 1 2]", "[−1 1; 1 −2]"], answer: 0,
-      explanation: "The determinant is 2 × 1 − 1 × 1 = 1. Swap the diagonal entries, change the signs of the other two, and divide by 1: [1 −1; −1 2].",
+    { q: "Find the inverse of the matrix ⎛ 2  1 ⎞.<br>⎝ 1  1 ⎠", options: ["⎛ 1  −1 ⎞<br>⎝ −1  2 ⎠", "⎛ 2  −1 ⎞<br>⎝ −1  1 ⎠", "⎛ 1  1 ⎞<br>⎝ 1  2 ⎠", "⎛ −1  1 ⎞<br>⎝ 1  −2 ⎠"], answer: 0,
+      explanation: "The determinant is 2 × 1 − 1 × 1 = 1. Swap the diagonal entries, change the signs of the other two, and divide by 1: ⎛ 1  −1 ⎞ / ⎝ −1  2 ⎠.",
       steps: ["Determinant = 2 − 1 = 1.", "Swap 2 and 1 on the main diagonal, change the signs of 1 and 1.", "Divide every entry by the determinant."], trap: "Swap the main diagonal entries, but only change the signs of the other diagonal." },
-    { q: "Find the product [1 2; 0 1] × [3 0; 1 2].", options: ["[5 4; 1 2]", "[3 0; 0 2]", "[5 2; 1 4]", "[4 4; 2 1]"], answer: 0,
+    { q: "Find the product ⎛ 1  2 ⎞ × ⎛ 3  0 ⎞.<br>⎝ 0  1 ⎠&nbsp;&nbsp;&nbsp;&nbsp;⎝ 1  2 ⎠", options: ["⎛ 5  4 ⎞<br>⎝ 1  2 ⎠", "⎛ 3  0 ⎞<br>⎝ 0  2 ⎠", "⎛ 5  2 ⎞<br>⎝ 1  4 ⎠", "⎛ 4  4 ⎞<br>⎝ 2  1 ⎠"], answer: 0,
       explanation: "Row 1 with column 1: 1 × 3 + 2 × 1 = 5. Row 1 with column 2: 1 × 0 + 2 × 2 = 4. Row 2 with column 1: 0 × 3 + 1 × 1 = 1. Row 2 with column 2: 0 × 0 + 1 × 2 = 2.",
       steps: ["Multiply each row of the first matrix by each column of the second.", "The four results are 5, 4, 1 and 2."], trap: "Matrix multiplication is row by column, not entry by entry." },
-    { q: "For what value of k is the matrix [k 4; 3 6] singular?", options: ["2", "4", "3", "1"], answer: 0,
+    { q: "For what value of k is the matrix ⎛ k  4 ⎞ singular?<br>⎝ 3  6 ⎠", options: ["2", "4", "3", "1"], answer: 0,
       explanation: "A matrix is singular when its determinant is zero. 6k − 12 = 0 gives k = 2.",
       steps: ["Determinant = 6k − 4 × 3 = 6k − 12.", "Set it to zero: k = 2."], trap: "Singular means determinant zero, so the matrix has no inverse." }
   ];
@@ -638,7 +636,7 @@
       steps: ["Differentiate: 10x + 3.", "Substitute x = 2."], trap: "Do not drop the 3 that comes from differentiating 3x." }
   ];
 
-  // ======================= STATISTICS =======================
+    // ======================= STATISTICS =======================
   Q.statistics = [
     { gen: function (R, S) {
         var arr = [R.int(2, 6), R.int(7, 10), R.int(11, 15), R.int(16, 20), R.int(21, 25)];
@@ -671,8 +669,10 @@
       steps: ["Total = 4 × 6 = 24.", "x = 24 − 17 = 7."], trap: "Multiply the mean by the number of values to get the total first." }
   ];
 
-
   window.JAMB_QUESTIONS = window.JAMB_QUESTIONS || {};
   window.JAMB_QUESTIONS["mathematics"] = Q;
 })();
-              
+  
+  
+  
+ 
