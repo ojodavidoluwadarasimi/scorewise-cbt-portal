@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="loci_bisector"><title>loci_bisector</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="472" height="312" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><line class="bl" x1="240" y1="20" x2="240" y2="270"/><circle cx="110" cy="170" r="4.5" fill="#14213d"/><circle cx="370" cy="170" r="4.5" fill="#14213d"/><line class="l" x1="110" y1="170" x2="370" y2="170"/><text class="b" x="96" y="196">A</text><text class="b" x="384" y="196">B</text><circle cx="240" cy="170" r="4" fill="#14213d"/><text class="s" x="256" y="190">M</text><polyline class="mk" points="240,158 252,158 252,170"/><line class="d" x1="240" y1="70" x2="110" y2="170"/><line class="d" x1="240" y1="70" x2="370" y2="170"/><circle cx="240" cy="70" r="4.5" fill="#14213d"/><text class="b" x="254" y="66">P</text><text class="t" x="240" y="298">Equidistant from A and B: the perpendicular bisector</text></svg>

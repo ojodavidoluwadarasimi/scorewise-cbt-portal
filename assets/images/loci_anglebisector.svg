@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="loci_anglebisector"><title>loci_anglebisector</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="472" height="312" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><line class="l" x1="60" y1="240" x2="420" y2="60"/><line class="l" x1="60" y1="60" x2="420" y2="240"/><line class="d" x1="40" y1="150" x2="440" y2="150"/><line class="d" x1="240" y1="20" x2="240" y2="280"/><text class="t" x="240" y="298">Equidistant from two crossing lines: the two angle bisectors</text></svg>

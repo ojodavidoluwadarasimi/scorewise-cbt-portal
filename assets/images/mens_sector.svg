@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" role="img" aria-label="mens_sector"><title>mens_sector</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="472" height="282" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><circle class="l" cx="190" cy="150" r="105" fill="#f3f7ff" /><path d="M 190 150 L 295 150 A 105 105 0 0 0 257.5 69.6 Z" fill="#fde2a7" stroke="#f59e0b" stroke-width="3"/><line class="bl" x1="190" y1="150" x2="295" y2="150"/><line class="bl" x1="190" y1="150" x2="257.5" y2="69.6"/><circle cx="190" cy="150" r="4.5" fill="#14213d"/><path class="mk" d="M 224 150 A 34 34 0 0 0 211.9 124"/><text class="f" x="238" y="140">θ</text><text class="f" x="252" y="168">r</text><text class="t" x="300" y="88">arc l</text><text class="b" x="390" y="100">Arc length</text><text class="t" x="390" y="124">(θ ÷ 360) × 2πr</text><text class="b" x="390" y="170">Sector area</text><text class="t" x="390" y="194">(θ ÷ 360) × πr²</text></svg>

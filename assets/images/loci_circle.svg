@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="loci_circle"><title>loci_circle</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="472" height="312" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><circle class="bl" cx="240" cy="150" r="100" fill="#eef4ff" /><circle cx="240" cy="150" r="4.5" fill="#14213d"/><text class="b" x="240" y="175">P</text><line class="or" x1="240" y1="150" x2="340" y2="150"/><text class="f" x="292" y="142">r</text><text class="t" x="240" y="290">Fixed distance from a point: a circle</text></svg>

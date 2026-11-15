@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" role="img" aria-label="coord_parallel_perp"><title>coord_parallel_perp</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="552" height="282" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><line class="bl" x1="30" y1="230" x2="230" y2="110"/><line class="bl" x1="30" y1="270" x2="230" y2="150"/><text class="b" x="130" y="86">Parallel</text><text class="f" x="130" y="106">m₁ = m₂</text><line class="bl" x1="330" y1="240" x2="500" y2="90"/><line class="or" x1="360" y1="100" x2="480" y2="260"/><text class="b" x="415" y="60">Perpendicular</text><text class="f" x="415" y="80">m₁ × m₂ = −1</text></svg>

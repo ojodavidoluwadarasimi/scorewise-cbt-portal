@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="parallel_lines"><title>parallel_lines</title><style>
+text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.t{font-size:15px;font-weight:600}.b{font-size:18px;font-weight:800}.s{font-size:13px;font-weight:600;fill:#5b6b8c}.f{font-size:16px;font-weight:800;fill:#1d4ed8}
+.l{stroke:#14213d;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bl{stroke:#1d4ed8;stroke-width:3;fill:none;stroke-linecap:round}.or{stroke:#f59e0b;stroke-width:3;fill:none;stroke-linecap:round}
+.d{stroke:#5b6b8c;stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.ax{stroke:#5b6b8c;stroke-width:1.8;fill:none}.mk{stroke:#dc2626;stroke-width:2;fill:none}
+</style><rect x="4" y="4" width="472" height="312" rx="14" fill="#fff" stroke="#14213d" stroke-width="2.5"/><line class="l" x1="60" y1="100" x2="420" y2="100"/><line class="l" x1="60" y1="210" x2="420" y2="210"/><line class="bl" x1="130" y1="250" x2="350" y2="60"/><polyline class="mk" points="400,92 410,100 400,108"/><polyline class="mk" points="400,202 410,210 400,218"/><text class="f" x="329.7" y="126">x</text><text class="f" x="146.3" y="198">x</text><text class="f" x="242.3" y="198">180° − x</text><text class="t" x="240" y="285">Alternate angles are equal</text><text class="t" x="240" y="306">Interior angles on the same side add to 180°</text></svg>
