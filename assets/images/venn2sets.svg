@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-labelledby="t d">
+  <title id="t">Venn diagram of two sets</title>
+  <desc id="d">Two overlapping circles A and B inside a universal set box. The regions are A only, A and B together, B only, and neither.</desc>
+  <defs>
+    <clipPath id="inA"><circle cx="225" cy="195" r="125"/></clipPath>
+    <style>
+      text { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; fill: #14213d; text-anchor: middle; }
+      .u { font-size: 22px; font-weight: 800; text-anchor: start; }
+      .set { font-size: 26px; font-weight: 800; }
+      .big { font-size: 21px; font-weight: 800; }
+      .sm { font-size: 13px; font-weight: 600; fill: #3a4a6b; }
+    </style>
+  </defs>
+  <rect x="8" y="8" width="584" height="364" rx="16" fill="#ffffff" stroke="#14213d" stroke-width="3"/>
+  <text class="u" x="30" y="44">U</text>
+  <circle cx="225" cy="195" r="125" fill="#bcd3fb" fill-opacity=".85" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="375" cy="195" r="125" fill="#fde2a7" fill-opacity=".85" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="375" cy="195" r="125" fill="#d9c9a8" stroke="none" clip-path="url(#inA)"/>
+  <circle cx="225" cy="195" r="125" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="375" cy="195" r="125" fill="none" stroke="#f59e0b" stroke-width="4"/>
+  <text class="set" x="170" y="62">A</text>
+  <text class="set" x="430" y="62">B</text>
+  <text class="big" x="168" y="190">A only</text>
+  <text class="sm" x="168" y="214">n(A) − n(A ∩ B)</text>
+  <text class="big" x="300" y="190">A ∩ B</text>
+  <text class="sm" x="300" y="214">in both</text>
+  <text class="big" x="432" y="190">B only</text>
+  <text class="sm" x="432" y="214">n(B) − n(A ∩ B)</text>
+  <text class="big" x="500" y="338">Neither</text>
+  <text class="sm" x="500" y="356">n(U) − n(A ∪ B)</text>
+</svg>
