@@ -63,6 +63,7 @@
     card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     repeat: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    shield: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/>',
     cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     menu: '<path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/>',
     panel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
@@ -174,7 +175,7 @@
     ["MAIN", [["overview", "Overview", "dash"], ["students", "Students", "users"], ["results", "Exam Results", "check"], ["analytics", "Analytics", "chart"]]],
     ["ACADEMIC MANAGEMENT", [["questions", "Question Bank", "book"], ["curriculum", "Curriculum & Topics", "layers"], ["study", "Study Content", "file"]]],
     ["BUSINESS MANAGEMENT", [["payments", "Payments", "card"], ["subscriptions", "Subscriptions", "repeat"]]],
-    ["SYSTEM", [["logs", "Activity Logs", "activity"], ["settings", "Settings", "cog"]]]
+    ["SYSTEM", [["logs", "Activity Logs", "activity"], ["security", "Security", "shield"], ["settings", "Settings", "cog"]]]
   ];
   function drawNav(cur) {
     $("nav").innerHTML = NAV.map(function (g) {
@@ -323,8 +324,11 @@
       if (!d.profile) { view.innerHTML = AD.head("Student not found") + '<a class="btn" href="#/students">' + I("back") + " Back to students</a>"; return; }
       var p = d.profile, s = d.stats, susp = p.status === "suspended";
       var act = d.subscriptions.filter(function (x) { return x.status === "active" && new Date(x.expires_at) > new Date(); })[0];
+      var secChip = p.security_blocked ? ' <span class="chip bad">Blocked by security system</span>'
+        : (p.security_restricted_until && new Date(p.security_restricted_until) > new Date()) ? ' <span class="chip warn">Security restricted</span>'
+        : (p.security_warnings > 0) ? ' <span class="chip warn">' + p.security_warnings + " security warning" + (p.security_warnings === 1 ? "" : "s") + "</span>" : "";
       view.innerHTML = '<a class="btn sm" href="#/students">' + I("back") + " All students</a><div style=\"height:12px\"></div>" +
-        AD.head(p.full_name || "Student", p.email, '<span class="chip ' + (susp ? "bad" : "good") + '">' + esc(p.status) + '</span><button class="btn" id="spGrant" type="button">' + I("repeat") + " Grant access</button>" +
+        AD.head(p.full_name || "Student", p.email, '<span class="chip ' + (susp ? "bad" : "good") + '">' + esc(p.status) + "</span>" + secChip + '<button class="btn" id="spGrant" type="button">' + I("repeat") + " Grant access</button>" +
           (susp ? '<button class="btn" id="spReact" type="button">Reactivate account</button>' : '<button class="btn bad" id="spSusp" type="button">Suspend account</button>')) +
         '<div class="grid g4"><div class="card kpi"><small>Exams taken</small><b>' + s.attempts + "</b></div><div class=\"card kpi\"><small>Average score</small><b>" + s.avg + '%</b></div><div class="card kpi"><small>Best score</small><b>' + s.best + '%</b></div><div class="card kpi"><small>Subscription</small><b style="font-size:1.2rem">' + (act ? esc(act.plan_code) : "None") + "</b><span>" + (act ? "until " + esc(AD.date(act.expires_at)) : "not active") + "</span></div></div>" +
         '<div class="card" style="margin-top:14px"><h3>Account</h3><div class="kv"><div><small>Registered</small><b>' + esc(AD.date(p.created_at, true)) + "</b></div><div><small>Last login</small><b>" + esc(AD.date(p.last_login, true)) + "</b></div><div><small>Last sign in</small><b>" + esc(AD.date(p.last_sign_in, true)) + "</b></div><div><small>Sign in method</small><b>" + esc(p.provider || "email") + "</b></div><div><small>School</small><b>" + esc(p.school || "Not given") + "</b></div>" + (susp ? "<div><small>Suspension reason</small><b>" + esc(p.suspended_reason || "") + "</b></div>" : "") + "</div></div>" +

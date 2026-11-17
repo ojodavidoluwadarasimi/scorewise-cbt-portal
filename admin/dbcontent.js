@@ -94,16 +94,19 @@
   async function load() {
     if (done) return; done = true;
     try {
+      // Questions and study notes no longer come from a direct table read: get_exam_content() is a
+      // database function that requires sign in, is rate limited, and refuses a blocked account.
+      // See supabase/security_upgrade.sql.
       var res = await Promise.all([
         sb.from("topic_config").select("subject,topic_id,title,summary,enabled,archived,sort_order,is_custom").limit(1000),
-        sb.from("questions").select("id,subject,topic_id,q,options,answer,explanation,difficulty,image_url,created_at").eq("status", "published").order("created_at", { ascending: true }).limit(5000),
-        sb.from("study_content").select("id,subject,topic_id,kind,title,body").eq("status", "published").limit(500),
+        sb.rpc("get_exam_content"),
         sb.from("app_settings").select("key,value").eq("key", "maintenance")
       ]);
-      var d = { topics: ok(res[0]), questions: ok(res[1]), study: ok(res[2]) };
+      var content = (res[1] && !res[1].error && res[1].data) || {};
+      var d = { topics: ok(res[0]), questions: Array.isArray(content.questions) ? content.questions : [], study: Array.isArray(content.study) ? content.study : [] };
       apply(d);
-      ok(res[2]).filter(function (s) { return s.kind === "announcement"; }).slice(0, 1).forEach(function (s) { banner(s.title + (s.body ? ". " + s.body : ""), s.id); });
-      var m = ok(res[3])[0];
+      d.study.filter(function (s) { return s.kind === "announcement"; }).slice(0, 1).forEach(function (s) { banner(s.title + (s.body ? ". " + s.body : ""), s.id); });
+      var m = ok(res[2])[0];
       if (m && m.value && m.value.on) lock("Back soon", m.value.message || "ScoreWise is being updated.", false);
       if ((location.hash || "").indexOf("#/exam/run") !== 0) window.dispatchEvent(new Event("hashchange"));
     } catch (e) { /* use built in content */ }
@@ -121,5 +124,5 @@
     setTimeout(function () { load(); checkAccount(session.user); }, 0);
   });
   A.getSession().then(function (s) { if (s && s.user) { load(); checkAccount(s.user); } }).catch(function () {});
-  window.ScoreWiseDB = { apply: apply, blocks: blocks };
+  window.ScoreWiseDB = { apply: apply, blocks: blocks, banner: banner, lock: lock };
 })();

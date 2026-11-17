@@ -106,5 +106,64 @@
     });
   };
 
+  // ---------- Security ----------
+  var SEVCHIP = { info: "", warning: "warn", restricted: "warn", blocked: "bad" };
+  AD.views.security = async function (view, args, stale) {
+    var st = { q: "", severity: "", page: 0 };
+    var o = await AD.rpc("admin_security_overview");
+    if (stale()) return;
+    view.innerHTML = AD.head("Security", "Automatic monitoring of the question bank, study notes and student accounts. The real enforcement happens in the database, not in the browser.") +
+      '<div class="grid g4">' +
+        kpi("Blocked accounts", o.blocked, "suspended automatically", "x") +
+        kpi("Restricted right now", o.restricted, "slowed down, being watched", "activity") +
+        kpi("Warnings today", o.warnings_today, "", "bell") +
+        kpi("Events today", o.events_today, "all signals recorded", "file") +
+      "</div>" +
+      '<div class="card" style="margin-top:14px"><h3>Events, last 7 days</h3>' +
+        (o.by_type && o.by_type.length ? AD.bars((function () {
+          var m = Math.max.apply(null, o.by_type.map(function (x) { return x.n; }).concat([1]));
+          return o.by_type.map(function (x) { return { label: x.type, v: Math.round(100 * x.n / m), text: String(x.n) }; });
+        })()) : '<div class="empty">No security events recorded in this period.</div>') + "</div>" +
+      '<div class="card" style="margin-top:14px"><h3>Flagged and blocked accounts</h3><p class="muted small" style="margin-top:-6px;margin-bottom:10px">Reactivate a blocked account from its student profile page; that also clears these flags and lets them straight back in.</p><div id="secFlag"><div class="loading">Loading...</div></div></div>' +
+      '<div class="card" style="margin-top:14px"><h3>Recent security events</h3>' +
+        '<div class="toolbar" style="margin-bottom:10px"><div><label class="f" for="seQ">Search</label><input type="search" id="seQ" placeholder="Name, email or event"></div>' +
+        '<div><label class="f" for="seS">Severity</label><select id="seS"><option value="">Any</option><option value="info">Info</option><option value="warning">Warning</option><option value="restricted">Restricted</option><option value="blocked">Blocked</option></select></div></div>' +
+        '<div id="seList"></div></div>';
+
+    (async function () {
+      try {
+        var f = await AD.rpc("admin_flagged_accounts", { p_limit: 20, p_offset: 0 });
+        if (stale()) return;
+        $("secFlag").innerHTML = f.rows.length ? AD.table([
+          { h: "Student", f: function (a) { return '<a href="#/students/' + a.user_id + '"><b>' + esc(a.full_name || "Student") + '</b></a><br><span class="muted small">' + esc(a.email) + "</span>"; } },
+          { h: "Status", f: function (a) { return a.blocked ? '<span class="chip bad">Blocked</span>' : (a.restricted_until && new Date(a.restricted_until) > new Date()) ? '<span class="chip warn">Restricted</span>' : '<span class="chip">Warned</span>'; } },
+          { h: "Warnings", f: function (a) { return String(a.warning_count); } },
+          { h: "Restrictions", f: function (a) { return String(a.restrict_count); } },
+          { h: "Reason", f: function (a) { return esc(a.blocked_reason || ""); } },
+          { h: "Last activity", f: function (a) { return esc(AD.ago(a.last_event_at || a.updated_at)); } }
+        ], f.rows) : '<div class="empty">No account has been flagged.</div>';
+      } catch (e) { $("secFlag").innerHTML = AD.errBox(e); }
+    })();
+
+    async function load() {
+      var box = $("seList"); box.innerHTML = '<div class="loading">Loading...</div>';
+      try {
+        var r = await AD.rpc("admin_security_events", { p_search: st.q, p_severity: st.severity, p_limit: 25, p_offset: st.page * 25 });
+        if (stale()) return;
+        box.innerHTML = AD.table([
+          { h: "When", f: function (e) { return esc(AD.date(e.created_at, true)); } },
+          { h: "Severity", f: function (e) { return '<span class="chip ' + (SEVCHIP[e.severity] || "") + '">' + esc(e.severity) + "</span>"; } },
+          { h: "Event", f: function (e) { return esc(e.event_type); } },
+          { h: "Who", f: function (e) { return esc(e.who); } },
+          { h: "Detail", f: function (e) { return esc(e.detail || ""); } }
+        ], r.rows) + AD.pager(r.total, st.page, 25);
+      } catch (e) { box.innerHTML = AD.errBox(e); }
+    }
+    $("seQ").addEventListener("input", AD.debounce(function () { st.q = $("seQ").value.trim(); st.page = 0; load(); }));
+    $("seS").addEventListener("change", function () { st.severity = $("seS").value; st.page = 0; load(); });
+    paged(view, st, load);
+    await load();
+  };
+
   AD.start();
 })();
