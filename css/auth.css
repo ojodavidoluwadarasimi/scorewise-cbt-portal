@@ -353,23 +353,55 @@
 .sw-logout { color: var(--bad) !important; cursor: pointer; }
 .sw-logout:hover { background: var(--bad-soft) !important; }
 
-/* ---- Log out button in the menu ---- */
-.nav-logout {
+/* ---- Email OTP verification screen ---- */
+.sw-otp-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 6px;
+}
+.sw-otp-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 56px;
+  max-width: 54px;
+  text-align: center;
   font: inherit;
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 8px 16px;
-  margin-left: 6px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--bad);
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  font-size: 1.35rem;
+  color: var(--ink);
+  background-color: var(--g-field);
+  border: 1.5px solid var(--g-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(15, 40, 90, 0.12);
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.nav-logout:hover { background: var(--bad-soft); border-color: var(--bad); }
-.nav-logout:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-.nav-logout:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 760px) {
-  .nav-logout { margin: 8px 0 0; padding: 12px 14px; text-align: left; border-radius: 14px; }
-   }
+.sw-otp-cell:hover { border-color: var(--brand-2); }
+.sw-otp-cell:focus {
+  outline: none;
+  background-color: var(--g-field-focus);
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 4px var(--glow), 0 0 22px -4px var(--brand-2);
+}
+@media (max-width: 380px) {
+  .sw-otp-group { gap: 6px; }
+  .sw-otp-cell { height: 50px; font-size: 1.15rem; }
+}
+
+.sw-otp-resend-row { margin: 16px 0 0; text-align: center; }
+.sw-otp-link {
+  border: 0;
+  background: none;
+  padding: 6px 2px;
+  font: inherit;
+  font-weight: 700;
+  font-size: .94rem;
+  color: var(--brand);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.sw-otp-link:hover:not(:disabled) { text-decoration: underline; }
+.sw-otp-link:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.sw-otp-link:disabled { color: var(--muted); cursor: default; }
