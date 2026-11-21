@@ -11,7 +11,7 @@
   // ---------- Remember that the person just signed in, so we can welcome them ----------
   function mark() { try { sessionStorage.setItem("sw:welcome", String(Date.now())); } catch (e) {} }
   function clear() { try { sessionStorage.removeItem("sw:welcome"); } catch (e) {} }
-  ["signIn", "signUp", "signInWithGoogle"].forEach(function (m) {
+  ["signIn", "signUp", "signInWithGoogle", "verifyOtp"].forEach(function (m) {
     var orig = A[m];
     if (typeof orig !== "function") return;
     A[m] = async function () {
@@ -161,4 +161,3 @@
   });
   A.getSession().then(function (s) { if (s && s.user) onUser(s.user); }).catch(function () {});
 })();
-  
