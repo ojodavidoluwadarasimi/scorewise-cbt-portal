@@ -13,7 +13,7 @@
     var st = { q: "", status: "", page: 0 };
     var o = await AD.rpc("admin_overview", { p_days: 0 }); if (stale()) return;
     view.innerHTML = AD.head("Payments", "Payments are confirmed by the payment backend, never by the browser.", '<button class="btn" id="pyCsv" type="button">' + I("down") + " Export CSV</button>") +
-      '<div class="card" style="margin-bottom:14px"><b>OPay is not connected yet.</b> <span class="muted">Records appear here only after the backend confirms a payment with the provider. Nothing on this page, and no administrator, can create or edit a payment. Keep the OPay merchant keys on the server (a Supabase Edge Function or your backend), never in website files.</span></div>' +
+      '<div class="card" style="margin-bottom:14px"><b>Payments are collected through Paystack.</b> <span class="muted">Records appear here only after Paystack\'s webhook confirms a payment with your payment server. Nothing on this page, and no administrator, can create or edit a payment. Keep your Paystack secret key on the server (your Render service), never in website files.</span></div>' +
       '<div class="grid g4">' + kpi("Total revenue", AD.naira(o.revenue), "verified payments only", "card") + kpi("Received today", AD.naira(o.revenue_today), "", "card") + kpi("Received this month", AD.naira(o.revenue_month), "", "card") + kpi("Verified payments", o.verified_payments, "successful transactions", "check") + "</div>" +
       '<div class="grid g3" style="margin-top:14px">' + kpi("Successful", o.verified_payments, "verified", "check") + kpi("Failed", o.pay_failed, "", "x") + kpi("Pending", o.pay_pending, "waiting for confirmation", "activity") + "</div>" +
       '<div class="toolbar" style="margin-top:18px"><div><label class="f" for="pyQ">Search</label><input type="search" id="pyQ" placeholder="Name, email or reference"></div><div><label class="f" for="pyS">Status</label><select id="pyS"><option value="">Any</option><option>success</option><option>pending</option><option>failed</option></select></div></div><div id="pyList"></div>';
@@ -105,7 +105,7 @@
       mt.on = on; m.className = "msg ok"; m.textContent = "Saved.";
     });
   };
-
+  
   // ---------- Security ----------
   var SEVCHIP = { info: "", warning: "warn", restricted: "warn", blocked: "bad" };
   AD.views.security = async function (view, args, stale) {
@@ -167,3 +167,4 @@
 
   AD.start();
 })();
+            
