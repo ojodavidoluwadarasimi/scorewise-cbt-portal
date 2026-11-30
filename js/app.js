@@ -30,7 +30,7 @@
   // This is your PUBLIC key (starts with pk_test_ or pk_live_) — public by design, since
   // Paystack's own checkout widget needs it in the browser. Your Secret Key never goes here,
   // it stays only in the server/.env file on Render.
-  var PAYSTACK_PUBLIC_KEY = "PASTE_YOUR_PAYSTACK_PUBLIC_KEY_HERE";
+  var PAYSTACK_PUBLIC_KEY = "pk_live_7452c5f7cdbcc74a947221bcd5b02f05efebd269";
 
   var typedTimer = null, examTimer = null, P = null, E = null, LAST = null;
   try { E = JSON.parse(localStorage.getItem("scorewise:exam-in-progress") || "null"); } catch (e) { E = null; }
